@@ -39,13 +39,13 @@ const OfferList: React.FC<OfferListProps> = ({ offers }) => {
 
   return (
     <div className="container py-5">
-      <div className="row g-4">
+      <div className="row g-4 justify-content-center">
         {offers.map((offer) => {
           const hasCashback = offer.summary?.toLowerCase().includes('cashback');
           const hasVouchers = offer.source?.toLowerCase().includes('vouchers_edenred');
 
           return (
-            <div key={offer.offerId} className="col-12 col-md-6 col-lg-4">
+            <div key={offer.offerId} className="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
               <div className="card h-100 shadow-sm overflow-hidden rounded-3">
                 <div className="d-flex w-100" style={{ cursor: 'pointer' }}  onClick={() => cardDetails(offer)}>
                   {/* Image section */}

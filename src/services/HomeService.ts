@@ -2,9 +2,9 @@ import axios, { AxiosInstance } from 'axios';
 
 
 const apiClient: AxiosInstance = axios.create({
-    // baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
-    // baseURL: 'http://localhost:5000/',
-    baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
+     //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
+     baseURL: 'http://localhost:5000/',
+    //baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
     headers: {
         'Content-Type': 'application/json',
     },

@@ -1,0 +1,104 @@
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    #0a1f44 0%,
+    #0f2e6e 40%,
+    #1b4fd8 70%,
+    #3b82f6 100%
+  );
+  min-height: 100vh;
+}
+
+/* ================= PAGE LAYOUT ================= */
+
+.about-layout {
+  width: 100%;
+  padding: 60px 80px;
+}
+
+/* ================= CONTENT AREA ================= */
+
+.about-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ================= HEADINGS ================= */
+
+.about-card h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: #0f2e6e;
+  margin-bottom: 30px;
+}
+
+.about-card h2 {
+  font-size: 24px;
+  margin-top: 40px;
+  margin-bottom: 15px;
+  color: #1b4fd8;
+  font-weight: 600;
+}
+
+.about-card h3 {
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #0a1f44;
+  font-weight: 600;
+}
+
+/* ================= TEXT ================= */
+
+.about-card p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.about-card ol {
+  padding-left: 22px;
+  margin-bottom: 20px;
+}
+
+.about-card li {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+/* ================= SECTION SPACING ================= */
+
+.fade-section {
+  margin-bottom: 25px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .about-layout {
+    padding: 40px 25px;
+  }
+
+  .about-card h1 {
+    font-size: 28px;
+  }
+
+  .about-card h2 {
+    font-size: 20px;
+  }
+
+}

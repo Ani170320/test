@@ -14,22 +14,69 @@
 .logo-section {
     width: 250px;
     height: 68px;
-    /* cursor: pointer; */
 }
 
 .mob-search-section {
     display: none;
 }
 
-.search-bar {
+/* SEARCH CONTAINER */
+
+.mob-search-section-1 {
+    display: flex;
+    align-items: center;
     width: 561px;
     height: 57px;
-    justify-content: space-between;
-    padding: 14px 45px;
-    border-radius: 8px;
-    border-width: 1px;
-    background-color: #EEF2F8;
+    background: #f7f9fc;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    padding: 0 14px;
+    transition: all 0.25s ease;
 }
+
+.mob-search-section-1:hover{
+    border-color:#cbd5e1;
+}
+
+.mob-search-section-1:focus-within{
+    border-color:#004A7F;
+    box-shadow:0 0 0 3px rgba(0,74,127,0.12);
+}
+
+/* SEARCH INPUT */
+
+.search-bar{
+    width:100%;
+    height:100%;
+    border:none;
+    background:transparent;
+    padding:0 10px;
+    font-family: Inter;
+    font-size:15px;
+    outline:none;
+}
+
+.search-bar::placeholder{
+    color:#8a94a6;
+}
+
+/* SEARCH ICON */
+
+.search-img-1,
+.mob-search-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+}
+
+.search-icon-1 {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+}
+
+/* HEADER MOBILE */
 
 .mob-header-section {
     display: none;
@@ -37,8 +84,6 @@
 
 .search-icon {
     position: absolute;
-    /* top: 4%;
-    left: 19%; */
     cursor: pointer;
 }
 
@@ -47,16 +92,9 @@
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    /* width: 16px;
-    height: 16px; */
     pointer-events: none;
 }
 
-/* .getapp-section {
-    width: 114px;
-    height: 68px;
-    gap: 5px;
-} */
 .android-icon {
     width: 12px;
     height: 20px;
@@ -81,13 +119,13 @@
     color: #FFFFFF;
 }
 
-.getapp-section, .cart-section, .header-logo {
+.getapp-section,
+.cart-section,
+.header-logo {
     cursor: pointer;
 }
 
 .login-section {
-    /* width: 127px; */
-    /* width: 75px; */
     width: 100%;
     height: 37px;
     padding: 5px 17px;
@@ -104,37 +142,21 @@
     display: none;
 }
 
-.search-img-1, .mob-search-img {
-    display: flex;
-    z-index: 1;
-    width: 0px;
-    align-items: center;
-}
+/* RESPONSIVE */
 
 @media screen and (min-width: 1024px) and (max-width: 1128px) {
-    .search-bar {
+    .mob-search-section-1 {
         width: 405px;
         height: 52px;
-        padding: 14px 45px;
-        gap: 13px;
-        border-radius: 8px;
-        border-width: 1px;
     }
 }
 
 @media screen and (min-width: 735px) and (max-width: 1024px) {
-    .search-bar {
+
+    .mob-search-section-1 {
         width: 305px;
         height: 52px;
-        padding: 14px 45px;
-        gap: 13px;
-        border-radius: 8px;
-        border-width: 1px;
     }
-
-    /* .filter-icon {
-        display: none;
-    } */
 
     .right-section {
         gap: 10px !important;
@@ -149,21 +171,14 @@
     }
 }
 
-/* Mobiel view */
+/* MOBILE */
+
 @media screen and (max-width: 426px) {
-    .search-bar {
-        width: 100%;
-        height: 52px;
-        padding: 14px 45px;
-        gap: 13px;
-        border-radius: 8px;
-        border-width: 1px;
-    }
 
     .lap-tab {
         display: none;
     }
-    
+
     .mob {
         display: flex;
         align-items: center;
@@ -178,13 +193,19 @@
         height: 49px;
         margin-top: 10px;
     }
+
     .mob-search-section {
         display: flex;
         margin-top: 20px;
         width: 100%;
         justify-content: center;
     }
-    
+
+    .mob-search-section-1{
+        width:100%;
+        height:52px;
+    }
+
     .search-icon {
         height: 30px;
         padding-left: 5px;
@@ -195,25 +216,9 @@
         left: 47px;
         cursor: pointer;
     }
-    
 }
 
-.mob-search-section-1 {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-}
-    
-.search-icon-1 {
-    height: 30px;
-    padding-left: 5px;
-}
-
-.mob-search-icon-1 {
-    position: absolute;
-    left: 47px;
-    cursor: pointer;
-}
+/* APP DOWNLOAD */
 
 .get-app-img {
     z-index: 1;
@@ -222,10 +227,12 @@
     right: 187px;
 }
 
+/* CART */
+
 .cart-section {
     position: relative;
 }
-  
+
 .cart-count-badge {
     position: absolute;
     width: 14px;
@@ -235,23 +242,23 @@
     border-radius: 19px;
     padding: 2px;
     background-color: #BE0648;
-    color: white;           
-  
+    color: white;
+
     font-family: 'Inter';
     font-weight: 500;
     font-size: 8px;
     line-height: 100%;
-    letter-spacing: 0%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-  
+
+/* PROFILE DROPDOWN */
+
 .login-wrapper {
     position: relative;
     display: inline-block;
 }
-
 
 .profile-dropdown {
     position: absolute;

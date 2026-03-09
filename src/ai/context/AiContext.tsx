@@ -1,0 +1,92 @@
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { io, Socket } from "socket.io-client";
+
+const API_BASE_URL = "https://jmiazr2sjf.ap-south-1.awsapprunner.com";
+
+interface Message {
+  id: number;
+  user: string;
+  bot: string;
+}
+
+interface AiContextType {
+  messages: Message[];
+  loading: boolean;
+  sendMessage: (text: string, paymentMethods?: string) => void;
+  clearChat: () => void;
+}
+
+const AiContext = createContext<AiContextType | null>(null);
+
+export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const socketRef = useRef<Socket | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    socketRef.current = io(API_BASE_URL, {
+      transports: ["polling", "websocket"],
+      withCredentials: false
+    });
+
+    socketRef.current.on("chat response new line", (msg: string) => {
+     const cleanedMsg = msg
+
+  .replace(/\[\d+:\d+†.*?\]/g, "")   // [4:0†file.json]
+  .replace(/【.*?】/g, "")           // 
+  .replace(/\[\d+†.*?\]/g, "");      // [4†file]
+
+      setMessages(prev => {
+        if (prev.length === 0) return prev;
+        const updated = [...prev];
+        const lastIndex = updated.length - 1;
+
+        updated[lastIndex] = {
+          ...updated[lastIndex],
+          bot: updated[lastIndex].bot + cleanedMsg
+        };
+
+        return updated;
+      });
+
+      setLoading(false);
+    });
+
+    return () => {
+      socketRef.current?.disconnect();
+    };
+  }, []);
+
+  const sendMessage = (text: string, paymentMethods: string = "[]") => {
+    if (!text.trim() || !socketRef.current) return;
+
+    setLoading(true);
+
+    const newId = Date.now();
+
+    setMessages(prev => [
+      ...prev,
+      { id: newId, user: text, bot: "" }
+    ]);
+
+    socketRef.current.emit("chat search", {
+      who: "prelogin",
+      data: text,
+      payment_methods: paymentMethods
+    });
+  };
+
+  const clearChat = () => setMessages([]);
+
+  return (
+    <AiContext.Provider value={{ messages, loading, sendMessage, clearChat }}>
+      {children}
+    </AiContext.Provider>
+  );
+};
+
+export const useAi = () => {
+  const context = useContext(AiContext);
+  if (!context) throw new Error("useAi must be used inside AiProvider");
+  return context;
+};
