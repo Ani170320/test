@@ -28,7 +28,8 @@ const Layout = () => {
   const [showProfile, setShowProfile] = useState(false);
   const location = useLocation();
 
-  const hideLayout = location.pathname === "/hisave-ai";
+  const hideLayout =
+  location.pathname === "/hisave-ai" || location.pathname === "/pricing";
 
   return (
     <>
