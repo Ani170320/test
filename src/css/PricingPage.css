@@ -62,18 +62,28 @@
 
 /* CARD LOGOS */
 
+/* CARD LOGOS */
+
 .card-logos{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:30px;
+  gap:35px;
   margin:20px 0;
 }
 
+/* default logo size */
+
 .card-logos img{
-  height:55px;
+  height:42px;
   width:auto;
   object-fit:contain;
+}
+
+/* increase RuPay slightly */
+
+.card-logos img:first-child{
+  transform: scale(1.15);
 }
 
 
