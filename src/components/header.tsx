@@ -38,7 +38,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch }) => {
         }
     }, [searchTerm, setShowSearchResults]);
           
-    const fetchCartCount = async () => {    x   
+    const fetchCartCount = async () => {   
         try {
             setLoading(true)
             const payload = { uid: uid }

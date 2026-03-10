@@ -68,7 +68,8 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       ...prev,
       { id: newId, user: text, bot: "" }
     ]);
-
+     
+    
     socketRef.current.emit("chat search", {
       who: "prelogin",
       data: text,

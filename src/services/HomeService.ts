@@ -2,12 +2,16 @@ import axios, { AxiosInstance } from 'axios';
 
 
 const apiClient: AxiosInstance = axios.create({
-     //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
-     baseURL: 'http://localhost:5000/',
+    // baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
+    //baseURL: 'http://localhost:5000/',
     //baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
+    baseURL: 'https://a1f8-113-199-229-235.ngrok-free.app/',
     headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true'
     },
+    
 });
 
 const HomeService = {
@@ -220,6 +224,15 @@ const HomeService = {
 
     } catch (error) {
       console.error('Error in getData:', error);
+      throw error;
+    }
+  },
+   getSubscriptionPlans: async () => {
+    try {
+      const response = await apiClient.get('getSubscriptionPlans');
+      return response.data.subscription_plans;
+    } catch (error) {
+      console.error('Error fetching subscription plans:', error);
       throw error;
     }
   },
