@@ -11,7 +11,7 @@ const PrivacyPolicy: React.FC = () => {
   return (
     <div className="privacy-layout">
        <button className="back-button" onClick={() => navigate("/")}>
-        ← Back
+        ←
       </button>
       <div className="privacy-content">
 

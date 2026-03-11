@@ -120,9 +120,6 @@ body {
 
 }
 .back-button {
-  position: fixed;
-  top: 25px;
-  left: 25px;
   background: white;
   border: none;
   padding: 10px 16px;
@@ -131,6 +128,7 @@ body {
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 40px 0 20px 40px;
 }
 
 .back-button:hover {

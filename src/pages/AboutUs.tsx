@@ -10,7 +10,7 @@ const AboutUs: React.FC = () => {
   return (
     <div className="about-layout">
        <button className="back-button" onClick={() => navigate("/")}>
-        ← Back
+        ←
       </button>
       <div className="about-card">
 

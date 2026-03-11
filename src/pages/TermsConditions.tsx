@@ -11,7 +11,7 @@ const TermsConditions: React.FC = () => {
   return (
     <div className="terms-layout">
        <button className="back-button" onClick={() => navigate("/")}>
-        ← Back
+        ←
       </button>
       <div className="terms-content">
 

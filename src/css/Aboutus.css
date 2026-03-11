@@ -102,3 +102,18 @@ body {
   }
 
 }
+.back-button {
+  background: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 40px 0 20px 40px;
+}
+
+.back-button:hover {
+  background: #f3f4f6;
+}

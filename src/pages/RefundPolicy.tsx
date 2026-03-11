@@ -10,7 +10,7 @@ const RefundPolicy: React.FC = () => {
   return (
     <div className="policy-layout">
  <button className="back-button" onClick={() => navigate("/")}>
-        ← Back
+        ←
       </button>
       <main className="policy-main">
         <div className="policy-card">
