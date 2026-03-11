@@ -1,10 +1,14 @@
 import React from "react";
 import "../css/refund-policy.css";
+import { useNavigate } from "react-router-dom";
 
 const RefundPolicy: React.FC = () => {
+  let navigate = useNavigate();
   return (
     <div className="policy-layout">
-
+ <button className="back-button" onClick={() => navigate(-1)}>
+        ← Back
+      </button>
       <main className="policy-main">
         <div className="policy-card">
 

@@ -1,9 +1,14 @@
 import React from "react";
 import "../css/Privacy.css";
+import { useNavigate } from "react-router-dom";
 
 const PrivacyPolicy: React.FC = () => {
+  let navigate = useNavigate();
   return (
     <div className="privacy-layout">
+       <button className="back-button" onClick={() => navigate(-1)}>
+        ← Back
+      </button>
       <div className="privacy-content">
 
         <h1>Privacy Statement</h1>

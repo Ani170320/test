@@ -1,9 +1,14 @@
 import React from "react";
 import "../css/Terms.css";
+import { useNavigate } from "react-router-dom";
 
 const TermsConditions: React.FC = () => {
+  let navigate = useNavigate();
   return (
     <div className="terms-layout">
+       <button className="back-button" onClick={() => navigate(-1)}>
+        ← Back
+      </button>
       <div className="terms-content">
 
         <h1>Terms & Conditions</h1>

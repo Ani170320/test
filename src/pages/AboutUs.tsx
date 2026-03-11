@@ -1,9 +1,14 @@
 import React from "react";
 import "../css/Aboutus.css";
+import { useNavigate } from "react-router-dom";
 
 const AboutUs: React.FC = () => {
+  const navigate = useNavigate();
   return (
     <div className="about-layout">
+       <button className="back-button" onClick={() => navigate(-1)}>
+        ← Back
+      </button>
       <div className="about-card">
 
         <section className="fade-section">
