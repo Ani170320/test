@@ -1,12 +1,15 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "../css/Aboutus.css";
 import { useNavigate } from "react-router-dom";
 
 const AboutUs: React.FC = () => {
   const navigate = useNavigate();
+   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <div className="about-layout">
-       <button className="back-button" onClick={() => navigate(-1)}>
+       <button className="back-button" onClick={() => navigate("/")}>
         ← Back
       </button>
       <div className="about-card">

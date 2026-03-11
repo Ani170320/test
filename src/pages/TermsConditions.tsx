@@ -1,12 +1,16 @@
-import React from "react";
+
 import "../css/Terms.css";
 import { useNavigate } from "react-router-dom";
+import React, { useEffect } from "react";
 
 const TermsConditions: React.FC = () => {
   let navigate = useNavigate();
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
   return (
     <div className="terms-layout">
-       <button className="back-button" onClick={() => navigate(-1)}>
+       <button className="back-button" onClick={() => navigate("/")}>
         ← Back
       </button>
       <div className="terms-content">
