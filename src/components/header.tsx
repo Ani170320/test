@@ -9,7 +9,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSearch } from '../context/SearchContext';
 
-const Header = ({ onLoginClick, onProfileClick, onSearch }) => {
+const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
     const [isLoading, setLoading] = useState(false);
     const [searchWords, setSearchWords] = useState('')
     const [showImage, setShowImage] = useState(false);
@@ -101,7 +101,12 @@ const Header = ({ onLoginClick, onProfileClick, onSearch }) => {
                 <div className="logo-section">
                     <img src="/assets/logo.png" alt="HiSave" className="header-logo w-10 h-10" onClick={goToHome}/>
                 </div>
-
+<button
+        className="nav-btn"
+        onClick={onMyCardsClick}
+    >
+        My Cards
+    </button>
                 <div className="mob-search-section-1">
                     <div className='search-img-1'>
                         <img src="/assets/search.png" alt="Search" className="search-icon-1 w-5 h-5 mr-2" />

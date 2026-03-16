@@ -17,15 +17,19 @@ import EditProfileModal from './components/profile';
 import PageTitleSetter from './components/PageTitle';
 import HisaveAiPage from "./pages/HisaveAiPage";
 import PricingPage from './pages/PricingPage';
+import PaymentStatus from "./pages/PaymentStatus";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
 import AboutUs from "./pages/AboutUs";
 import RefundPolicy from "./pages/RefundPolicy";
-
+import AddCardPage from "./pages/AddCardPage";
+import { UserCardProvider } from "./context/UserCardContext";
+import MyCardsPopup from "./components/MyCardsPopup";
 
 const Layout = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [showMyCardsPopup, setShowMyCardsPopup] = useState(false);
   const location = useLocation();
 
   const hideLayout =
@@ -39,6 +43,7 @@ const Layout = () => {
         <Header
           onLoginClick={() => setShowLogin(true)}
           onProfileClick={() => setShowProfile(true)}
+          onMyCardsClick={() => setShowMyCardsPopup(true)}
         />
       )}
 
@@ -50,15 +55,28 @@ const Layout = () => {
           path="/offer-details/:offerId"
           element={<CardDetails onLoginClick={() => setShowLogin(true)} />}
         />
-        <Route path="/hisave-ai" element={<HisaveAiPage />} />
+         <Route
+          path="/hisave-ai/*"
+          element={
+            <HisaveAiPage
+              onShowMyCards={() => setShowMyCardsPopup(true)}
+            />
+          }
+        />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-conditions" element={<TermsConditions />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/payment-status" element={<PaymentStatus />} />
+        <Route path="/add-card" element={<AddCardPage />} />
       </Routes>
 
       {!hideLayout && <Footer />}
+        <MyCardsPopup
+        isOpen={showMyCardsPopup}
+        onClose={() => setShowMyCardsPopup(false)}
+      />
 
       {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
       {showProfile && <EditProfileModal onClose={() => setShowProfile(false)} />}
@@ -72,11 +90,13 @@ const App = () => {
     <AuthProvider>
       <CartProvider>
         <SearchProvider>
+          <UserCardProvider>
           <AiProvider>
             <Router>
               <Layout />
             </Router>
           </AiProvider>
+          </UserCardProvider>
         </SearchProvider>
       </CartProvider>
     </AuthProvider>

@@ -9,6 +9,7 @@
     padding: 12px 32px;
     background: #FFFFFF;
     align-items: anchor-center;
+    gap: 15px;
 }
 
 .logo-section {
@@ -286,4 +287,23 @@
 
 .profile-dropdown li:hover {
     background-color: #f0f0f0;
+}
+.nav-btn {
+  border: none;
+  font-size: 15px;
+  padding: 8px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  background: transparent;
+  transition: 0.2s ease;
+   
+}
+
+.nav-btn:hover {
+  background: #5569b0d7;
+}
+
+.nav-btn.active {
+  background: #304753;
+  color: white;
 }

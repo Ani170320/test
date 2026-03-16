@@ -2,18 +2,58 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/PricingPage.css";
 
-import visaLogo from "../assets/Visa_logo.png";
-import rupayLogo from "../assets/Rupay_logo.png";
-import mastercardLogo from "../assets/Mastercard_Logo.png";
+import HomeService from "../services/HomeService";
 
 const PricingPage: React.FC = () => {
 
   const navigate = useNavigate();
 
+const startPayment = async (amount: number, planName: string) => {
+  try {
+
+    const reference_id = "hisave_" + Date.now();
+
+    const body = {
+      reference_id: reference_id,
+      amount: amount,
+      purpose_message: "HiSave subscription",
+      expiry_time: 30
+    };
+
+    const data = await HomeService.createDecentroPaymentLink(body);
+
+    console.log("Payment response:", data);
+
+    const redirectUrl =
+  data?.redirect_url ||
+  data?.decentro_response?.data?.upi_uris?.common_uri ||
+  data?.db_data?.raw_create_response?.data?.upi_uris?.common_uri;
+
+    if (redirectUrl) {
+
+      localStorage.setItem("payment_reference", reference_id);
+
+      window.location.href = redirectUrl;
+
+    } else {
+
+      alert("Could not start payment. Please try again.");
+
+    }
+
+  } catch (error) {
+
+    console.error("Payment error:", error);
+    alert("Payment failed to start.");
+
+  }
+};
+
   const plans = [
     { 
       name: "Monthly Plan (Starter)",
       price: "₹129",
+      amount: 129,
       duration: "per month",
       features: [
         "15 AI powered card offer per month",
@@ -28,6 +68,7 @@ const PricingPage: React.FC = () => {
     {
       name: "Quarterly Plan (Standard)",
       price: "₹299",
+      amount: 299,
       duration: "per quarter",
       features: [
         "45 AI powered card offer per quarter",
@@ -41,6 +82,7 @@ const PricingPage: React.FC = () => {
     {
       name: "Annual Plan (Premium)",
       price: "₹599",
+      amount: 599,
       duration: "per year",
       features: [
         "180 AI powered card offer per year",
@@ -76,11 +118,11 @@ const PricingPage: React.FC = () => {
           AI Powered Smart Savings
         </p>
 
-<div className="card-logos">
-  <img src="/assets/Rupay_Logo.png" alt="rupay" />
-  <img src="/assets/Visa_Logo.png" alt="visa" />
- <img src="/assets/Mastercard_Logo.png" alt="mastercard" />
-</div>
+        <div className="card-logos">
+          <img src="/assets/Rupay_Logo.png" alt="rupay" />
+          <img src="/assets/Visa_Logo.png" alt="visa" />
+          <img src="/assets/Mastercard_Logo.png" alt="mastercard" />
+        </div>
 
         <div className="pricing-description">
           <p className="pricing-footer-text">
@@ -120,7 +162,10 @@ const PricingPage: React.FC = () => {
 
             </div>
 
-            <button className="plan-btn">
+            <button
+              className="plan-btn"
+              onClick={() => startPayment(plan.amount, plan.name)}
+            >
               Choose Plan
             </button>
 
