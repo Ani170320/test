@@ -2,42 +2,69 @@ import React, { useEffect, useState } from "react";
 
 const PaymentStatus: React.FC = () => {
 
-  const [status, setStatus] = useState("Checking payment status...");
+  const [status, setStatus] = useState("Waiting for payment...");
+
+  const checkStatus = async () => {
+
+    const reference_id = localStorage.getItem("payment_reference");
+
+    if (!reference_id) {
+      setStatus("No payment reference found");
+      return;
+    }
+
+    try {
+
+      const response = await fetch(
+        `/getDecentroTxnStatus?reference_id=${reference_id}`
+      );
+
+      const data = await response.json();
+
+      console.log("Payment API response:", data);
+
+      if (data.payment_status === "SUCCESS") {
+
+        setStatus("Payment Successful 🎉");
+        localStorage.removeItem("payment_reference");
+
+      } 
+      else if (
+        data.payment_status === "FAILED" ||
+        data.payment_status === "FAILURE"
+      ) {
+
+        setStatus("Payment Failed ❌");
+
+      }
+      else if (data.payment_status === "EXPIRED") {
+
+        setStatus("Payment link expired. Please try again.");
+
+      }
+      else {
+
+        setStatus("Waiting for payment confirmation...");
+
+      }
+
+    } catch (error) {
+
+      setStatus("Error checking payment status");
+
+    }
+
+  };
 
   useEffect(() => {
 
-    const checkStatus = async () => {
-
-      const reference_id = localStorage.getItem("payment_reference");
-
-      if (!reference_id) {
-        setStatus("No payment reference found");
-        return;
-      }
-
-      try {
-
-        const response = await fetch(
-          `/getDecentroTxnStatus?reference_id=${reference_id}`
-        );
-
-        const data = await response.json();
-
-        if (data.payment_status === "SUCCESS") {
-          setStatus("Payment Successful 🎉");
-        } else if (data.payment_status === "FAILURE") {
-          setStatus("Payment Failed ❌");
-        } else {
-          setStatus("Payment Processing...");
-        }
-
-      } catch (error) {
-        setStatus("Error checking payment status");
-      }
-
-    };
-
     checkStatus();
+
+    const interval = setInterval(() => {
+      checkStatus();
+    }, 5000);
+
+    return () => clearInterval(interval);
 
   }, []);
 

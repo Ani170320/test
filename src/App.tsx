@@ -87,19 +87,21 @@ const Layout = () => {
 
 const App = () => {
   return (
+     <Router>
     <AuthProvider>
       <CartProvider>
         <SearchProvider>
           <UserCardProvider>
           <AiProvider>
-            <Router>
+            
               <Layout />
-            </Router>
+            
           </AiProvider>
           </UserCardProvider>
         </SearchProvider>
       </CartProvider>
     </AuthProvider>
+    </Router>
   );
 };
 

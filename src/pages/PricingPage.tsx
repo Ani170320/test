@@ -7,17 +7,20 @@ import HomeService from "../services/HomeService";
 const PricingPage: React.FC = () => {
 
   const navigate = useNavigate();
-
-const startPayment = async (amount: number, planName: string) => {
+let uid = localStorage.getItem("uid");
+console.log("uid", uid);
+const startPayment = async (amount: number, planName: string, ) => {
   try {
 
     const reference_id = "hisave_" + Date.now();
 
     const body = {
       reference_id: reference_id,
-      amount: amount,
+      uid: uid,
+      amount: amount * 100,
       purpose_message: "HiSave subscription",
-      expiry_time: 30
+      expiry_time: 300,
+      
     };
 
     const data = await HomeService.createDecentroPaymentLink(body);
@@ -26,14 +29,13 @@ const startPayment = async (amount: number, planName: string) => {
 
     const redirectUrl =
   data?.redirect_url ||
-  data?.decentro_response?.data?.upi_uris?.common_uri ||
-  data?.db_data?.raw_create_response?.data?.upi_uris?.common_uri;
+  data?.decentro_response?.data?.upi_uris?.common_uri;
 
     if (redirectUrl) {
 
       localStorage.setItem("payment_reference", reference_id);
 
-      window.location.href = redirectUrl;
+    window.location.href = redirectUrl;
 
     } else {
 
@@ -51,6 +53,7 @@ const startPayment = async (amount: number, planName: string) => {
 
   const plans = [
     { 
+      
       name: "Monthly Plan (Starter)",
       price: "₹129",
       amount: 129,

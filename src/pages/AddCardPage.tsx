@@ -1,51 +1,38 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
 import "../css/AddCardPage.css";
-import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
-import HomeService from "../services/HomeService";
-
-
-interface PaymentMethod {
-  id: string;
-  paymentMethod: {
-    pmtType: string;
-    network: string;
-    cardName: string;
-    bankName: string;
-  };
-}
+import { useUserCards } from "../context/UserCardContext";
 
 const AddCardPage: React.FC = () => {
-  const navigate = useNavigate();
-  const { sendMessage } = useAi();
   const { user } = useAuth();
+  const { cards, banks, cardList, addCard } = useUserCards();
+
   const uid = user?.uid;
 
-  const [activeTab, setActiveTab] = useState<"cards" | "add">("add");
+  const [activeTab, setActiveTab] = useState("add");
   const [cardType, setCardType] = useState("credit");
   const [network, setNetwork] = useState("");
   const [bankName, setBankName] = useState("");
   const [cardName, setCardName] = useState("");
-  const [cards, setCards] = useState<PaymentMethod[]>([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (uid) {
-      fetchCards();
-    }
-  }, [uid]);
+  const [search, setSearch] = useState("");
+  const [showDropdown, setShowDropdown] = useState(false);
 
-  const fetchCards = async () => {
-    if (!uid) return;
+  // ✅ FINAL SAFE FILTER (handles all cases)
+  const filteredCards = cardList.filter((card: any) => {
+    return (
+      bankName &&
+      card.bankName === bankName &&
+      card.cardType.toLowerCase().trim() === cardType.toLowerCase().trim() &&
+      card.cardName.toLowerCase().includes(search.toLowerCase())
+    );
+  });
 
-    try {
-      const response = await HomeService.getPaymentMethod({ uid });
-      setCards(response || []);
-    } catch (error) {
-      console.log("Fetch error:", error);
-    }
-  };
+  // ✅ DEBUG (remove later)
+  console.log("bankName:", bankName);
+  console.log("cardType:", cardType);
+  console.log("filteredCards:", filteredCards);
 
   const handleAddCard = async () => {
     if (!uid) {
@@ -58,40 +45,23 @@ const AddCardPage: React.FC = () => {
       return;
     }
 
-    const payload = {
-      uid: uid,
-      paymentMethod: {
-        pmtType: cardType,
-        network: network,
-        cardName: cardName,
-        bankName: bankName,
-        walletType: null,
-        upiType: null,
-      }
-    };
-
     try {
       setLoading(true);
 
-      await HomeService.addPaymentMethod(payload);
+      await addCard({
+        bank_name: bankName,
+        card_name: cardName,
+        card_type: cardType,
+        network: network
+      });
 
-      const updatedCards = await HomeService.getPaymentMethod({ uid });
-      setCards(updatedCards);
+      setBankName("");
+      setCardName("");
+      setNetwork("");
+      setSearch("");
+      setShowDropdown(false);
 
-      // Format cards for AI
-      const formattedCards = updatedCards.map(card => ({
-        bankName: card.paymentMethod.bankName,
-        network: card.paymentMethod.network,
-        pmtType: card.paymentMethod.pmtType
-      }));
-
-      // Send to AI (backend already handles logic)
-      sendMessage(
-        "Show best offers on flights and restaurants using my cards",
-        JSON.stringify(formattedCards)
-      );
-
-      navigate("/hisave-ai");
+      setActiveTab("cards");
 
     } catch (error) {
       console.log("Add error:", error);
@@ -100,92 +70,141 @@ const AddCardPage: React.FC = () => {
     }
   };
 
-  const handleDeleteCard = async (id: string) => {
-    if (!uid) return;
-
-    try {
-      await HomeService.deletePaymentMethod({ id, uid });
-      await fetchCards();
-    } catch (error) {
-      console.log("Delete error:", error);
-    }
-  };
-
   return (
     <div className="addcard-overlay">
       <div className="addcard-modal">
         <h2>My Cards</h2>
 
+        {/* TABS */}
         <div className="addcard-tabs">
           <div
-            className={`tab ${activeTab === "cards" ? "active" : ""}`}
+            className={activeTab === "cards" ? "tab active" : "tab"}
             onClick={() => setActiveTab("cards")}
           >
             My Cards ({cards.length})
           </div>
 
           <div
-            className={`tab ${activeTab === "add" ? "active" : ""}`}
+            className={activeTab === "add" ? "tab active" : "tab"}
             onClick={() => setActiveTab("add")}
           >
             Add New Card
           </div>
         </div>
 
+        {/* MY CARDS */}
         {activeTab === "cards" && (
           <div className="cards-row">
-            {cards.map((card) => (
-              <div key={card.id} className="card-box">
-                <div className="card-top">
-                  <span>{card.paymentMethod.network}</span>
-                  <span
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDeleteCard(card.id)}
-                  >
-                    Delete
-                  </span>
+            {cards.length === 0 ? (
+              <p>No cards added yet.</p>
+            ) : (
+              cards.map((card: any, index: number) => (
+                <div key={index} className="card-box">
+                  <div className="card-top">
+                    <span>{card?.network || "-"}</span>
+                  </div>
+
+                  <div className="card-bottom">
+                    <span>{card?.cardName || "-"}</span>
+                    <span>{card?.cardType || "-"} card</span>
+                  </div>
                 </div>
-                <div className="card-bottom">
-                  <span>{card.paymentMethod.cardName}</span>
-                  <span>{card.paymentMethod.pmtType} card</span>
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         )}
 
+        {/* ADD CARD */}
         {activeTab === "add" && (
           <>
+            {/* BANK */}
             <select
               value={bankName}
-              onChange={(e) => setBankName(e.target.value)}
+              onChange={(e) => {
+                setBankName(e.target.value);
+                setCardName("");
+                setSearch("");
+                setNetwork("");
+              }}
             >
               <option value="">Select Bank</option>
-              <option>HDFC Bank</option>
-              <option>ICICI Bank</option>
-              <option>SBI</option>
+              {banks.map((bank, index) => (
+                <option key={index} value={bank}>
+                  {bank}
+                </option>
+              ))}
             </select>
 
-            <input
-              placeholder="Card Name"
-              value={cardName}
-              onChange={(e) => setCardName(e.target.value)}
-            />
+            {/* CARD TYPE BUTTONS */}
+            <div className="card-type-container">
+              <button
+                className={cardType === "credit" ? "active" : ""}
+                onClick={() => {
+                  setCardType("credit");
+                  setCardName("");
+                  setSearch("");
+                }}
+              >
+                Credit Card
+              </button>
 
-            <input
-              placeholder="Network"
-              value={network}
-              onChange={(e) => setNetwork(e.target.value)}
-            />
+              <button
+                className={cardType === "debit" ? "active" : ""}
+                onClick={() => {
+                  setCardType("debit");
+                  setCardName("");
+                  setSearch("");
+                }}
+              >
+                Debit Card
+              </button>
+            </div>
 
-            <select
-              value={cardType}
-              onChange={(e) => setCardType(e.target.value)}
-            >
-              <option value="credit">Credit</option>
-              <option value="debit">Debit</option>
-            </select>
+            {/* SEARCH + DROPDOWN */}
+            <div className="card-search-container">
+              <input
+                placeholder="Search card (e.g. ICICI Platinum)"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setShowDropdown(true);
+                }}
+                onFocus={() => setShowDropdown(true)}
+              />
 
+              {showDropdown && bankName && (
+                <div className="card-dropdown">
+                  {filteredCards.length === 0 ? (
+                    <div className="no-data">No cards found</div>
+                  ) : (
+                    filteredCards.map((card: any, index: number) => (
+                      <div
+                        key={index}
+                        className="card-option"
+                        onClick={() => {
+                          setCardName(card.cardName);
+                          setCardType(card.cardType.toLowerCase());
+                          setNetwork(card.network);
+                          setSearch(card.cardName);
+                          setShowDropdown(false);
+                        }}
+                      >
+                        <div className="card-icon">💳</div>
+
+                        <div>
+                          <div>{card.cardName}</div>
+                          <div className="card-sub">
+                            {card.bankName} • {card.cardType}
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* ADD BUTTON */}
             <button onClick={handleAddCard}>
               {loading ? "Adding..." : "Add Card"}
             </button>
@@ -196,4 +215,4 @@ const AddCardPage: React.FC = () => {
   );
 };
 
-export default AddCardPage;
+export default AddCardPage; 
