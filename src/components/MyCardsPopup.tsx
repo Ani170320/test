@@ -2,13 +2,15 @@ import React, { useState, useEffect, useRef } from "react";
 import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
 
+const TEST_UID = "test-user"; // ✅ SAME UID FOR ADD + FETCH
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 
 const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
-  const { cards, cardList, addCard, getFilteredBanks } = useUserCards();
+  const { cards, cardList, addCard, getFilteredBanks,deleteCard } = useUserCards();
 
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
   const [cardType, setCardType] = useState<"credit" | "debit">("credit");
@@ -21,6 +23,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
   const [showBankDropdown, setShowBankDropdown] = useState(false);
   const [showCardDropdown, setShowCardDropdown] = useState(false);
+  
 
   const dropdownRef = useRef<any>(null);
 
@@ -67,6 +70,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
     { name: "AMEX", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/amex.jpg" }
   ];
 
+  // ✅ FIXED FUNCTION
   const handleAddCard = async () => {
     if (!bankName || !cardName || !network) {
       alert("Please fill all fields");
@@ -74,10 +78,15 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
     }
 
     await addCard({
-      bank_name: bankName,
-      card_name: cardName,
-      card_type: cardType,
-      network: network,
+      uid: TEST_UID, // ✅ SAME UID
+      paymentMethod: {
+        pmtType: cardType + " card",
+        network: network.toLowerCase(),
+        cardName: cardName,
+        bankName: bankName,
+        walletType: null,
+        upiType: null
+      }
     });
 
     setBankName("");
@@ -116,7 +125,53 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
               >
                 Add New Card
               </div>
-            </div>
+            </div> {/* ✅ NEW: SHOW CARDS */}
+            {activeTab === "cards" && (
+              <div style={{ marginTop: "20px" }}>
+                {cards.length === 0 ? (
+                  <p>No cards saved</p>
+                ) : (
+                  cards.map((card: any, index: number) => (
+                    <div
+                      key={index}
+                      style={{
+                        border: "1px solid #eee",
+                        borderRadius: "10px",
+                        padding: "12px",
+                        marginBottom: "10px",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontWeight: "600" }}>
+                          {card.bankName}
+                        </div>
+                        <div>{card.cardName}</div>
+                        <div style={{ fontSize: "12px", color: "#888" }}>
+                          {card.pmtType} • {card.network}
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => deleteCard(index)}
+                        style={{
+                          background: "#ff4d4f",
+                          color: "#fff",
+                          border: "none",
+                          padding: "6px 10px",
+                          borderRadius: "6px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
 
             {activeTab === "add" && (
               <>
@@ -277,7 +332,6 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                 </button>
               </>
             )}
-
           </div>
         </div>
       )}

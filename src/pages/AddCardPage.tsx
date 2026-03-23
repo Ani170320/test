@@ -5,7 +5,7 @@ import { useUserCards } from "../context/UserCardContext";
 
 const AddCardPage: React.FC = () => {
   const { user } = useAuth();
-  const { cards, banks, cardList, addCard } = useUserCards();
+  const { cards, banks, cardList, addCard, fetchCards } = useUserCards();
 
   const uid = user?.uid;
 
@@ -19,7 +19,6 @@ const AddCardPage: React.FC = () => {
   const [search, setSearch] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
 
-  // ✅ FINAL SAFE FILTER (handles all cases)
   const filteredCards = cardList.filter((card: any) => {
     return (
       bankName &&
@@ -28,11 +27,6 @@ const AddCardPage: React.FC = () => {
       card.cardName.toLowerCase().includes(search.toLowerCase())
     );
   });
-
-  // ✅ DEBUG (remove later)
-  console.log("bankName:", bankName);
-  console.log("cardType:", cardType);
-  console.log("filteredCards:", filteredCards);
 
   const handleAddCard = async () => {
     if (!uid) {
@@ -49,11 +43,19 @@ const AddCardPage: React.FC = () => {
       setLoading(true);
 
       await addCard({
-        bank_name: bankName,
-        card_name: cardName,
-        card_type: cardType,
-        network: network
+        uid: uid,
+        paymentMethod: {
+          pmtType: cardType + " card",
+          network: network.toLowerCase(),
+          cardName: cardName,
+          bankName: bankName,
+          walletType: null,
+          upiType: null
+        }
       });
+
+      // ✅ Correct refresh
+      await fetchCards();
 
       setBankName("");
       setCardName("");
@@ -75,7 +77,6 @@ const AddCardPage: React.FC = () => {
       <div className="addcard-modal">
         <h2>My Cards</h2>
 
-        {/* TABS */}
         <div className="addcard-tabs">
           <div
             className={activeTab === "cards" ? "tab active" : "tab"}
@@ -92,7 +93,7 @@ const AddCardPage: React.FC = () => {
           </div>
         </div>
 
-        {/* MY CARDS */}
+        {/* ✅ MY CARDS */}
         {activeTab === "cards" && (
           <div className="cards-row">
             {cards.length === 0 ? (
@@ -106,7 +107,7 @@ const AddCardPage: React.FC = () => {
 
                   <div className="card-bottom">
                     <span>{card?.cardName || "-"}</span>
-                    <span>{card?.cardType || "-"} card</span>
+                    <span>{card?.pmtType || "-"}</span>
                   </div>
                 </div>
               ))
@@ -114,7 +115,7 @@ const AddCardPage: React.FC = () => {
           </div>
         )}
 
-        {/* ADD CARD */}
+        {/* ✅ ADD CARD */}
         {activeTab === "add" && (
           <>
             {/* BANK */}
@@ -135,7 +136,7 @@ const AddCardPage: React.FC = () => {
               ))}
             </select>
 
-            {/* CARD TYPE BUTTONS */}
+            {/* CARD TYPE */}
             <div className="card-type-container">
               <button
                 className={cardType === "credit" ? "active" : ""}
@@ -160,10 +161,10 @@ const AddCardPage: React.FC = () => {
               </button>
             </div>
 
-            {/* SEARCH + DROPDOWN */}
+            {/* SEARCH */}
             <div className="card-search-container">
               <input
-                placeholder="Search card (e.g. ICICI Platinum)"
+                placeholder="Search card"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -204,7 +205,7 @@ const AddCardPage: React.FC = () => {
               )}
             </div>
 
-            {/* ADD BUTTON */}
+            {/* BUTTON */}
             <button onClick={handleAddCard}>
               {loading ? "Adding..." : "Add Card"}
             </button>
@@ -215,4 +216,4 @@ const AddCardPage: React.FC = () => {
   );
 };
 
-export default AddCardPage; 
+export default AddCardPage;

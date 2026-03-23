@@ -254,18 +254,19 @@ const HomeService = {
 
   }
 },
-addCard: async (params: Record<string, unknown> = {}) => {
+addPaymentMethod: async (params: Record<string, unknown> = {}) => {
   try {
-    const response = await apiClient.post('addCard', params);
-    console.log('add card resp', response.data);
+    const response = await apiClient.post('/addPaymentMethod', params); 
+    console.log('add payment method resp', response.data);
 
     return response.data;
 
   } catch (error) {
-    console.error('Error in addCard:', error);
+    console.error('Error in addPaymentMethod:', error);
     throw error;
   }
 },
+
 getCardList: async (params: Record<string, unknown> = {}) => {
   try {
     const response = await apiClient.post('getCardList', params);
@@ -275,6 +276,18 @@ getCardList: async (params: Record<string, unknown> = {}) => {
 
   } catch (error) {
     console.error('Error in getCardList:', error);
+    throw error;
+  }
+},
+getPaymentMethods: async (params: Record<string, unknown> = {}) => {
+  try {
+    const response = await apiClient.post('/getPaymentMethods', params); 
+    console.log('user cards resp', response.data);
+
+    return response.data;
+
+  } catch (error) {
+    console.error('Error fetching user cards:', error);
     throw error;
   }
 },

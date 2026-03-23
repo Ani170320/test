@@ -4,9 +4,9 @@ import { useAuth } from "./AuthContext";
 
 interface UserCard {
   cardName: string;
-  cardType: string;
+  pmtType: string;
   network: string;
-  bankName: string; // ✅ FIX ADDED
+  bankName: string;
 }
 
 interface UserCardContextType {
@@ -15,7 +15,7 @@ interface UserCardContextType {
   cardList: any[];
   fetchCards: () => Promise<void>;
   addCard: (card: any) => Promise<void>;
-  deleteCard: (id: string) => Promise<void>;
+  deleteCard: (index: number) => Promise<void>;
   getFilteredBanks: (cardType: string, network: string) => string[];
 }
 
@@ -29,14 +29,17 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const fetchCards = async () => {
     try {
-      const response = await HomeService.getCardList({});
+      console.log("user:", user);
 
-      const cardListData = response?.cardList || [];
+      // 🔹 1. GET CARD LIST (for dropdown)
+      const response = await HomeService.getCardList({});
+      console.log("cardList API resp:", response);
+
+      const cardListData = response?.cardList || response?.data || [];
 
       setCardList(cardListData);
 
       let bankSet = new Set<string>();
-
       cardListData.forEach((card: any) => {
         if (card.bankName) {
           bankSet.add(card.bankName);
@@ -45,7 +48,29 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       setBanks(Array.from(bankSet));
 
-      // ❌ REMOVED setCards([])
+      // 🔹 2. GET USER SAVED CARDS
+      let uidToUse = user?.uid || "test-user";
+
+      const userResp = await HomeService.getPaymentMethods({
+        uid: uidToUse,
+      });
+
+      console.log("user saved cards:", userResp);
+
+      // ✅ 🔥 FIXED MAPPING HERE
+      const rawCards =
+        userResp?.payment_methods ||
+        userResp?.paymentMethods ||
+        [];
+
+      const formattedCards = rawCards.map((card: any) => ({
+        cardName: card.card_name,
+        pmtType: card.pmt_type,
+        network: card.network,
+        bankName: card.bank_name,
+      }));
+
+      setCards(formattedCards);
 
     } catch (error) {
       console.error("Error:", error);
@@ -79,28 +104,28 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return Array.from(bankSet);
   };
 
-  const addCard = async (card: any) => {
-    if (!user?.uid) return;
-
+  const addCard = async (payload: any) => {
     try {
-      await HomeService.addCard({
-        uid: user.uid,
-        ...card,
-      });
+      await HomeService.addPaymentMethod(payload);
 
-      // ✅ FIX: Refresh from backend
-      await fetchCards();
+      await fetchCards(); // refresh after add
 
     } catch (error) {
       console.error("Error adding card:", error);
     }
   };
 
-  const deleteCard = async (id: string) => {
-    console.log("Delete API not connected yet:", id);
-  };
+ const deleteCard = async (index: number) => {
+  try {
+    let updatedCards = [...cards];
+    updatedCards.splice(index, 1);
+    setCards(updatedCards);
+  } catch (error) {
+    console.error("Error deleting card:", error);
+  }
+};
 
-  useEffect(() => {
+  useEffect(() => { 
     fetchCards();
   }, []);
 
