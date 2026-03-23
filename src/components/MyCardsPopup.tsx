@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
 
@@ -8,30 +8,64 @@ interface Props {
 }
 
 const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
-  const { cards, banks, cardList, addCard } = useUserCards();
+  const { cards, cardList, addCard, getFilteredBanks } = useUserCards();
 
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
-
   const [cardType, setCardType] = useState<"credit" | "debit">("credit");
   const [bankName, setBankName] = useState("");
   const [cardName, setCardName] = useState("");
   const [network, setNetwork] = useState("");
 
-  const [search, setSearch] = useState("");
-  const [showDropdown, setShowDropdown] = useState(false);
+  const [bankSearch, setBankSearch] = useState("");
+  const [cardSearch, setCardSearch] = useState("");
 
-  if (!isOpen) return null;
+  const [showBankDropdown, setShowBankDropdown] = useState(false);
+  const [showCardDropdown, setShowCardDropdown] = useState(false);
 
-  // ✅ FINAL FILTER (TYPE + BANK + SEARCH)
+  const dropdownRef = useRef<any>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: any) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowBankDropdown(false);
+        setShowCardDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const filteredCards = cardList.filter((card: any) => {
+    let typeMatch = true;
+    let networkMatch = true;
+    let bankMatch = true;
+
+    if (cardType) typeMatch = card.cardType.toLowerCase() === cardType;
+    if (network) networkMatch = card.network.toUpperCase() === network;
+    if (bankName)
+      bankMatch =
+        card.bankName.toLowerCase().trim() ===
+        bankName.toLowerCase().trim();
+
     return (
-      bankName &&
-      cardType &&
-      card.bankName.toLowerCase().trim() === bankName.toLowerCase().trim() &&
-      card.cardType.toLowerCase() === cardType &&
-      card.cardName.toLowerCase().includes(search.toLowerCase())
+      typeMatch &&
+      networkMatch &&
+      bankMatch &&
+      card.cardName.toLowerCase().includes(cardSearch.toLowerCase())
     );
   });
+
+  let filteredBanks = getFilteredBanks(cardType, network);
+
+  let networks = [
+    { name: "VISA", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/visa.jpg" },
+    { name: "MASTERCARD", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/mastercard.jpg" },
+    { name: "RUPAY", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/rupay.jpg" },
+    { name: "AMEX", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/amex.jpg" }
+  ];
 
   const handleAddCard = async () => {
     if (!bankName || !cardName || !network) {
@@ -39,198 +73,215 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
       return;
     }
 
-    try {
-      await addCard({
-        bank_name: bankName,
-        card_name: cardName,
-        card_type: cardType,
-        network: network,
-      });
+    await addCard({
+      bank_name: bankName,
+      card_name: cardName,
+      card_type: cardType,
+      network: network,
+    });
 
-      // reset
-      setBankName("");
-      setCardName("");
-      setNetwork("");
-      setSearch("");
+    setBankName("");
+    setCardName("");
+    setNetwork("");
+    setBankSearch("");
+    setCardSearch("");
 
-      setActiveTab("cards");
-
-    } catch (error) {
-      console.log(error);
-    }
+    setActiveTab("cards");
   };
 
   return (
-    <div className="mycards-overlay">
-      <div className="mycards-modal">
+    <>
+      {isOpen && (
+        <div className="mycards-overlay">
+          <div className="mycards-modal" ref={dropdownRef}>
 
-        {/* Header */}
-        <div className="mycards-header">
-          <h2>My Cards</h2>
-          <span onClick={onClose} style={{ cursor: "pointer" }}>×</span>
-        </div>
-
-        {/* Tabs */}
-        <div className="mycards-tabs">
-          <div
-            className={`tab ${activeTab === "cards" ? "active" : ""}`}
-            onClick={() => setActiveTab("cards")}
-          >
-            My Cards ({cards.length})
-          </div>
-
-          <div
-            className={`tab ${activeTab === "add" ? "active" : ""}`}
-            onClick={() => setActiveTab("add")}
-          >
-            Add New Card
-          </div>
-        </div>
-
-        {/* MY CARDS */}
-        {activeTab === "cards" && (
-          <div className="cards-row">
-            {cards.length === 0 ? (
-              <div className="no-cards-box">
-                No cards added yet.
-              </div>
-            ) : (
-              cards.map((card: any, index: number) => (
-                <div key={index} className="card-box">
-                  <div className="card-top">
-                    <span>{card.network}</span>
-                  </div>
-
-                  <div className="card-bottom">
-                    <span>{card.cardName}</span>
-                    <span>{card.cardType}</span>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        )}
-
-        {/* ADD CARD */}
-        {activeTab === "add" && (
-          <>
-            {/* ✅ STEP 1: CARD TYPE (TOP) */}
-            <div className="form-group">
-              <label>Card Type</label>
-
-              <div className="card-type-toggle">
-                <div
-                  className={cardType === "credit" ? "type-btn active" : "type-btn"}
-                  onClick={() => {
-                    setCardType("credit");
-                    setSearch("");
-                    setCardName("");
-                    setNetwork("");
-                  }}
-                >
-                  Credit Card
-                </div>
-
-                <div
-                  className={cardType === "debit" ? "type-btn active" : "type-btn"}
-                  onClick={() => {
-                    setCardType("debit");
-                    setSearch("");
-                    setCardName("");
-                    setNetwork("");
-                  }}
-                >
-                  Debit Card
-                </div>
-              </div>
+            {/* HEADER */}
+            <div className="mycards-header">
+              <h2>My Cards</h2>
+              <span onClick={onClose}>×</span>
             </div>
 
-            {/* ✅ STEP 2: BANK */}
-            <div className="form-group">
-              <label>Bank Name</label>
-              <select
-                value={bankName}
-                onChange={(e) => {
-                  setBankName(e.target.value);
-                  setSearch("");
-                  setCardName("");
-                  setNetwork("");
-                }}
+            {/* TABS */}
+            <div className="mycards-tabs">
+              <div
+                className={`tab ${activeTab === "cards" ? "active" : ""}`}
+                onClick={() => setActiveTab("cards")}
               >
-                <option value="">Select Bank</option>
-                {banks.map((bank, index) => (
-                  <option key={index} value={bank}>
-                    {bank}
-                  </option>
-                ))}
-              </select>
+                My Cards ({cards.length})
+              </div>
+
+              <div
+                className={`tab ${activeTab === "add" ? "active" : ""}`}
+                onClick={() => setActiveTab("add")}
+              >
+                Add New Card
+              </div>
             </div>
 
-            {/* ✅ STEP 3: CARD SEARCH */}
-            <div className="form-group">
-              <label>Card Name</label>
+            {activeTab === "add" && (
+              <>
+                {/* CARD TYPE */}
+                <div className="form-group">
+                  <label>Card Type</label>
+                  <div className="card-type-toggle">
+                    <div
+                      className={cardType === "credit" ? "type-btn active" : "type-btn"}
+                      onClick={() => {
+                        setCardType("credit");
+                        setNetwork("");
+                        setBankName("");
+                        setCardName("");
+                      }}
+                    >
+                      Credit
+                    </div>
 
-              <div className="card-search-container">
-                <input
-                  type="text"
-                  placeholder="Search card"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setShowDropdown(true);
-                  }}
-                  onFocus={() => setShowDropdown(true)}
-                />
+                    <div
+                      className={cardType === "debit" ? "type-btn active" : "type-btn"}
+                      onClick={() => {
+                        setCardType("debit");
+                        setNetwork("");
+                        setBankName("");
+                        setCardName("");
+                      }}
+                    >
+                      Debit
+                    </div>
+                  </div>
+                </div>
 
-                {bankName && showDropdown && (
-                  <div className="card-dropdown">
-                    {filteredCards.length === 0 ? (
-                      <div className="no-data">No cards found</div>
-                    ) : (
-                      filteredCards.map((card: any, index: number) => (
-                        <div
-                          key={index}
-                          className="card-option"
-                          onClick={() => {
-                            setCardName(card.cardName);
-                            setCardType(card.cardType.toLowerCase());
-                            setNetwork(card.network);
-                            setSearch(card.cardName);
-                            setShowDropdown(false);
-                          }}
-                        >
-                          <div>{card.cardName}</div>
-                          <div className="card-sub">
-                            {card.cardType} • {card.network}
-                          </div>
-                        </div>
-                      ))
+                {/* NETWORK */}
+                <div className="form-group">
+                  <label>Card Network</label>
+                  <div className="network-row">
+                    {networks.map((n) => (
+                      <div
+                        key={n.name}
+                        className={network === n.name ? "network active" : "network"}
+                        onClick={() => {
+                          setNetwork(n.name);
+                          setBankName("");
+                          setCardName("");
+                        }}
+                      >
+                        <img src={n.img} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* BANK */}
+                <div className="form-group">
+                  <label>Bank Name</label>
+
+                  <div className="card-search-container">
+                    <input
+                      type="text"
+                      placeholder="Search bank"
+                      value={bankSearch}
+                      onChange={(e) => {
+                        setBankSearch(e.target.value);
+                        setShowBankDropdown(true);
+                      }}
+                      onFocus={() => setShowBankDropdown(true)}
+                    />
+
+                    {network && showBankDropdown && (
+                      <div className="card-dropdown">
+                        {filteredBanks.length === 0 ? (
+                          <div className="no-data">No banks found</div>
+                        ) : (
+                          filteredBanks
+                            .filter((b) =>
+                              b.toLowerCase().includes(bankSearch.toLowerCase())
+                            )
+                            .map((bank, i) => {
+                              let bankImg = cardList.find(
+                                (c: any) => c.bankName === bank
+                              )?.bankImage;
+
+                              return (
+                                <div
+                                  key={i}
+                                  className="card-option"
+                                  onClick={() => {
+                                    setBankName(bank);
+                                    setBankSearch(bank);
+                                    setShowBankDropdown(false);
+                                  }}
+                                >
+                                  <div className="card-row">
+                                    <img src={bankImg} className="bank-logo" />
+                                    <div className="card-title">{bank}</div>
+                                  </div>
+                                </div>
+                              );
+                            })
+                        )}
+                      </div>
                     )}
                   </div>
-                )}
-              </div>
-            </div>
+                </div>
 
-            {/* ✅ AUTO FILLED */}
-            <div className="form-group">
-              <label>Card Type</label>
-              <input value={cardType} readOnly />
-            </div>
+                {/* CARD NAME */}
+                <div className="form-group">
+                  <label>Card Name</label>
 
-            <div className="form-group">
-              <label>Network</label>
-              <input value={network} readOnly />
-            </div>
+                  <div className="card-search-container">
+                    <input
+                      type="text"
+                      placeholder="Search card"
+                      value={cardSearch}
+                      onChange={(e) => {
+                        setCardSearch(e.target.value);
+                        setShowCardDropdown(true);
+                      }}
+                      onFocus={() => setShowCardDropdown(true)}
+                    />
 
-            {/* BUTTON */}
-            <button className="addcard-button" onClick={handleAddCard}>
-              Add Card
-            </button>
-          </>
-        )}
+                    {bankName && network && showCardDropdown && (
+                      <div className="card-dropdown">
+                        {filteredCards.length === 0 ? (
+                          <div className="no-data">No cards found</div>
+                        ) : (
+                          filteredCards.map((card: any, i: number) => (
+                            <div
+                              key={i}
+                              className="card-option"
+                              onClick={() => {
+                                setCardName(card.cardName);
+                                setCardSearch(card.cardName);
+                                setShowCardDropdown(false);
+                              }}
+                            >
+                              <div className="card-row">
+                                <img src={card.bankImage} className="bank-logo" />
+                                <div className="card-text">
+                                  <div className="card-title">{card.cardName}</div>
+                                  <div className="card-sub">
+                                    {card.cardType} • {card.network}
+                                  </div>
+                                </div>
+                                <img src={card.networkImage} className="network-logo" />
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
 
-      </div>
-    </div>
+                <button className="addcard-button" onClick={handleAddCard}>
+                  Add Card
+                </button>
+              </>
+            )}
+
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

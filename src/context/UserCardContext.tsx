@@ -6,15 +6,17 @@ interface UserCard {
   cardName: string;
   cardType: string;
   network: string;
+  bankName: string; // ✅ FIX ADDED
 }
 
 interface UserCardContextType {
   cards: UserCard[];
   banks: string[];
-  cardList: any[]; // ✅ ADD THIS
+  cardList: any[];
   fetchCards: () => Promise<void>;
   addCard: (card: any) => Promise<void>;
   deleteCard: (id: string) => Promise<void>;
+  getFilteredBanks: (cardType: string, network: string) => string[];
 }
 
 const UserCardContext = createContext<UserCardContextType | null>(null);
@@ -22,7 +24,7 @@ const UserCardContext = createContext<UserCardContextType | null>(null);
 export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cards, setCards] = useState<UserCard[]>([]);
   const [banks, setBanks] = useState<string[]>([]);
-  const [cardList, setCardList] = useState<any[]>([]); // ✅ ADD THIS
+  const [cardList, setCardList] = useState<any[]>([]);
   const { user } = useAuth();
 
   const fetchCards = async () => {
@@ -31,7 +33,7 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       const cardListData = response?.cardList || [];
 
-      setCardList(cardListData); 
+      setCardList(cardListData);
 
       let bankSet = new Set<string>();
 
@@ -43,11 +45,38 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       setBanks(Array.from(bankSet));
 
-      setCards([]);
+      // ❌ REMOVED setCards([])
 
     } catch (error) {
       console.error("Error:", error);
     }
+  };
+
+  const getFilteredBanks = (cardType: string, network: string) => {
+    let filtered = cardList.filter((card: any) => {
+      let typeMatch = true;
+      let networkMatch = true;
+
+      if (cardType) {
+        typeMatch = card.cardType.toLowerCase() === cardType;
+      }
+
+      if (network) {
+        networkMatch = card.network.toUpperCase() === network;
+      }
+
+      return typeMatch && networkMatch;
+    });
+
+    let bankSet = new Set<string>();
+
+    filtered.forEach((card: any) => {
+      if (card.bankName) {
+        bankSet.add(card.bankName);
+      }
+    });
+
+    return Array.from(bankSet);
   };
 
   const addCard = async (card: any) => {
@@ -59,14 +88,8 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         ...card,
       });
 
-      setCards((prev) => [
-        ...prev,
-        {
-          cardName: card.card_name,
-          cardType: card.card_type,
-          network: card.network,
-        },
-      ]);
+      // ✅ FIX: Refresh from backend
+      await fetchCards();
 
     } catch (error) {
       console.error("Error adding card:", error);
@@ -82,7 +105,17 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   return (
-    <UserCardContext.Provider value={{ cards, banks, cardList, fetchCards, addCard, deleteCard }}>
+    <UserCardContext.Provider
+      value={{
+        cards,
+        banks,
+        cardList,
+        fetchCards,
+        addCard,
+        deleteCard,
+        getFilteredBanks,
+      }}
+    >
       {children}
     </UserCardContext.Provider>
   );
@@ -95,10 +128,11 @@ export const useUserCards = () => {
     return {
       cards: [],
       banks: [],
-      cardList: [], // ✅ ADD DEFAULT
+      cardList: [],
       fetchCards: async () => {},
       addCard: async () => {},
       deleteCard: async () => {},
+      getFilteredBanks: () => [],
     };
   }
 

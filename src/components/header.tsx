@@ -110,7 +110,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                 <div className="mob-search-section-1">
                     <div className='search-img-1'>
                         <img src="/assets/search.png" alt="Search" className="search-icon-1 w-5 h-5 mr-2" />
-                    </div>
+                    </div>  
                     
                     <div>
                         <input 

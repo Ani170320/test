@@ -256,4 +256,145 @@
       text-align: center;
     }
 }
+ /* 🔵 HERO (FIXED + RESPONSIVE + CLICKABLE) */
+.ai-splash {
+  background: linear-gradient(135deg, #6ea8ff, #8b9cff);
+  color: white;
+  margin: 10px 20px;
+  border-radius: 12px;
+
+  padding: 20px 30px;
+  min-height: 260px; /* ✅ flexible height */
   
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  z-index: 0;
+}
+
+/* 🔥 CONTAINER */
+.ai-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  gap: 20px; /* ✅ spacing fix */
+}
+
+/* LEFT */
+.ai-left {
+  width: 55%;
+  z-index: 2; /* ✅ ensure clickable */
+}
+
+/* BADGE */
+.ai-top-badge {
+  background: rgba(255,255,255,0.25);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* HEADING */
+.ai-heading {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.ai-subtext {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* STATS */
+.ai-stats {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 12px;
+}
+
+.ai-stats h3 {
+  font-size: 18px;
+}
+
+.ai-stats p {
+  font-size: 11px;
+}
+
+/* BUTTON */
+.ai-main-btn {
+  background: #ffe066;
+  color: black;
+  padding: 9px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+/* RIGHT */
+.ai-right {
+  width: 45%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔥 IMAGE FIX (MAIN FIX) */
+.ai-image {
+  width: 100%;
+  max-width: 280px; /* ✅ reduced size */
+  height: auto;
+  object-fit: contain;
+
+  pointer-events: none; /* ✅ FIX CLICK ISSUE */
+}
+
+/* 🔥 DOTS FIX */
+.slick-dots {
+  bottom: 10px;
+}
+
+/* 🔥 MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .ai-splash {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .ai-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ai-left {
+    width: 100%;
+  }
+
+  .ai-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ai-image {
+    max-width: 200px;
+    margin-top: 10px;
+  }
+
+  .ai-heading {
+    font-size: 24px;
+  }
+}

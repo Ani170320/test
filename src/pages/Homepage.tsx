@@ -14,6 +14,7 @@ import SearchList  from '../components/SearchList'
 import { useSearch } from '../context/SearchContext';
 
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import { useNavigate } from "react-router-dom";
 
 interface CategoryItem {
   icon: string;
@@ -41,7 +42,7 @@ const Home: React.FC = () => {
   const sliderRef = useRef<Slider | null>(null);
   const [vouchers, setVouchers] = useState<Offer[]>([]);
   const [offers, setOffers] = useState([]);
-  
+  let navigate = useNavigate();
   
   const { showSearchResults, setShowSearchResults, searchTerm, setSearchTerm } = useSearch();
 
@@ -244,9 +245,103 @@ const Home: React.FC = () => {
       },
     ],
   };
-  
+  const heroSettings = {
+  infinite: true,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: false,
+  dots: true,
+  autoplay: true,
+  autoplaySpeed: 2500,
+  speed: 500,
+  pauseOnHover: true, 
+};
   return (
     <div>
+<Slider {...heroSettings} className="ai-splash">
+
+  {/* 🔵 SLIDE 1 */}
+  <div>
+    <div className="ai-container">
+      <div className="ai-left">
+        <div className="ai-top-badge">⚡ 3 free searches remaining</div>
+
+        <h1 className="ai-heading">
+          Save More with <br /> Every Swipe
+        </h1>
+
+        <p className="ai-subtext">
+          Discover exclusive offers on your credit & debit cards.
+        </p>
+
+        <div className="ai-stats">
+          <div><h3>1M+</h3><p>Users</p></div>
+          <div><h3>₹500Cr+</h3><p>Savings</p></div>
+          <div><h3>500+</h3><p>Brands</p></div>
+        </div>
+
+        <button className="ai-main-btn">Explore Offers →</button>
+      </div>
+
+      <div className="ai-right">
+        <img src="/assets/flight.png" className="ai-image hero-img" />
+      </div>
+    </div>
+  </div>
+
+  {/* 🟡 SLIDE 2 */}
+  <div>
+    <div className="ai-container">
+      <div className="ai-left">
+        <div className="ai-top-badge">⚡ Get 3 FREE AI searches</div>
+
+        <h1 className="ai-heading">
+          Don’t search. Ask HiSave AI.
+        </h1>
+
+        <p className="ai-subtext">
+          Find the best offers instantly.
+        </p>
+
+        <button 
+          className="ai-main-btn"
+          onClick={() => navigate("/hisave-ai")}
+        >
+          Try HiSave AI →
+        </button>
+      </div>
+
+      <div className="ai-right">
+        <img src="/assets/ai-preview.png" className="ai-image hero-img" />
+      </div>
+    </div>
+  </div>
+
+  {/* 🟢 SLIDE 3 */}
+  <div>
+    <div className="ai-container">
+      <div className="ai-left">
+        <div className="ai-top-badge">💳 Your Cards. Your Offers.</div>
+
+        <h1 className="ai-heading">
+          All your card offers in one place
+        </h1>
+
+        <p className="ai-subtext">
+          Unlock personalized deals.
+        </p>
+
+        <button className="ai-main-btn">Add Your Cards →</button>
+      </div>
+
+      <div className="ai-right">
+        <img src="/assets/card.png" className="ai-image hero-img" />
+      </div>
+    </div>
+  </div>
+
+</Slider>
+
       {/* <Header /> */}
     {showSearchResults ? (
       <SearchList searchTerm={searchTerm} onBack={() => {setShowSearchResults(false); setSearchTerm('')}} />

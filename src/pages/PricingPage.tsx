@@ -17,7 +17,7 @@ const startPayment = async (amount: number, planName: string, ) => {
     const body = {
       reference_id: reference_id,
       uid: uid,
-      amount: amount * 100,
+      amount: amount,
       purpose_message: "HiSave subscription",
       expiry_time: 300,
       
