@@ -76,7 +76,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
       alert("Please fill all fields");
       return;
     }
-
+try{
     await addCard({
       uid: TEST_UID, // ✅ SAME UID
       paymentMethod: {
@@ -88,7 +88,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
         upiType: null
       }
     });
-
+ alert("✅ Card added successfully");
     setBankName("");
     setCardName("");
     setNetwork("");
@@ -96,6 +96,9 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
     setCardSearch("");
 
     setActiveTab("cards");
+      } catch (error) {
+    alert("❌ Failed to add card");
+      }
   };
 
   return (
