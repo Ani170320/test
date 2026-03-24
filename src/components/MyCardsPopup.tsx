@@ -155,7 +155,19 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                       </div>
 
                       <button
-                        onClick={() => deleteCard(index)}
+   onClick={async () => {
+  const confirmDelete = window.confirm("Are you sure you want to delete this card?");
+  
+  if (confirmDelete) {
+    let success = await deleteCard(card);
+
+    if (success) {
+      alert("🗑️ Card deleted successfully");
+    } else {
+      alert("❌ Failed to delete card");
+    }
+  }
+}}
                         style={{
                           background: "#ff4d4f",
                           color: "#fff",

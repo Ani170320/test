@@ -312,7 +312,8 @@
   margin: 0;
   border-radius: 20px;
   padding: 30px 40px;
-  height: 380px;
+  min-height: 400px;
+  height: auto;
   display: flex;
   align-items: center;
   position: relative;
@@ -432,7 +433,8 @@
   align-items: center;
   position: relative;
   z-index: 1;
-  transform: translateX(40px); /* Push the entire right column to visually match the left gap by negating PNG transparent padding */
+  transform: translateX(40px);
+  /* Push the entire right column to visually match the left gap by negating PNG transparent padding */
 }
 
 .ai-img-col::before {
@@ -456,7 +458,56 @@
   object-fit: contain;
   object-position: right center;
   pointer-events: none;
-  transform: scale(1.18); /* Make it perfectly big and fit */
+  transform: scale(1.18);
+  /* Make it perfectly big and fit */
+}
+
+/* 🔥 MEDIUM RESPONSIVE (Tablets & Small Laptops) */
+@media (max-width: 1024px) {
+  .ai-splash {
+    padding: 30px 30px;
+  }
+
+  .ai-heading {
+    font-size: 27px;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .ai-subtext {
+    font-size: 14px;
+    max-width: 360px;
+    margin-bottom: 12px;
+  }
+
+  .ai-stats {
+    gap: 15px;
+    margin-bottom: 12px;
+  }
+
+  .ai-stats h3 {
+    font-size: 17px;
+  }
+
+  .ai-image {
+    max-width: 360px;
+    height: 300px;
+    transform: scale(1.2) translateX(10px);
+  }
+
+  .ai-img-col {
+    transform: translateX(10px);
+  }
+
+  .ai-img-col::before {
+    width: 380px;
+    height: 380px;
+  }
+
+  .ai-main-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
 }
 
 /* 🔥 MOBILE RESPONSIVE */
@@ -488,7 +539,7 @@
   .ai-stats>div {
     align-items: center;
   }
-  
+
   .ai-main-btn {
     align-self: center;
   }

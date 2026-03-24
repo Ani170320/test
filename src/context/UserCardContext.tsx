@@ -16,7 +16,7 @@ interface UserCardContextType {
   cardList: any[];
   fetchCards: () => Promise<void>;
   addCard: (card: any) => Promise<void>;
-   deleteCard: (id: number) => Promise<void>;
+  deleteCard: (card: any) => Promise<boolean>;
   getFilteredBanks: (cardType: string, network: string) => string[];
 }
 
@@ -32,7 +32,7 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       console.log("user:", user);
 
-      // 🔹 1. GET CARD LIST (for dropdown)
+      // 🔹 1. GET CARD LIST
       const response = await HomeService.getCardList({});
       console.log("cardList API resp:", response);
 
@@ -58,13 +58,13 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       console.log("user saved cards:", userResp);
 
-      // ✅ 🔥 FIXED MAPPING HERE
       const rawCards =
         userResp?.payment_methods ||
         userResp?.paymentMethods ||
         [];
 
       const formattedCards = rawCards.map((card: any) => ({
+        id: card.user_pmt_id,
         cardName: card.card_name,
         pmtType: card.pmt_type,
         network: card.network,
@@ -105,6 +105,7 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return Array.from(bankSet);
   };
 
+  // ✅ FIXED ADD CARD
   const addCard = async (payload: any) => {
     try {
       await HomeService.addPaymentMethod(payload);
@@ -116,15 +117,42 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
- const deleteCard = async (index: number) => {
-  try {
-    let updatedCards = [...cards];
-    updatedCards.splice(index, 1);
-    setCards(updatedCards);
-  } catch (error) {
-    console.error("Error deleting card:", error);
-  }
-};
+  // ✅ FIXED DELETE CARD (INSTANT UI UPDATE)
+  const deleteCard = async (card: any) => {
+    try {
+      let uidToUse = user?.uid || "test-user";
+
+      console.log("CARD SENT FOR DELETE:", card);
+
+      let payload = {
+        uid: uidToUse,
+        paymentMethod: {
+          pmtType: card.pmtType.replace(" card", ""),
+          network: card.network,
+          cardName: card.cardName,
+          bankName: card.bankName,
+          walletType: null,
+          upiType: null
+        }
+      };
+
+      console.log("DELETE PAYLOAD:", payload);
+
+      let res = await HomeService.deletePaymentMethod(payload);
+
+      console.log("DELETE RESPONSE:", res);
+
+      // 🔥 IMPORTANT: update UI immediately
+      let updatedCards = cards.filter((c) => c.id !== card.id);
+      setCards(updatedCards);
+
+      return true;
+
+    } catch (error) {
+      console.error("Error deleting card:", error);
+      return false;
+    }
+  };
 
   useEffect(() => { 
     fetchCards();
@@ -157,7 +185,7 @@ export const useUserCards = () => {
       cardList: [],
       fetchCards: async () => {},
       addCard: async () => {},
-      deleteCard: async () => {},
+      deleteCard: async () => false,
       getFilteredBanks: () => [],
     };
   }

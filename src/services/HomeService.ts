@@ -2,13 +2,13 @@ import axios, { AxiosInstance } from 'axios';
 
 
 const apiClient: AxiosInstance = axios.create({
-   //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
+   baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
     //baseURL: 'http://localhost:5000/',
     //baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
     //baseURL: 'https://a1f8-113-199-229-235.ngrok-free.app/',
       //baseURL: 'https://e2r6ag63u9.ap-south-1.awsapprunner.com',
 //baseURL:'https://185e-2400-1a00-4ba0-996d-d463-6c30-65c2-2e24.ngrok-free.app',
-baseURL:'https://6a70-2407-1400-aa29-d9c0-713b-a9c7-19fb-e289.ngrok-free.app',
+//baseURL:'https://6a70-2407-1400-aa29-d9c0-713b-a9c7-19fb-e289.ngrok-free.app',
    
     headers: {
         'Content-Type': 'application/json',
@@ -288,6 +288,16 @@ getPaymentMethods: async (params: Record<string, unknown> = {}) => {
 
   } catch (error) {
     console.error('Error fetching user cards:', error);
+    throw error;
+  }
+},
+deletePaymentMethod: async (params: Record<string, unknown> = {}) => {
+  try {
+    const response = await apiClient.post('/deletePaymentMethod', params);
+    console.log('delete payment method resp', response.data);
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting card:', error);
     throw error;
   }
 },
