@@ -258,19 +258,19 @@
 }
  /* 🔵 HERO (FIXED + RESPONSIVE + CLICKABLE) */
 .ai-splash {
-  background: linear-gradient(135deg, #6ea8ff, #8b9cff);
+  background: linear-gradient(135deg, #5f8cff, #7f8dff, #9aa8ff);
   color: white;
   margin: 10px 20px;
-  border-radius: 12px;
+  border-radius: 16px;
 
-  padding: 20px 30px;
-  min-height: 260px; /* ✅ flexible height */
-  
+  padding: 30px 40px;
+  min-height: 280px;
+
   display: flex;
   align-items: center;
 
   position: relative;
-  z-index: 0;
+  overflow: hidden;
 }
 
 /* 🔥 CONTAINER */
@@ -312,7 +312,9 @@
 /* TEXT */
 .ai-subtext {
   font-size: 14px;
-  margin-bottom: 8px;
+  opacity: 0.9;
+  line-height: 1.5;
+  max-width: 420px;
 }
 
 /* STATS */
@@ -324,33 +326,41 @@
 
 .ai-stats h3 {
   font-size: 18px;
+  font-weight: 700;
 }
 
 .ai-stats p {
   font-size: 11px;
+  opacity: 0.8;
 }
-
 /* BUTTON */
 .ai-main-btn {
   background: #ffe066;
   color: black;
-  padding: 9px 20px;
+  padding: 10px 22px;
   border-radius: 25px;
   font-size: 13px;
   font-weight: bold;
   border: none;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ai-main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
 }
 
 /* RIGHT */
-.ai-right {
-  width: 45%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-
-  position: relative;
-  z-index: 1;
+.ai-right::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: rgba(255,255,255,0.15);
+  filter: blur(60px);
+  border-radius: 50%;
+  z-index: 0;
 }
 
 /* 🔥 IMAGE FIX (MAIN FIX) */
@@ -364,8 +374,18 @@
 }
 
 /* 🔥 DOTS FIX */
+.slick-dots li button:before {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+}
+
+.slick-dots li.slick-active button:before {
+  color: #ffffff;
+  opacity: 1;
+}
+
 .slick-dots {
-  bottom: 10px;
+  bottom: 8px;
 }
 
 /* 🔥 MOBILE RESPONSIVE */

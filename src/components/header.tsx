@@ -99,7 +99,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
             <div className='lap-tab header-section'> 
                                 
                 <div className="logo-section">
-                    <img src="/assets/logo.png" alt="HiSave" className="header-logo w-10 h-10" onClick={goToHome}/>
+                    <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
                 </div>
 <button
         className="nav-btn"
@@ -128,7 +128,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                     {/* ✅ HiSave AI Button Added */}
                     <div className="ai-section d-flex align-items-center" onClick={goToAi}>
                         <span className="header-text" style={{cursor:"pointer"}}>
-                            ✨ HiSave AI
+                            ✨ HISAVE AI
                         </span>
                     </div>
 
@@ -168,7 +168,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
             <div className='mob mob-header-section'> 
                 
                 <div className="logo-section">
-                    <img src="/assets/logo.png" alt="HiSave" className="header-logo w-10 h-10" onClick={goToHome}/>
+                   <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
                 </div>
 
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">

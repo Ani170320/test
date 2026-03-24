@@ -19,7 +19,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   const [network, setNetwork] = useState("");
 
   const [bankSearch, setBankSearch] = useState("");
-  const [cardSearch, setCardSearch] = useState("");
+  const [cardSearch, setCardSearch] = useState(""); 
 
   const [showBankDropdown, setShowBankDropdown] = useState(false);
   const [showCardDropdown, setShowCardDropdown] = useState(false);

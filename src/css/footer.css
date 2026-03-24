@@ -1,5 +1,6 @@
 .lap-mob-footer {
   display: flex;
+  
 }
 
 
@@ -99,3 +100,11 @@
   .mob-view {
     display: none;
   }
+.footer-logo img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+   display: flex;
+  align-items: center
+}
+    

@@ -258,67 +258,75 @@ const Home: React.FC = () => {
 };
   return (
     <div>
-<Slider {...heroSettings} className="ai-splash">
+
+
+ <Slider {...heroSettings}>
 
   {/* 🔵 SLIDE 1 */}
-  <div>
+  <div className="ai-splash">
     <div className="ai-container">
       <div className="ai-left">
         <div className="ai-top-badge">⚡ 3 free searches remaining</div>
 
         <h1 className="ai-heading">
-          Save More with <br /> Every Swipe
+          Paying Full Price? <br /> Not Anymore.
         </h1>
 
         <p className="ai-subtext">
-          Discover exclusive offers on your credit & debit cards.
+          Don't swipe blind. Link your Visa, RuPay, or Mastercard to instantly unlock hidden discounts and cashbacks on your favorite brands.
         </p>
 
         <div className="ai-stats">
-          <div><h3>1M+</h3><p>Users</p></div>
-          <div><h3>₹500Cr+</h3><p>Savings</p></div>
           <div><h3>500+</h3><p>Brands</p></div>
+          <div><h3>All</h3><p>Major Banks</p></div>
+          <div><h3>100%</h3><p>Secure</p></div>
         </div>
 
-        <button className="ai-main-btn">Explore Offers →</button>
+        <button className="ai-main-btn">Explore Card Offers →</button>
       </div>
 
       <div className="ai-right">
-        <img src="/assets/flight.png" className="ai-image hero-img" />
+        <img src="/assets/flight.png" className="ai-image" />
       </div>
     </div>
   </div>
 
   {/* 🟡 SLIDE 2 */}
-  <div>
+  <div className="ai-splash">
     <div className="ai-container">
       <div className="ai-left">
-        <div className="ai-top-badge">⚡ Get 3 FREE AI searches</div>
+        <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
         <h1 className="ai-heading">
-          Don’t search. Ask HiSave AI.
+          Just Ask. <br /> We’ll Find the Savings.
         </h1>
 
         <p className="ai-subtext">
-          Find the best offers instantly.
+          Meet HiSAVE AI. Tell us what you're looking for—from "cheapest flights" to "local takeout"—unlock the best offers tailored to your cards.
         </p>
+
+        <div className="ai-stats">
+          <div><h3>Max</h3><p>Cashbacks</p></div>
+          <div><h3>Instant</h3><p>Discovery</p></div>
+          <div><h3>100%</h3><p>Secure</p></div>
+        </div>
 
         <button 
           className="ai-main-btn"
           onClick={() => navigate("/hisave-ai")}
         >
-          Try HiSave AI →
+          Ask HiSAVE AI →
         </button>
       </div>
 
       <div className="ai-right">
-        <img src="/assets/ai-preview.png" className="ai-image hero-img" />
+        <img src="/assets/ai-preview.png" className="ai-image" />
       </div>
     </div>
   </div>
 
   {/* 🟢 SLIDE 3 */}
-  <div>
+  <div className="ai-splash">
     <div className="ai-container">
       <div className="ai-left">
         <div className="ai-top-badge">💳 Your Cards. Your Offers.</div>
@@ -335,7 +343,7 @@ const Home: React.FC = () => {
       </div>
 
       <div className="ai-right">
-        <img src="/assets/card.png" className="ai-image hero-img" />
+        <img src="/assets/card.png" className="ai-image" />
       </div>
     </div>
   </div>

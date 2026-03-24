@@ -7,6 +7,7 @@ interface UserCard {
   pmtType: string;
   network: string;
   bankName: string;
+  id: number;
 }
 
 interface UserCardContextType {
@@ -15,7 +16,7 @@ interface UserCardContextType {
   cardList: any[];
   fetchCards: () => Promise<void>;
   addCard: (card: any) => Promise<void>;
-  deleteCard: (index: number) => Promise<void>;
+   deleteCard: (id: number) => Promise<void>;
   getFilteredBanks: (cardType: string, network: string) => string[];
 }
 

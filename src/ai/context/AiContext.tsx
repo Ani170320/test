@@ -28,13 +28,14 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       transports: ["polling", "websocket"],
       withCredentials: false
     });
+    
 
     socketRef.current.on("chat response new line", (msg: string) => {
      const cleanedMsg = msg
 
-  .replace(/\[\d+:\d+†.*?\]/g, "")   // [4:0†file.json]
-  .replace(/【.*?】/g, "")           // 
-  .replace(/\[\d+†.*?\]/g, "");      // [4†file]
+  .replace(/\[\d+:\d+†.*?\]/g, "")   
+  .replace(/【.*?】/g, "")           
+  .replace(/\[\d+†.*?\]/g, "");      
 
       setMessages(prev => {
         if (prev.length === 0) return prev;

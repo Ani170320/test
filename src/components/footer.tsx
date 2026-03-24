@@ -12,7 +12,7 @@ const Footer = () => {
             {/* Left Column */}
             <div className="flex flex-col items-start">
                 <div className='footer-logo'>
-                    <img src="/assets/HiSave.png" alt="HiSave Logo" className="mb-4" />
+                    <img src="/assets/hisave_logo.png" alt="HiSave Logo" className="mb-4" />
                 </div>
 
                 <div className='lap-view'>
