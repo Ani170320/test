@@ -250,6 +250,7 @@ const Home: React.FC = () => {
   slidesToShow: 1,
   slidesToScroll: 1,
   arrows: false,
+  fade: true,
   dots: true,
   autoplay: true,
   autoplaySpeed: 2500,
@@ -265,10 +266,7 @@ const Home: React.FC = () => {
   {/* 🔵 SLIDE 1 */}
   <div className="ai-splash">
     <div className="ai-container">
-      <div className="ai-btn-col">
-        <button className="ai-main-btn">Explore Card Offers →</button>
-      </div>
-      <div className="ai-center-text">
+      <div className="ai-text-block">
         <div className="ai-top-badge">⚡ 3 free searches remaining</div>
 
         <h1 className="ai-heading">
@@ -284,9 +282,11 @@ const Home: React.FC = () => {
           <div><h3>All</h3><p>Major Banks</p></div>
           <div><h3>100%</h3><p>Secure</p></div>
         </div>
+
+        <button className="ai-main-btn">Explore Card Offers →</button>
       </div>
 
-      <div className="ai-right-img">
+      <div className="ai-img-col">
         <img src="/assets/flight.png" className="ai-image" />
       </div>
     </div>
@@ -295,15 +295,7 @@ const Home: React.FC = () => {
   {/* 🟡 SLIDE 2 */}
   <div className="ai-splash">
     <div className="ai-container">
-      <div className="ai-btn-col">
-        <button 
-          className="ai-main-btn"
-          onClick={() => navigate("/hisave-ai")}
-        >
-          Ask HiSAVE AI →
-        </button>
-      </div>
-      <div className="ai-center-text">
+      <div className="ai-text-block">
         <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
         <h1 className="ai-heading">
@@ -319,9 +311,16 @@ const Home: React.FC = () => {
           <div><h3>Instant</h3><p>Discovery</p></div>
           <div><h3>100%</h3><p>Secure</p></div>
         </div>
+
+        <button 
+          className="ai-main-btn"
+          onClick={() => navigate("/hisave-ai")}
+        >
+          Ask HiSAVE AI →
+        </button>
       </div>
 
-      <div className="ai-right-img">
+      <div className="ai-img-col">
         <img src="/assets/card.png" className="ai-image" />
       </div>
     </div>
@@ -330,10 +329,7 @@ const Home: React.FC = () => {
   {/* 🟢 SLIDE 3 */}
   <div className="ai-splash">
     <div className="ai-container">
-      <div className="ai-btn-col">
-        <button className="ai-main-btn">Add Your Card →</button>
-      </div>
-      <div className="ai-center-text">
+      <div className="ai-text-block">
         <div className="ai-top-badge">🔒 100% Safe & Secure</div>
 
         <h1 className="ai-heading">
@@ -351,9 +347,11 @@ const Home: React.FC = () => {
           <div><h3>Zero</h3><p>Sensitive Data</p></div>
           <div><h3>100%</h3><p>Secure</p></div>
         </div>
+
+        <button className="ai-main-btn">Add Your Card →</button>
       </div>
 
-      <div className="ai-right-img">
+      <div className="ai-img-col">
         <img src="/assets/card.png" className="ai-image" />
       </div>
     </div>
