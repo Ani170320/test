@@ -9,6 +9,30 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSearch } from '../context/SearchContext';
 
+const HiSaveAILogo = () => (
+  <svg width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="ai-logo-svg">
+    <circle cx="50" cy="50" r="48" fill="white" stroke="#E2E8F0" strokeWidth="2.5" />
+    <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#F97316" textAnchor="middle">Hi</text>
+    
+    <path d="M 72 16 Q 72 28 84 32 Q 72 36 72 48 Q 72 36 60 32 Q 72 28 72 16" fill="url(#starGrad)"/>
+    
+    <path d="M 22 70 Q 22 54 36 54 L 64 54 Q 78 54 78 70 L 78 98 L 22 98 Z" fill="white" stroke="#CBD5E1" strokeWidth="3" />
+    
+    <circle cx="38" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5"/>
+    <circle cx="38" cy="74" r="4" fill="black"/>
+    
+    <circle cx="62" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5"/>
+    <circle cx="62" cy="74" r="4" fill="black"/>
+
+    <defs>
+      <linearGradient id="starGrad" x1="60" y1="16" x2="84" y2="48">
+        <stop offset="0%" stopColor="#F97316" />
+        <stop offset="100%" stopColor="#3B82F6" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
 const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
     const [isLoading, setLoading] = useState(false);
     const [searchWords, setSearchWords] = useState('')
@@ -126,10 +150,8 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ HiSave AI Button Added */}
-                    <div className="ai-section d-flex align-items-center" onClick={goToAi}>
-                        <span className="header-text" style={{cursor:"pointer"}}>
-                            ✨ HISAVE AI
-                        </span>
+                    <div className="ai-btn" onClick={goToAi} title="HiSave AI">
+                        <HiSaveAILogo />
                     </div>
 
                     <div className="getapp-section d-flex align-items-center" onClick={getApp}>
@@ -174,8 +196,8 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ AI Button Mobile */}
-                    <div onClick={goToAi} style={{marginRight:"12px", cursor:"pointer"}}>
-                        ✨
+                    <div className="ai-btn" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSave AI">
+                        <HiSaveAILogo />
                     </div>
 
                     <div className="cart-section d-flex align-items-center" onClick={cartPage}>
