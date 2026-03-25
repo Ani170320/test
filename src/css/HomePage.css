@@ -560,3 +560,775 @@
     font-size: 28px;
   }
 }
+
+/* ===================================== */
+/* TRENDING OFFERS (Vertical Product Cards) */
+/* ===================================== */
+
+.trending-product-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+}
+
+.trending-product-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* Soft floating shadow */
+  transform: translateY(-4px);
+}
+
+.trending-product-img-box {
+  width: 100%;
+  height: 150px;
+  padding: 8px; /* Tighter padding means the image fits larger */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.trending-product-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.trending-product-card:hover .trending-product-img-box img {
+  transform: scale(1.05); /* Soft pop on hover */
+}
+
+.trending-product-content {
+  padding: 12px 16px 16px 16px; /* Tighter padding for a smaller card footprint */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.trending-brand {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 4px; /* Tighter spacing */
+}
+
+.trending-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 12px; /* Tighter spacing */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Truncate if long */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.trending-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px; /* Tighter spacing */
+  flex-wrap: wrap;
+}
+
+.trending-price-current {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.trending-price-old {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.trending-discount {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d4ed8; /* Blue highlight */
+}
+
+.trending-divider {
+  border-top: 1px dashed #cbd5e1;
+  margin: 0 0 12px 0; 
+}
+
+.trending-cashback-pill {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px; /* Tighter padding */
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 16px; /* Tighter margin */
+}
+
+.trending-bottom {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.trending-best-price-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.trending-best-price-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* ===================================== */
+/* FLASH DEALS (Premium Horizontal Carousel) */
+/* ===================================== */
+
+.flash-deals-wrapper {
+  margin-top: 60px;
+  background-color: transparent;
+  position: relative;
+}
+
+.flash-card-premium {
+  /* HiSave Brand Premium Blue/Navy Gradient */
+  background: linear-gradient(135deg, #020617 0%, #1e3a8a 50%, #0f172a 100%);
+  border-radius: 16px;
+  display: flex;
+  overflow: hidden;
+  height: 220px;
+  position: relative;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  margin: 10px 5px; /* Give room for shadow & slider spacing */
+}
+
+/* Elegant tech dot-matrix overlay */
+.flash-card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.flash-premium-content {
+  width: 52%; /* Fix width strictly avoiding the white image edge */
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  z-index: 2; /* Sit above the background */
+  box-sizing: border-box; /* PRVS PADDING OVERFLOWED BOUNDARY! */
+}
+
+.flash-premium-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flash-premium-logo {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  width: 80px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.flash-premium-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flash-premium-star-icon {
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.flash-premium-text-block {
+  margin-top: auto;
+}
+
+.flash-premium-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.flash-premium-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #f1f5f9;
+  margin-bottom: 16px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.flash-premium-badge {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px 14px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.flash-badge-icon {
+  background: #2563eb; /* Blue CK brand icon */
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.flash-premium-image {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  bottom: 20px;
+  width: 40%;
+  z-index: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Remove gradient mask entirely since we use a boxed image now */
+.flash-premium-image::before {
+  display: none;
+}
+
+.flash-premium-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.flash-premium-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: white;
+  color: #2563eb;
+  border: none;
+  font-weight: 800;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.flash-premium-btn:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.flash-slider .slick-prev {
+  left: -30px;
+  z-index: 10;
+}
+.flash-slider .slick-next {
+  right: -30px;
+  z-index: 10;
+}
+.flash-slider .slick-prev:before, .flash-slider .slick-next:before {
+  color: #1e293b;
+  font-size: 32px;
+}
+
+/* ===================================== */
+/* MODERN OFFER CARDS (Popular, Personalized, All) */
+/* ===================================== */
+
+.modern-offer-card {
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+}
+
+.modern-offer-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+}
+
+.modern-badge-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #2563eb;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(37,99,235,0.3);
+}
+
+.modern-badge-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f0fdf4;
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.modern-offer-img-box {
+  width: 100%;
+  height: 160px;
+  background: #f1f5f9;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modern-offer-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.modern-offer-card:hover .modern-offer-img-box img {
+  transform: scale(1.05);
+}
+
+.modern-offer-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.modern-category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modern-category-pill {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 16px;
+  text-transform: capitalize;
+}
+
+.modern-network-logo {
+  font-family: 'Arial', sans-serif;
+  font-weight: 900;
+  color: #1a1f71;
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+
+.modern-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.modern-merchant {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.modern-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.modern-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.modern-date {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modern-arrow {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  padding: 0 12px;
+}
+
+.section-title-block h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+.section-action-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding-right: 12px;
+}
+
+.personalized-wrapper {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 32px 16px;
+  margin: 20px 0 40px 0;
+}
+
+/* ===================================== */
+/* HORIZONTAL TRENDING OFFERS */
+/* ===================================== */
+
+.trending-hz-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  display: flex;
+  height: 140px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04); 
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.trending-hz-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.trending-hz-left {
+  width: 42%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.trending-hz-logo {
+  height: 20px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.trending-hz-logo img {
+  max-width: 60px;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.trending-hz-img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.trending-hz-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.trending-hz-right {
+  width: 58%;
+  padding: 16px 16px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.trending-hz-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-hz-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===================================== */
+/* USER PROVIDED EXACT CSS IMPLEMENTATION  */
+/* ===================================== */
+
+.custom-card-wrapper {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12.32px;
+    display: flex;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.offer-image {
+    margin: 9.85px;
+    border-radius: 12.32px;
+    width: 40%;
+    height: 185.99px;
+    object-fit: contain; /* Added safely to prevent distortion */
+}
+
+.offer-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 19.71px; /* Desktop default */
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #0f172a;
+}
+  
+.offer-text {
+    font-family: Inter, sans-serif;
+    font-weight: 400; 
+    font-size: 14.78px;
+    line-height: 20px;
+    letter-spacing: -0.37px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    color: #475569;
+}
+
+.source-image {
+    position: absolute;
+    width: 49px;
+    height: 45px;
+    border-radius: 12.32px;
+    margin-top: 5px;
+    margin-left: 5px;
+    object-fit: contain;
+    background: white; 
+}
+
+.text-style{
+    overflow-wrap: normal;
+    width: 60%;
+    padding: 24px 16px 16px 4px; /* Align text properly next to image */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.cash-badge {
+    width: 140px;
+    height: 24.85px;
+    padding: 4.93px 12.32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12.32px;
+    border-radius: 32.02px;
+    border: 1.23px solid #00774F;
+}
+
+.voucher-badge {
+    width: 76px;
+    height: 25px;
+    gap: 12.32px;
+    padding: 4.93px 12.32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 32.02px;
+    border: 1.23px solid #FF6B00;
+}
+  
+.cash-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12.32px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #00774F;
+    white-space: nowrap;
+}
+
+.voucher-text {
+    font-family: Inter, sans-serif;
+    font-weight: 600;
+    font-size: 12.32px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #FF6B00;
+}
+
+/* Tablet view*/
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .offer-image {
+      margin: 9px;
+      border-radius: 11.25px;
+      width: 40%;
+      height: 169.93px;
+    }
+
+    .offer-title {
+        font-size: 18.01px;
+    }
+
+    .offer-text {
+        font-size: 13.5px;
+        letter-spacing: -0.34px;
+        line-height: 15px;
+    }
+}
+  
+/* mobile view */
+@media screen and (max-width: 425px) {
+    .offer-image {
+        margin: 8px;
+        border-radius: 10px;
+        width: 40%;
+        height: 151px;
+    }
+
+    .offer-title {
+        font-size: 16px;
+    }
+
+    .offer-text {
+        font-size: 12px;
+        letter-spacing: -0.3px;
+        line-height: 15px;
+    }
+
+    .source-image{
+        width: 40px;
+        height: 37px;
+        border-radius: 10px;
+        margin-top: 3px;
+        margin-left: 3px;
+    }
+}

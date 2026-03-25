@@ -1,8 +1,8 @@
 // OfferList.tsx
-import React, { useEffect, useState } from 'react';
-import '../css/offerList.css'
+import React from 'react';
+import '../css/offerList.css';
+import '../css/HomePage.css'; 
 import { useNavigate } from 'react-router-dom';
-
 
 interface Offer {
   sourceImageLink: string;
@@ -11,86 +11,69 @@ interface Offer {
   merchantName: string;
   shortTitle: string;
   source: string;
-  // summary?: string;
-  
   [key: string]: string;
-  title:string;
+  title: string;
 }
 
 interface OfferListProps {
   offers: Offer[];
+  title?: string;
+  subtitle?: string;
+  actionNode?: React.ReactNode;
+  disableContainer?: boolean;
+  columns?: 3 | 4;
 }
 
-const OfferList: React.FC<OfferListProps> = ({ offers }) => {
-  const navigate = useNavigate();  // Create a navigate function
-  
-  
-  useEffect(()=>{
-    window.scrollTo(0, 0);
-  }, [])
+const OfferList: React.FC<OfferListProps> = ({ 
+  offers, 
+  title = "Trending Offers", 
+  subtitle, 
+  actionNode,
+  disableContainer = false,
+  columns = 3
+}) => {
+  const navigate = useNavigate();
 
-  
-  // Function to handle the card click
   const cardDetails = (offer: Offer) => {
-    // Navigate to the OfferDetails page, passing the offer as state        
     navigate(`/offer-details/${offer.offerId}`, { state: { offer } });
   };
 
-
-  return (
-    <div className="container py-5">
-      <div className="row g-4 justify-content-center">
+  const content = (
+    <>
+      <div className="section-header-row">
+        <div className="section-title-block">
+          <h3>{title}</h3>
+          {subtitle && <p className="section-subtitle">{subtitle}</p>}
+        </div>
+        {actionNode && <div className="section-action-text">{actionNode}</div>}
+      </div>
+      
+      <div className="row g-4">
         {offers.map((offer) => {
-          const hasCashback = offer.summary?.toLowerCase().includes('cashback');
-          const hasVouchers = offer.source?.toLowerCase().includes('vouchers_edenred');
-
+          const colClass = columns === 4 ? "col-12 col-md-6 col-lg-3" : "col-12 col-md-6 col-lg-4";
           return (
-            <div key={offer.offerId} className="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
-              <div className="card h-100 shadow-sm overflow-hidden rounded-3">
-                <div className="d-flex w-100" style={{ cursor: 'pointer' }}  onClick={() => cardDetails(offer)}>
-                  {/* Image section */}
-                  <img
-                    src={offer.offerImageLink}
-                    alt={offer.title}
-                    className="offer-image rounded-3 card-align" 
-                  />
-                  <img
-                    src={offer.sourceImageLink}
-                    alt={offer.title}
-                    className="source-image mt-2 ms-2 card-align"
-                  />
-                  {/* Right content */}
-                  <div className="p-3 d-flex flex-column justify-content-start text-style" >
-                    {/* Merchant name */}
-                    <h5 className="offer-title mb-2">{offer.merchantName}</h5>
-
-                    {/* Short title */}
-                    <p className="offer-text mb-2" style={{ maxHeight: '70px', overflow: 'hidden' }}>
-                      {offer.summary}
-                    </p>
-
-                    {/* Cashback badge */}
-                    {/* {hasVouchers && (
-                      <div className="cash-badge mt-2 align-self-start">
-                           <span className="cash-text">Up to 95% Cashback</span>
-                      </div>
-                    )}
-
-                    {hasVouchers && (
-                      <div className="voucher-badge mt-2 align-self-start">
-                        <span className="voucher-text">Voucher</span>
-                      </div>
-                    )} */}
-                    
-                  </div>
+            <div key={offer.offerId} className={colClass}>
+              <div className="custom-card-wrapper" onClick={() => cardDetails(offer)}>
+                <img className="source-image" src={offer.sourceImageLink || "/assets/gift-card.png"} alt="logo" onError={(e) => { e.currentTarget.style.display='none' }} />
+                <img className="offer-image" src={offer.offerImageLink || offer.sourceImageLink || "/assets/gift-card.png"} alt={offer.merchantName} onError={(e) => { e.currentTarget.style.display='none' }} />
+                
+                <div className="text-style">
+                  <div className="offer-title" style={{ marginBottom: '8px' }}>{offer.merchantName || "Special Offer"}</div>
+                  <div className="offer-text">{offer.shortTitle || offer.title || offer.summary}</div>
                 </div>
               </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </>
   );
+
+  if (disableContainer) {
+    return <div className="py-2">{content}</div>;
+  }
+
+  return <div className="container py-4">{content}</div>;
 };
 
 export default OfferList;
