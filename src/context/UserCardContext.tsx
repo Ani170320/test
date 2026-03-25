@@ -63,13 +63,19 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         userResp?.paymentMethods ||
         [];
 
-      const formattedCards = rawCards.map((card: any) => ({
-        id: card.user_pmt_id,
-        cardName: card.card_name,
-        pmtType: card.pmt_type,
-        network: card.network,
-        bankName: card.bank_name,
-      }));
+      const formattedCards = rawCards.map((card: any) => {
+        const matchingCard = cardListData.find(
+          (c: any) => c.bankName === card.bank_name
+        );
+        return {
+          id: card.user_pmt_id,
+          cardName: card.card_name,
+          pmtType: card.pmt_type,
+          network: card.network,
+          bankName: card.bank_name,
+          bankImage: matchingCard?.bankImage || "",
+        };
+      });
 
       setCards(formattedCards);
 

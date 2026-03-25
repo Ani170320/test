@@ -130,54 +130,43 @@ try{
               </div>
             </div> {/* ✅ NEW: SHOW CARDS */}
             {activeTab === "cards" && (
-              <div style={{ marginTop: "20px" }}>
+              <div className="saved-cards-list" style={{ marginTop: "20px", maxHeight: "400px", overflowY: "auto", paddingRight: "10px" }}>
                 {cards.length === 0 ? (
                   <p>No cards saved</p>
                 ) : (
                   cards.map((card: any, index: number) => (
                     <div
                       key={index}
-                      style={{
-                        border: "1px solid #eee",
-                        borderRadius: "10px",
-                        padding: "12px",
-                        marginBottom: "10px",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
+                      className="saved-card-item"
                     >
-                      <div>
-                        <div style={{ fontWeight: "600" }}>
-                          {card.bankName}
-                        </div>
-                        <div>{card.cardName}</div>
-                        <div style={{ fontSize: "12px", color: "#888" }}>
+                      {card.bankImage ? (
+                        <img src={card.bankImage} alt={card.bankName} className="saved-card-bank-logo" />
+                      ) : (
+                        <div className="saved-card-bank-logo-placeholder"></div>
+                      )}
+                      
+                      <div className="saved-card-details">
+                        <div className="saved-card-bank-name">{card.bankName}</div>
+                        <div className="saved-card-name">{card.cardName}</div>
+                        <div className="saved-card-meta">
                           {card.pmtType} • {card.network}
                         </div>
                       </div>
 
                       <button
-   onClick={async () => {
-  const confirmDelete = window.confirm("Are you sure you want to delete this card?");
-  
-  if (confirmDelete) {
-    let success = await deleteCard(card);
+                        className="saved-card-delete-btn"
+                        onClick={async () => {
+                          const confirmDelete = window.confirm("Are you sure you want to delete this card?");
+                          
+                          if (confirmDelete) {
+                            let success = await deleteCard(card);
 
-    if (success) {
-      alert("🗑️ Card deleted successfully");
-    } else {
-      alert("❌ Failed to delete card");
-    }
-  }
-}}
-                        style={{
-                          background: "#ff4d4f",
-                          color: "#fff",
-                          border: "none",
-                          padding: "6px 10px",
-                          borderRadius: "6px",
-                          cursor: "pointer",
+                            if (success) {
+                              // Card deleted successfully
+                            } else {
+                              alert("❌ Failed to delete card");
+                            }
+                          }
                         }}
                       >
                         Delete

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { io, Socket } from "socket.io-client";
+import { useUserCards } from "../../context/UserCardContext";
 
 const API_BASE_URL = "https://jmiazr2sjf.ap-south-1.awsapprunner.com";
 
@@ -12,7 +13,7 @@ interface Message {
 interface AiContextType {
   messages: Message[];
   loading: boolean;
-  sendMessage: (text: string, paymentMethods?: string) => void;
+  sendMessage: (text: string) => void; // ✅ updated
   clearChat: () => void;
 }
 
@@ -23,19 +24,37 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
 
+  const { cards } = useUserCards(); // ✅ added
+
+  // ✅ helper to format cards
+  function formatCards(cards: any[]) {
+    let arr = [];
+
+    for (let i = 0; i < cards.length; i++) {
+      let c = cards[i];
+
+      arr.push({
+        bank: c.bankName,
+        card_name: c.cardName,
+        network: c.network,
+        type: c.pmtType
+      });
+    }
+
+    return JSON.stringify(arr);
+  }
+
   useEffect(() => {
     socketRef.current = io(API_BASE_URL, {
       transports: ["polling", "websocket"],
       withCredentials: false
     });
-    
 
     socketRef.current.on("chat response new line", (msg: string) => {
-     const cleanedMsg = msg
-
-  .replace(/\[\d+:\d+†.*?\]/g, "")   
-  .replace(/【.*?】/g, "")           
-  .replace(/\[\d+†.*?\]/g, "");      
+      const cleanedMsg = msg
+        .replace(/\[\d+:\d+†.*?\]/g, "")
+        .replace(/【.*?】/g, "")
+        .replace(/\[\d+†.*?\]/g, "");
 
       setMessages(prev => {
         if (prev.length === 0) return prev;
@@ -58,7 +77,7 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     };
   }, []);
 
-  const sendMessage = (text: string, paymentMethods: string = "[]") => {
+  const sendMessage = (text: string) => { // ✅ updated
     if (!text.trim() || !socketRef.current) return;
 
     setLoading(true);
@@ -69,12 +88,13 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       ...prev,
       { id: newId, user: text, bot: "" }
     ]);
-     
-    
+
+   let paymentMethods = cards.length > 0 ? formatCards(cards) : "";
+
     socketRef.current.emit("chat search", {
       who: "prelogin",
       data: text,
-      payment_methods: paymentMethods
+      payment_methods: paymentMethods // ✅ updated
     });
   };
 
