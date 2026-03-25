@@ -14,6 +14,7 @@ import SearchList from '../components/SearchList'
 import { useSearch } from '../context/SearchContext';
 
 import { FaArrowLeft, FaArrowRight, FaRegClock } from 'react-icons/fa';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 
 interface CategoryItem {
@@ -34,6 +35,32 @@ interface Offer {
   offerImageLink: string;
   redemptionLink: string;
 }
+
+const FlashNextArrow = (props: CustomArrowProps) => {
+  const { className, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{ display: "flex", alignItems: "center", justifyContent: "center", right: "-45px", background: "none", zIndex: 10 }}
+      onClick={onClick}
+    >
+      <FiChevronRight style={{ color: '#94a3b8', fontSize: '38px', strokeWidth: '1.2px' }} />
+    </div>
+  );
+};
+
+const FlashPrevArrow = (props: CustomArrowProps) => {
+  const { className, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{ display: "flex", alignItems: "center", justifyContent: "center", left: "-45px", background: "none", zIndex: 10 }}
+      onClick={onClick}
+    >
+      <FiChevronLeft style={{ color: '#94a3b8', fontSize: '38px', strokeWidth: '1.2px' }} />
+    </div>
+  );
+};
 
 const Home: React.FC = () => {
   const [isLoading, setLoading] = useState(false);
@@ -79,7 +106,27 @@ const Home: React.FC = () => {
     try {
       setLoading(true);
       const result = await HomeService.getData();
-      setCategories(result?.homePageCategoryImages || []);
+      let cats = result?.homePageCategoryImages || [];
+      
+      // Remove 'All' category as requested
+      cats = cats.filter((c: any) => c.name !== 'All');
+
+      // Define card network categories
+      const cardNetworks = [
+        { name: 'Visa', icon: 'public/assets/Visa_logo.png' },
+        { name: 'Mastercard', icon: 'public/assets/Mastercard_logo.png' },
+        { name: 'Rupay', icon: 'public/assets/Rupay_logo.png' }
+      ];
+
+      // Insert after 'Hotels' or at the beginning if Hotels not found
+      const hotelIdx = cats.findIndex((c: any) => c.name === 'Hotels');
+      if (hotelIdx !== -1) {
+        cats.splice(hotelIdx + 1, 0, ...cardNetworks);
+      } else {
+        cats.unshift(...cardNetworks);
+      }
+
+      setCategories(cats);
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -421,7 +468,7 @@ const Home: React.FC = () => {
                     </div>
                   </div>
                   <div className="flash-deals-container container pt-4">
-                    <Slider {...{
+                    <Slider className="flash-slider" {...{
                       infinite: offers.length > 2,
                       slidesToShow: 2,
                       slidesToScroll: 1,
@@ -430,6 +477,9 @@ const Home: React.FC = () => {
                       pauseOnHover: false,
                       arrows: true,
                       dots: false,
+                      
+                      nextArrow: <FlashNextArrow />,
+                      prevArrow: <FlashPrevArrow />,
                       responsive: [
                         {
                           breakpoint: 992,
@@ -439,7 +489,7 @@ const Home: React.FC = () => {
                         }
                       ]
                     }}>
-                      {offers.map((deal: any, idx: number) => (
+                      {offers.slice(0, 4).map((deal: any, idx: number) => (
                         <div key={idx} className="px-3">
                           <div className="flash-card-premium">
                             <div className="flash-premium-content">

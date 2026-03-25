@@ -626,6 +626,7 @@
   margin-bottom: 12px; /* Tighter spacing */
   display: -webkit-box;
   -webkit-line-clamp: 2; /* Truncate if long */
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   line-height: 1.5;
@@ -732,13 +733,13 @@
 }
 
 .flash-premium-content {
-  width: 52%; /* Fix width strictly avoiding the white image edge */
-  padding: 24px 30px;
+  width: 55%; /* Increased slightly to give more room for text */
+  padding: 16px 24px; /* Reduced padding to save space */
   display: flex;
   flex-direction: column;
   justify-content: center; 
-  z-index: 2; /* Sit above the background */
-  box-sizing: border-box; /* PRVS PADDING OVERFLOWED BOUNDARY! */
+  z-index: 2;
+  box-sizing: border-box;
 }
 
 .flash-premium-header {
@@ -776,18 +777,24 @@
 
 .flash-premium-title {
   font-family: 'Inter', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 4px;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  font-size: 18px; /* Reduced from 22px */
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
 .flash-premium-subtitle {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  color: #f1f5f9;
-  margin-bottom: 16px;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  font-size: 13px; /* Reduced from 14px */
+  color: #e2e8f0;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
 .flash-premium-badge {
@@ -871,8 +878,39 @@
   z-index: 10;
 }
 .flash-slider .slick-prev:before, .flash-slider .slick-next:before {
-  color: #1e293b;
-  font-size: 32px;
+  display: none !important;
+}
+
+.flash-slider .slick-prev, .flash-slider .slick-next {
+  width: 40px;
+  height: 40px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.flash-slider .slick-prev:before, 
+.flash-slider .slick-next:before,
+.flash-slider .slick-prev:after, 
+.flash-slider .slick-next:after {
+  content: none !important;
+  display: none !important;
+}
+
+.flash-slider .slick-prev:hover, .flash-slider .slick-next:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.flash-slider .slick-prev:hover:before, .flash-slider .slick-next:hover:before {
+  color: #ffffff;
+  opacity: 0.9;
+  transform: scale(1.1);
 }
 
 /* ===================================== */
