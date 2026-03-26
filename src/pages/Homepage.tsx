@@ -22,18 +22,21 @@ interface CategoryItem {
   name: string;
 }
 
-interface CarouselItem {
-  icon: string;
-  name: string;
-}
 
 
-interface Offer {
-  offerId: number;
+interface HomepageOffer {
+  offerId: any;
   merchantName: string;
   shortTitle: string;
   offerImageLink: string;
   redemptionLink: string;
+  expiryTime?: string;
+  isExpiring?: boolean; // ✅ added for smooth removal
+  sourceImageLink?: string;
+  source?: string;
+  title?: string;
+  summary?: string;
+  [key: string]: any;
 }
 
 const FlashNextArrow = (props: CustomArrowProps) => {
@@ -65,41 +68,72 @@ const FlashPrevArrow = (props: CustomArrowProps) => {
 const Home: React.FC = () => {
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
-  const [carouselImages, setCarouselImages] = useState<CarouselItem[]>([]);
+  const [carouselImages, setCarouselImages] = useState<string[]>([]);
   const sliderRef = useRef<Slider | null>(null);
-  const [vouchers, setVouchers] = useState<Offer[]>([]);
-  const [offers, setOffers] = useState([]);
+  const [vouchers, setVouchers] = useState<HomepageOffer[]>([]);
+  const [offers, setOffers] = useState<HomepageOffer[]>([]);
   let navigate = useNavigate();
 
-  const { showSearchResults, setShowSearchResults, searchTerm, setSearchTerm } = useSearch();
+  const { showSearchResults, setShowSearchResults, setSearchTerm } = useSearch();
 
-  // Timer logic for Flash Deals
-  const [timeLeft, setTimeLeft] = useState(18522); // 5 hours, 8 mins, 42 secs
+  const [tick, setTick] = useState(0);
+
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    fetchCategory();
+    fetchCarousel();
+    fetchVouchers();
+
+    const interval = setInterval(() => {
+      setTick(t => t + 1);
     }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
-  const formatTime = (seconds: number) => {
-    const h = Math.floor(seconds / 3600);
-    const m = Math.floor((seconds % 3600) / 60);
-    const s = seconds % 60;
-    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  };
-
-  useEffect(() => {
-
+    // Initial resize trigger
     setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
     }, 100);
 
-
-    fetchCategory();
-    fetchCarousel();
-    fetchVouchers();
+    return () => clearInterval(interval);
   }, []);
+
+  // Monitor for expired offers to re-fetch if needed
+  useEffect(() => {
+    const now = new Date().getTime();
+
+    // 1. Identify offers that just expired but aren't marked as expiring yet
+    const justExpired = offers.filter(o =>
+      !o.isExpiring && o.expiryTime && new Date(o.expiryTime).getTime() <= now
+    );
+
+    if (justExpired.length > 0) {
+      // Mark them as expiring to trigger CSS animation
+      setOffers(prev => prev.map(o =>
+        (o.expiryTime && new Date(o.expiryTime).getTime() <= now)
+          ? { ...o, isExpiring: true }
+          : o
+      ));
+
+      // Wait for animation (600ms) then remove
+      setTimeout(() => {
+        setOffers(prev => {
+          const active = prev.filter(o => !o.isExpiring && (!o.expiryTime || new Date(o.expiryTime).getTime() > now));
+
+          if (active.length < 2 && prev.length > 0) {
+            fetchVouchers();
+          } else {
+            localStorage.setItem("offers_with_expiry", JSON.stringify(active));
+          }
+          return active;
+        });
+      }, 600);
+    }
+
+    // 2. If NO offers just expired, but we are below threshold, refresh immediately
+    const activeCount = offers.filter(o => !o.isExpiring && (!o.expiryTime || new Date(o.expiryTime).getTime() > now)).length;
+    if (activeCount < 2 && offers.length > 0 && justExpired.length === 0) {
+      fetchVouchers();
+    }
+  }, [tick, offers]);
 
 
   const fetchCategory = async () => {
@@ -107,15 +141,15 @@ const Home: React.FC = () => {
       setLoading(true);
       const result = await HomeService.getData();
       let cats = result?.homePageCategoryImages || [];
-      
+
       // Remove 'All' category as requested
       cats = cats.filter((c: any) => c.name !== 'All');
 
       // Define card network categories
       const cardNetworks = [
-        { name: 'Visa', icon: 'public/assets/Visa_logo.png' },
-        { name: 'Mastercard', icon: 'public/assets/Mastercard_logo.png' },
-        { name: 'Rupay', icon: 'public/assets/Rupay_logo.png' }
+        { name: 'Visa', icon: '/assets/Visa_Logo.png' },
+        { name: 'Mastercard', icon: '/assets/Mastercard_Logo.png' },
+        { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
       ];
 
       // Insert after 'Hotels' or at the beginning if Hotels not found
@@ -149,17 +183,50 @@ const Home: React.FC = () => {
     }
   };
 
+  // ✅ REFINED PERSISTENT EXPIRY LOGIC (API Compatible)
   const fetchVouchers = async () => {
     try {
-      setLoading(true);
-      const result = await HomeService.getVouchers();
-      console.log('res', result); console.log('res', result);
+      // Don't show global loader for silent background refreshes
+      if (offers.length === 0) setLoading(true);
 
-      setOffers(result || []);
+      const result = await HomeService.getVouchers();
+      const now = new Date().getTime();
+
+      // Retrieve existing expiries from localStorage for session persistence
+      const storedData = localStorage.getItem("offers_with_expiry");
+      const storedOffers: HomepageOffer[] = storedData ? JSON.parse(storedData) : [];
+
+      const updated = (result || []).map((offer: any) => {
+        // Robust ID matching
+        const stored = storedOffers.find(o => String(o.offerId) === String(offer.offerId));
+
+        // 1. REUSE STORED: If offer has a valid stored expiry, keep it (prevents refresh reset)
+        if (stored && stored.expiryTime && new Date(stored.expiryTime).getTime() > now) {
+          return { ...offer, expiryTime: stored.expiryTime } as HomepageOffer;
+        }
+
+        // 2. USE API EXPIRY: If API provides a valid expiryTime or endDate, use it
+        const apiExpiry = offer.expiryTime || offer.endDate;
+        if (apiExpiry && new Date(apiExpiry).getTime() > now) {
+          return { ...offer, expiryTime: new Date(apiExpiry).toISOString() } as HomepageOffer;
+        }
+
+        // 3. FALLBACK: Generate random expiry (30-150 mins) if none exists
+        const randomMinutes = Math.floor(Math.random() * 120) + 30;
+        return {
+          ...offer,
+          expiryTime: new Date(now + randomMinutes * 60000).toISOString()
+        } as HomepageOffer;
+      });
+
+      // Atomic state and storage update
+      setOffers(updated);
+      setVouchers(updated);
+      localStorage.setItem("offers_with_expiry", JSON.stringify(updated));
       setLoading(false);
     } catch (error) {
       setLoading(false);
-      console.error('Error fetching carousel images:', error);
+      console.error('Error fetching vouchers:', error);
     }
   };
 
@@ -324,107 +391,109 @@ const Home: React.FC = () => {
     <div>
 
 
-      <Slider className="hero-slider" {...heroSettings}>
+      {!showSearchResults && (
+        <Slider className="hero-slider" {...heroSettings}>
 
-        {/* 🔵 SLIDE 1 */}
-        <div className="ai-splash">
-          <div className="ai-container">
-            <div className="ai-text-block">
-              <div className="ai-top-badge">⚡ 3 free searches remaining</div>
+          {/* 🔵 SLIDE 1 */}
+          <div className="ai-splash">
+            <div className="ai-container">
+              <div className="ai-text-block">
+                <div className="ai-top-badge">⚡ 3 free searches remaining</div>
 
-              <h1 className="ai-heading">
-                Paying Full Price? <br /> Not Anymore.
-              </h1>
+                <h1 className="ai-heading">
+                  Unlock Hidden Savings <br /> on Every Payment
+                </h1>
 
-              <p className="ai-subtext">
-                Don't swipe blind. Link your Visa, RuPay, or Mastercard to instantly unlock hidden discounts and cashbacks on your favorite brands.
-              </p>
+                <p className="ai-subtext">
+                  Discover the best discounts, cashback, and offers available on your cards — automatically.
+                </p>
 
-              <div className="ai-stats">
-                <div><h3>500+</h3><p>Brands</p></div>
-                <div><h3>All</h3><p>Major Banks</p></div>
-                <div><h3>100%</h3><p>Secure</p></div>
+                <div className="ai-stats">
+                  <div><h3>500+</h3><p>Brands</p></div>
+                  <div><h3>Real-Time</h3><p>Offers</p></div>
+                  <div><h3>Max</h3><p>Cashback</p></div>
+                </div>
+
+                <button className="ai-main-btn">Explore Offers →</button>
               </div>
 
-              <button className="ai-main-btn">Explore Card Offers →</button>
-            </div>
-
-            <div className="ai-img-col">
-              <img src="/assets/flight.png" className="ai-image" />
+              <div className="ai-img-col">
+                <img src="/assets/flight.png" className="ai-image" />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* 🟡 SLIDE 2 */}
-        <div className="ai-splash">
-          <div className="ai-container">
-            <div className="ai-text-block">
-              <div className="ai-top-badge">⚡ AI Powered Savings</div>
+          {/* 🟡 SLIDE 2 */}
+          <div className="ai-splash">
+            <div className="ai-container">
+              <div className="ai-text-block">
+                <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
-              <h1 className="ai-heading">
-                Just Ask. <br /> We’ll Find the Savings.
-              </h1>
+                <h1 className="ai-heading">
+                  Just Ask. <br /> We’ll Find the Best Deals.
+                </h1>
 
-              <p className="ai-subtext">
-                Meet HiSAVE AI. Tell us what you're looking for—from "cheapest flights" to "local takeout"—unlock the best offers tailored to your cards.
-              </p>
+                <p className="ai-subtext">
+                  Tell HiSAVE AI what you need — from flights to food — and get the best offers instantly.
+                </p>
 
-              <div className="ai-stats">
-                <div><h3>Max</h3><p>Cashbacks</p></div>
-                <div><h3>Instant</h3><p>Discovery</p></div>
-                <div><h3>100%</h3><p>Secure</p></div>
+                <div className="ai-stats">
+                  <div><h3>Max</h3><p>Cashbacks</p></div>
+                  <div><h3>Instant</h3><p>Discovery</p></div>
+                  <div><h3>Personalized</h3><p>Deals</p></div>
+                </div>
+
+                <button
+                  className="ai-main-btn"
+                  onClick={() => navigate("/hisave-ai")}
+                >
+                  Ask HiSAVE AI →
+                </button>
               </div>
 
-              <button
-                className="ai-main-btn"
-                onClick={() => navigate("/hisave-ai")}
-              >
-                Ask HiSAVE AI →
-              </button>
-            </div>
-
-            <div className="ai-img-col">
-              <img src="/assets/card.png" className="ai-image" />
+              <div className="ai-img-col">
+                <img src="/assets/card.png" className="ai-image" />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* 🟢 SLIDE 3 */}
-        <div className="ai-splash">
-          <div className="ai-container">
-            <div className="ai-text-block">
-              <div className="ai-top-badge">🔒 100% Safe & Secure</div>
+          {/* 🟢 SLIDE 3 */}
+          <div className="ai-splash">
+            <div className="ai-container">
+              <div className="ai-text-block">
+                <div className="ai-top-badge">🔒 100% Safe & Secure</div>
 
-              <h1 className="ai-heading">
-                Add Your Card. <br /> Not Your Details.
-              </h1>
+                <h1 className="ai-heading">
+                  Add Your Card <br /> in Seconds
+                </h1>
 
-              <p className="ai-subtext">
-                Add your HDFC, SBI, ICICI, or any card once — and we’ll show every offer, cashback, and reward you’re eligible for.
-                <br /><br />
-                No card number. No CVV. No risk.
-              </p>
+                <p className="ai-subtext">
+                  Securely add your card to unlock real-time offers, cashback, and rewards tailored to you.
+                  <br /><br />
+                  We never store your card number or CVV. Zero risk.
+                </p>
 
-              <div className="ai-stats">
-                <div><h3>All</h3><p>Major Banks</p></div>
-                <div><h3>Zero</h3><p>Sensitive Data</p></div>
-                <div><h3>100%</h3><p>Secure</p></div>
+                <div className="ai-stats">
+                  <div><h3>Real-Time</h3><p>Offer Sync</p></div>
+                  <div><h3>AI-Powered</h3><p>Savings</p></div>
+                  <div><h3>Zero</h3><p>Risk</p></div>
+                </div>
+
+                <button className="ai-main-btn">Add Your Card →</button>
               </div>
 
-              <button className="ai-main-btn">Add Your Card →</button>
-            </div>
-
-            <div className="ai-img-col">
-              <img src="/assets/card.png" className="ai-image" />
+              <div className="ai-img-col">
+                <img src="/assets/card.png" className="ai-image" />
+              </div>
             </div>
           </div>
-        </div>
 
-      </Slider>
+        </Slider>
+      )}
 
       {/* <Header /> */}
       {showSearchResults ? (
-        <SearchList searchTerm={searchTerm} onBack={() => { setShowSearchResults(false); setSearchTerm('') }} />
+        <SearchList onBack={() => { setShowSearchResults(false); setSearchTerm('') }} />
       ) : (
         <>
           {!isLoading && (
@@ -459,12 +528,21 @@ const Home: React.FC = () => {
               {/* 🔥 FLASH DEALS SECTION 🔥 */}
               {offers.length > 0 && (
                 <div className="flash-deals-wrapper px-5 pb-5 mt-5">
-                  <div className="flash-deals-header text-center mb-5">
-                    <h2 className="mb-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: "32px", fontWeight: 800, color: "#1e293b", textTransform: "uppercase" }}>FLASH DEALS</h2>
-                    <div className="d-flex justify-content-center">
-                      <div className="d-flex align-items-center gap-2" style={{ backgroundColor: "#fef2f2", color: "#e11d48", padding: "8px 24px", borderRadius: "30px", fontWeight: 700, fontSize: "16px", boxShadow: "0 2px 4px rgba(225, 29, 72, 0.1)" }}>
-                        <FaRegClock className="fs-5" /> Ends in {formatTime(timeLeft)}
-                      </div>
+                  <div className="d-flex justify-content-center mb-4">
+                    <div className="d-flex align-items-center gap-2" style={{
+                      background: "linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)",
+                      color: "#e11d48",
+                      padding: "10px 32px",
+                      borderRadius: "30px",
+                      fontWeight: 800,
+                      fontSize: "18px",
+                      boxShadow: "0 4px 12px rgba(225, 29, 72, 0.2)",
+                      border: "1px solid rgba(225, 29, 72, 0.1)",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                      animation: "pulse 2s infinite ease-in-out"
+                    }}>
+                      <FaRegClock className="fs-5" /> Today's Flash Deals
                     </div>
                   </div>
                   <div className="flash-deals-container container pt-4">
@@ -477,7 +555,7 @@ const Home: React.FC = () => {
                       pauseOnHover: false,
                       arrows: true,
                       dots: false,
-                      
+
                       nextArrow: <FlashNextArrow />,
                       prevArrow: <FlashPrevArrow />,
                       responsive: [
@@ -489,9 +567,9 @@ const Home: React.FC = () => {
                         }
                       ]
                     }}>
-                      {offers.slice(0, 4).map((deal: any, idx: number) => (
-                        <div key={idx} className="px-3">
-                          <div className="flash-card-premium">
+                      {offers.slice(0, 4).map((deal: any) => (
+                        <div key={deal.offerId} className="px-3">
+                          <div className={`flash-card-premium ${deal.isExpiring ? 'expiring' : ''}`}>
                             <div className="flash-premium-content">
                               <div className="flash-premium-text-block">
                                 <h4 className="flash-premium-title">{deal.shortTitle || "Up to 50% Off"}</h4>
@@ -513,20 +591,20 @@ const Home: React.FC = () => {
               )}
 
               {offers.length > 0 && (
-            <>
-              <OfferList 
-                title="TOP Offers"
-                offers={offers.slice(0, 6)}
-              />
-              <div className="mt-4">
-                <OfferList 
-                  title="More Trending Offers"
-                  offers={offers.slice(6).slice(0, Math.max(0, Math.floor((offers.length - 6) / 4) * 4))}
-                  columns={4}
-                />
-              </div>
-            </>
-          )}
+                <>
+                  <OfferList
+                    title="TOP Offers"
+                    offers={offers.slice(0, 6) as any}
+                  />
+                  <div className="mt-4">
+                    <OfferList
+                      title="More Trending Offers"
+                      offers={offers.slice(6).slice(0, Math.max(0, Math.floor((offers.length - 6) / 4) * 4)) as any}
+                      columns={4}
+                    />
+                  </div>
+                </>
+              )}
             </>
           )}
 
