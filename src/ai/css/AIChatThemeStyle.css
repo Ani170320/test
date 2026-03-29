@@ -1,11 +1,11 @@
 :root {
-  --theme-chat-primary-color: #0F3341;
-  --theme-chat-screen-bgcolor: #f2f3f5;
+  --theme-chat-primary-color: #2563eb;
+  --theme-chat-screen-bgcolor: #f8fafc;
   --theme-chat-bgcolor: #ffffff;
-  --theme-chat-user-message-bgcolor: #0F3341;
-  --theme-chat-system-message-bgcolor: #f7f7f7;
+  --theme-chat-user-message-bgcolor: #2563eb;
+  --theme-chat-system-message-bgcolor: #f8fafc;
   --theme-chat-user-message-color: #ffffff;
-  --theme-chat-system-message-color: #413f3f;
+  --theme-chat-system-message-color: #334155;
 }
 
 * {

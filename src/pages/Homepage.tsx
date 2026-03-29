@@ -65,6 +65,24 @@ const FlashPrevArrow = (props: CustomArrowProps) => {
   );
 };
 
+const CatNextArrow = (props: CustomArrowProps) => {
+  const { onClick } = props;
+  return (
+    <button className="cat-arrow cat-arrow-next" onClick={onClick}>
+      <FiChevronRight />
+    </button>
+  );
+};
+
+const CatPrevArrow = (props: CustomArrowProps) => {
+  const { onClick } = props;
+  return (
+    <button className="cat-arrow cat-arrow-prev" onClick={onClick}>
+      <FiChevronLeft />
+    </button>
+  );
+};
+
 const Home: React.FC = () => {
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
@@ -237,50 +255,45 @@ const Home: React.FC = () => {
 
   // Carousel settings for react-slick
   const settings = {
-    infinite: false, // Looping the carousel
-    slidesToShow: 10, // Number of slides shown at once
-    slidesToScroll: 3, // Number of slides to scroll at once
-    arrows: false, // No need for next/prev arrows
-    dots: true, // Show dots for navigation
-    // centerMode: true, // Center the active slide
-    focusOnSelect: true, // Allow focusing on a specific slide when clicked
-    speed: 500, // Transition speed
-    // draggable: true, // Allow dragging with mouse
-    swipeToSlide: true, // Swipe to next slide
+    infinite: false,
+    slidesToShow: 8,
+    slidesToScroll: 3,
+    arrows: true,
+    nextArrow: <CatNextArrow />,
+    prevArrow: <CatPrevArrow />,
+    dots: false,
+    focusOnSelect: true,
+    speed: 500,
+    swipeToSlide: true,
     responsive: [
-      {
-        breakpoint: 425,
-        settings: {
-          slidesToShow: 4, // 1 slide on small screens
-          slidesToScroll: 2,
-          dots: false,
-        },
-      },
-      {
-        breakpoint: 320,
-        settings: {
-          slidesToShow: 3, // 1 slide on small screens
-          slidesToScroll: 1,
-          dots: false,
-        },
-      },
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 8, // 1 slide on small screens
+          slidesToShow: 7,
           slidesToScroll: 3,
         },
       },
       {
         breakpoint: 820,
         settings: {
-          slidesToShow: 8, // 1 slide on small screens
+          slidesToShow: 5,
+          slidesToScroll: 2,
         },
       },
       {
-        breakpoint: 765,
+        breakpoint: 425,
         settings: {
-          slidesToShow: 8, // 1 slide on small screens
+          slidesToShow: 4,
+          slidesToScroll: 2,
+          arrows: false,
+        },
+      },
+      {
+        breakpoint: 320,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          arrows: false,
         },
       },
     ],
@@ -498,12 +511,12 @@ const Home: React.FC = () => {
         <>
           {!isLoading && (
             <>
-              <div className="px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
+              <div className="category-section-wrapper" onWheel={handleWheel}>
                 <Slider ref={sliderRef} key={categories.length} {...settings}>
                   {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
                     <div key={index} className="flex-shrink-0">
                       <div className="flex flex-col items-center category-carousel">
-                        <div className="flex items-center justify-center shadow-md category " onClick={() => searchCategory(item.name)}>
+                        <div className="flex items-center justify-center shadow-md category" onClick={() => searchCategory(item.name)}>
                           <img src={item.icon} alt={item.name} className='category-img' />
                         </div>
                         <div className="text-center category-text">

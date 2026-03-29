@@ -89,11 +89,18 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       { id: newId, user: text, bot: "" }
     ]);
 
-   let paymentMethods = cards.length > 0 ? formatCards(cards) : "";
+    // Check if prompt specifically asks for card-based search
+    const cardKeywords = ["based on my cards", "for my cards", "my cards", "using my cards", "my card", "based on user cards"];
+    const shouldSendCards = cardKeywords.some(keyword => text.toLowerCase().includes(keyword));
+
+    let paymentMethods = (cards.length > 0 && shouldSendCards) ? formatCards(cards) : "";
+
+    const formattingInstruction = "\n\nNote: For each offer, please include a direct link and display it as '[Redeem here](URL)'. Ensure every brand listed (like Adani, Musafir, etc.) has a link.";
+    const fullText = text + formattingInstruction;
 
     socketRef.current.emit("chat search", {
       who: "prelogin",
-      data: text,
+      data: fullText,
       payment_methods: paymentMethods // ✅ updated
     });
   };

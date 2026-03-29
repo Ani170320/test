@@ -110,6 +110,13 @@ const startPayment = async (amount: number, planName: string, ) => {
       </button>
 
       <div className="pricing-header">
+        
+        <img 
+          src="/assets/hisave_logo.png" 
+          alt="HiSave" 
+          className="pricing-logo" 
+          onClick={() => navigate("/")}
+        />
 
         <h1 className="pricing-title">HiSAVE Premium</h1>
 
@@ -149,7 +156,10 @@ const startPayment = async (amount: number, planName: string, ) => {
 
             <div className="card-header">
               <h2 className="plan-name">{plan.name}</h2>
-              <div className="plan-price">{plan.price}</div>
+              <div className="plan-price-container">
+                <div className="plan-price">{plan.price}</div>
+                <div className="gst-text">(incl. 18%GST)</div>
+              </div>
               <div className="plan-duration">{plan.duration}</div>
             </div>
 

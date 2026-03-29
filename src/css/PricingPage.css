@@ -42,6 +42,18 @@
   margin-bottom:10px;
 }
 
+.pricing-logo {
+  height: 60px;
+  width: auto;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pricing-logo:hover {
+  transform: scale(1.05);
+}
+
 
 /* SUBTITLE */
 
@@ -160,10 +172,23 @@
   margin-bottom:10px;
 }
 
+.plan-price-container {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .plan-price{
   font-size:38px;
   font-weight:700;
   color:#2563eb;
+}
+
+.gst-text {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .plan-duration{
