@@ -319,6 +319,16 @@
   margin: 15px auto 40px auto;
   border-radius: 20px;
   box-shadow: 0 15px 40px rgba(95, 140, 255, 0.2);
+  overflow: hidden;
+  background: linear-gradient(135deg, #5f8cff, #7f8dff, #9aa8ff);
+}
+
+.hero-slider .slick-list,
+.hero-slider .slick-track,
+.hero-slider .slick-slide,
+.hero-slider .slick-slide > div {
+  background: transparent;
+  height: 100%;
 }
 
 .hero-slider .slick-dots {
@@ -1500,21 +1510,49 @@
   }
 }
 
+/* ⚡ FLASH DEALS HEADER TIMER ⚡ */
+.flash-header-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  color: #e11d48;
+  padding: 10px 32px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+  border: 1px solid rgba(225, 29, 72, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.flash-timer-divider {
+  opacity: 0.3;
+  width: 1px;
+  height: 20px;
+  background: #e11d48;
+}
+
+.flash-timer-block {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.timer-countdown {
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 16px;
+  margin-left: 6px;
+  min-width: 80px;
+}
+
 @keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.05);
-    opacity: 0.8;
-  }
-
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 /* 🟢 CATEGORIES SECTION (Modern Scroll-Snap UI) */

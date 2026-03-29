@@ -90,11 +90,13 @@ const Home: React.FC = () => {
   const sliderRef = useRef<Slider | null>(null);
   const [vouchers, setVouchers] = useState<HomepageOffer[]>([]);
   const [offers, setOffers] = useState<HomepageOffer[]>([]);
+  const [flashDeals, setFlashDeals] = useState<HomepageOffer[]>([]);
   let navigate = useNavigate();
 
-  const { showSearchResults, setShowSearchResults, setSearchTerm } = useSearch();
+  const { showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
 
   const [tick, setTick] = useState(0);
+  const [timeLeft, setTimeLeft] = useState("");
 
 
   useEffect(() => {
@@ -113,6 +115,23 @@ const Home: React.FC = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+  // Update countdown for Flash Deals reset (midnight)
+  useEffect(() => {
+    const updateCountdown = () => {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setHours(24, 0, 0, 0); 
+      const diff = tomorrow.getTime() - now.getTime();
+      
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      setTimeLeft(`${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`);
+    };
+    updateCountdown();
+  }, [tick]);
 
   // Monitor for expired offers to re-fetch if needed
   useEffect(() => {
@@ -237,8 +256,26 @@ const Home: React.FC = () => {
         } as HomepageOffer;
       });
 
-      // Atomic state and storage update
-      setOffers(updated);
+      // Pick 4 Flash Deals that stay stable for 24 hours (Deterministic Seeded Selection)
+      const todayString = new Date().toISOString().split('T')[0];
+      const dateSeed = parseInt(todayString.split('-').join(''));
+      
+      // Seeded shuffle to ensure all users see same deals but they rotate daily
+      const selectedDeals = [...updated]
+        .sort((a, b) => {
+          const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
+          const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
+          return (Math.sin(valA) - Math.sin(valB));
+        })
+        .slice(0, 4);
+
+      const flashIds = new Set(selectedDeals.map((o: HomepageOffer) => String(o.offerId)));
+
+      // Filter out Flash Deals from the main offers list to avoid duplication
+      const remainingOffers = updated.filter((o: HomepageOffer) => !flashIds.has(String(o.offerId)));
+
+      setFlashDeals(selectedDeals);
+      setOffers(remainingOffers);
       setVouchers(updated);
       localStorage.setItem("offers_with_expiry", JSON.stringify(updated));
       setLoading(false);
@@ -443,7 +480,7 @@ const Home: React.FC = () => {
                 <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
                 <h1 className="ai-heading">
-                  Just Ask. <br /> We’ll Find the Best Deals.
+                  Just Ask HISAVE AI. <br /> We’ll Find the Best Deals.
                 </h1>
 
                 <p className="ai-subtext">
@@ -465,7 +502,7 @@ const Home: React.FC = () => {
               </div>
 
               <div className="ai-img-col">
-                <img src="/assets/card.png" className="ai-image" />
+                <img src="/assets/3d.png" className="ai-image" />
               </div>
             </div>
           </div>
@@ -542,20 +579,14 @@ const Home: React.FC = () => {
               {offers.length > 0 && (
                 <div className="flash-deals-wrapper px-5 pb-5 mt-5">
                   <div className="d-flex justify-content-center mb-4">
-                    <div className="d-flex align-items-center gap-2" style={{
-                      background: "linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)",
-                      color: "#e11d48",
-                      padding: "10px 32px",
-                      borderRadius: "30px",
-                      fontWeight: 800,
-                      fontSize: "18px",
-                      boxShadow: "0 4px 12px rgba(225, 29, 72, 0.2)",
-                      border: "1px solid rgba(225, 29, 72, 0.1)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                      animation: "pulse 2s infinite ease-in-out"
-                    }}>
-                      <FaRegClock className="fs-5" /> Today's Flash Deals
+                    <div className="flash-header-badge">
+                      <div className="d-flex align-items-center gap-2">
+                        <FaRegClock className="fs-5" /> Today's Flash Deals
+                      </div>
+                      <div className="flash-timer-divider"></div>
+                      <div className="flash-timer-block">
+                        Ends in: <span className="timer-countdown">{timeLeft}</span>
+                      </div>
                     </div>
                   </div>
                   <div className="flash-deals-container container pt-4">
@@ -580,7 +611,7 @@ const Home: React.FC = () => {
                         }
                       ]
                     }}>
-                      {offers.slice(0, 4).map((deal: any) => (
+                      {flashDeals.map((deal: any) => (
                         <div key={deal.offerId} className="px-3">
                           <div className={`flash-card-premium ${deal.isExpiring ? 'expiring' : ''}`}>
                             <div className="flash-premium-content">
