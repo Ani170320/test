@@ -85,9 +85,10 @@ const CatPrevArrow = (props: CustomArrowProps) => {
 
 interface HomeProps {
   onShowMyCards?: () => void;
+  onAiClick?: () => void;
 }
 
-const Home: React.FC<HomeProps> = ({ onShowMyCards }) => {
+const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [carouselImages, setCarouselImages] = useState<string[]>([]);
@@ -499,7 +500,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards }) => {
 
                 <button
                   className="ai-main-btn"
-                  onClick={() => navigate("/hisave-ai")}
+                  onClick={onAiClick}
                 >
                   Ask HiSAVE AI →
                 </button>

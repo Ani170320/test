@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { SearchProvider } from './context/SearchContext';
 import { AiProvider } from "./ai/context/AiContext";
 
@@ -23,15 +23,33 @@ import RefundPolicy from "./pages/RefundPolicy";
 import AddCardPage from "./pages/AddCardPage";
 import { UserCardProvider } from "./context/UserCardContext";
 import MyCardsPopup from "./components/MyCardsPopup";
+import LoginPromptModal from "./components/LoginPromptModal";
 
 const Layout = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showMyCardsPopup, setShowMyCardsPopup] = useState(false);
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const { uid } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const hideLayout =
   location.pathname === "/hisave-ai" || location.pathname === "/pricing";
+
+  // Centralized protection helper
+  const protectedAction = (action: () => void) => {
+    if (uid) {
+      action();
+    } else {
+      setShowLoginPrompt(true);
+    }
+  };
+
+  const handleLoginAfterPrompt = () => {
+    setShowLoginPrompt(false);
+    setShowLogin(true);
+  };
 
   return (
     <>
@@ -41,12 +59,17 @@ const Layout = () => {
         <Header
           onLoginClick={() => setShowLogin(true)}
           onProfileClick={() => setShowProfile(true)}
-          onMyCardsClick={() => setShowMyCardsPopup(true)}
+          onMyCardsClick={() => protectedAction(() => setShowMyCardsPopup(true))}
         />
       )}
 
       <Routes>
-        <Route path="/" element={<Home onShowMyCards={() => setShowMyCardsPopup(true)} />} />
+        <Route path="/" element={
+           <Home 
+             onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
+             onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
+           />
+        } />
         <Route path="/voucher" element={<VoucherPage />} />
         <Route
           path="/offer-details/:offerId"
@@ -56,7 +79,8 @@ const Layout = () => {
           path="/hisave-ai/*"
           element={
             <HisaveAiPage
-              onShowMyCards={() => setShowMyCardsPopup(true)}
+              onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
+              onPromptAuth={() => setShowLoginPrompt(true)}
             />
           }
         />
@@ -73,6 +97,12 @@ const Layout = () => {
         <MyCardsPopup
         isOpen={showMyCardsPopup}
         onClose={() => setShowMyCardsPopup(false)}
+      />
+
+      <LoginPromptModal
+        isOpen={showLoginPrompt}
+        onClose={() => setShowLoginPrompt(false)}
+        onContinue={handleLoginAfterPrompt}
       />
 
       {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}

@@ -132,6 +132,13 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
         <div className="modal-overlay">
             {!isLoading && (
                 <div className="login-modal">
+                    <div className="login-logo-container">
+                        <img 
+                            src="/assets/hisave_logo.png" 
+                            alt="HiSave" 
+                            className="login-logo-top" 
+                        />
+                    </div>
                     <div className="login-header">
                         <span className="login-head">
                             {showOtpModal ? 'Verify OTP' : 'Login with your mobile'}
@@ -172,14 +179,6 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                         <div className="d-none social-login">
                         <button className="google-btn">Google</button>
                         <button className="apple-btn">Apple</button>
-                        </div>
-
-                        <div className="payment-logos">
-                            <img src="/assets/mastercard.png" className='mc-logo' alt="Mastercard" />
-                            <img src="/assets/visa.png" className='visa-logo' alt="Visa" />
-                            <img src="/assets/rupay.png" className='rupay-logo' alt="RuPay" />
-                            <img src="/assets/amex.png" className='amex-logo' alt="Amex" />
-                            <img src="/assets/discover.png" className='discover-logo' alt="Discover" />
                         </div>
                     </div>
                     ) : (
