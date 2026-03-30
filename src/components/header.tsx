@@ -35,9 +35,10 @@ interface HeaderProps {
     onLoginClick: () => void;
     onProfileClick: () => void;
     onMyCardsClick: () => void;
+    onAiClick?: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick }) => {
+const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick, onAiClick }) => {
     const [isLoading, setLoading] = useState(false);
     const [showImage, setShowImage] = useState(false);
     
@@ -64,7 +65,11 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
     };
     
     const goToAi = () => {
-        navigate('/hisave-ai');
+        if (onAiClick) {
+            onAiClick();
+        } else {
+            navigate('/hisave-ai');
+        }
     };
 
     const handleLogout = () => {

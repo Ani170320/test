@@ -60,6 +60,7 @@ const Layout = () => {
           onLoginClick={() => setShowLogin(true)}
           onProfileClick={() => setShowProfile(true)}
           onMyCardsClick={() => protectedAction(() => setShowMyCardsPopup(true))}
+          onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
         />
       )}
 

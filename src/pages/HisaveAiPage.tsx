@@ -43,9 +43,10 @@ import refreshIcon from "../ai/assets/icons/refresh.png";
 
 interface HisaveAiPageProps {
   onShowMyCards: () => void;
+  onPromptAuth?: () => void;
 }
 
-const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
+const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth }) => {
   const navigate = useNavigate();
   const { messages, loading, sendMessage, clearChat } = useAi();
   const { user, setUser, uid } = useAuth();
@@ -68,7 +69,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
 
     // 1. Check if user is logged in
     if (!uid) {
-      alert("Please login to use HiSave AI");
+      if (onPromptAuth) onPromptAuth();
       return;
     }
 
@@ -156,6 +157,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
       <div className="ai-chat">
 
         <div className="ai-mobile-header">
+          {/* ... header content ... */}
           <button
             className="ai-back-btn"
             onClick={() => {
@@ -216,139 +218,118 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
             </div>
           </div>
         </div>
-        <div className="ai-status-bar">
-          {credits <= 10 && (
-            <div className={`ai-static-alert ${credits < 5 ? 'critical' : ''}`}>
-               {credits < 5 ? '⚠️' : 'ℹ️'} Only {credits} credits left. {credits < 5 ? 'Subscribe to continue.' : 'View plans to get more.'}
+
+
+        <div className="ai-chat-body">
+          {credits <= 0 && (
+            <div className="ai-locked-overlay">
+              <div className="ai-locked-card">
+                <div className="lock-icon-wrapper">
+                  <span className="lock-icon">🔒</span>
+                </div>
+                <h3>You've used all your credits</h3>
+                <p>Subscribe to unlock exclusive offers and AI-powered savings.</p>
+                <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
+                  Subscribe Now
+                </button>
+              </div>
             </div>
           )}
-        </div>
 
 
-
-        {!showChat && (
-          <div className={`ai-home-content ${credits <= 0 ? 'credits-locked' : ''}`}>
-            {credits <= 0 && (
-              <div className="ai-locked-overlay">
-                <div className="ai-locked-card">
-                  <span className="lock-icon">🔒</span>
-                  <h3>You've used all your credits</h3>
-                  <p>Subscribe to unlock exclusive offers and AI-powered savings.</p>
-                  <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
-                    Subscribe Now
-                  </button>
-                </div>
+          {!showChat && (
+            <div className={`ai-home-content ${credits <= 0 ? 'credits-locked' : ''}`}>
+              <div className="ai-mobile-title">
+                <h2>
+                  Top Offers Available On <br />
+                  <span>Your Cards, Top Brands</span>
+                </h2>
               </div>
-            )}
-            <div className="ai-mobile-title">
-              <h2>
-                Top Offers Available On <br />
-                <span>Your Cards, Top Brands</span>
-              </h2>
-            </div>
 
-            <div className="ai-horizontal-scroll">
-              {options.map((item, index) => (
-                <div
-                  key={index}
-                  className={`ai-mobile-card ${item.label === "Add Cards" ? 'ai-card-primary' : ''}`}
-                  onClick={() => optionClick(item.label)}
-                >
-                  <img src={item.icon} alt={item.label} />
-                  <div className="ai-card-content">
-                    <span className="ai-card-label">{item.label}</span>
-                    {item.label === "Add Cards" && (
-                      <span className="ai-card-subtext">Unlock personalized offers</span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {showChat && (
-          <div className={`ai-chat-communication ${credits <= 0 ? 'credits-locked' : ''}`}>
-             {credits <= 0 && (
-              <div className="ai-locked-overlay">
-                <div className="ai-locked-card">
-                  <span className="lock-icon">🔒</span>
-                  <h3>Credits Exhausted</h3>
-                  <p>Please subscribe to continue chatting with HiSAVE AI.</p>
-                  <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
-                    Subscribe Now
-                  </button>
-                </div>
-              </div>
-            )}
-            <div className="ai-chat-message-list">
-
-              {messages.map((msg) => (
-                <React.Fragment key={msg.id}>
-                  <div className="ai-chat-user-text-message-block">
-                    <div className="ai-chat-user-text-message">
-                      {msg.user}
+              <div className="ai-horizontal-scroll">
+                {options.map((item, index) => (
+                  <div
+                    key={index}
+                    className={`ai-mobile-card ${item.label === "Add Cards" ? 'ai-card-primary' : ''}`}
+                    onClick={() => optionClick(item.label)}
+                  >
+                    <img src={item.icon} alt={item.label} />
+                    <div className="ai-card-content">
+                      <span className="ai-card-label">{item.label}</span>
+                      {item.label === "Add Cards" && (
+                        <span className="ai-card-subtext">Unlock personalized offers</span>
+                      )}
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-                  {msg.bot && (
-                    <div className="ai-chat-system-text-message-block">
-                      <div className="ai-chat-system-text-message">
-                        <ReactMarkdown rehypePlugins={[rehypeRaw]}>
-                          {cleanMessage(msg.bot)}
-                        </ReactMarkdown>
-                        <div className="ai-add-card-footer">
-                          <span
-                            className="add-card-link"
-                            onClick={() => optionClick("Add Cards")}
-                          >
-                            Add Card
-                          </span>
-                        </div>
+          {showChat && (
+            <div className={`ai-chat-communication ${credits <= 0 ? 'credits-locked' : ''}`}>
+              <div className="ai-chat-message-list">
+                {messages.map((msg) => (
+                  <React.Fragment key={msg.id}>
+                    <div className="ai-chat-user-text-message-block">
+                      <div className="ai-chat-user-text-message">
+                        {msg.user}
                       </div>
                     </div>
-                  )}
-                </React.Fragment>
-              ))}
 
-              {loading && (
-                <div className="ai-chat-system-text-message-block">
-                  <div className="ai-chat-system-text-message">
-                    Typing...
+                    {msg.bot && (
+                      <div className="ai-chat-system-text-message-block">
+                        <div className="ai-chat-system-text-message">
+                          <ReactMarkdown rehypePlugins={[rehypeRaw]}>
+                            {cleanMessage(msg.bot)}
+                          </ReactMarkdown>
+                          <div className="ai-add-card-footer">
+                            <span
+                              className="add-card-link"
+                              onClick={() => optionClick("Add Cards")}
+                            >
+                              Add Card
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </React.Fragment>
+                ))}
+
+                {loading && (
+                  <div className="ai-chat-system-text-message-block">
+                    <div className="ai-chat-system-text-message">
+                      Typing...
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              <div ref={messageEndRef} />
+                <div ref={messageEndRef} />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <div className="ai-chat-search-panel">
-          <div className="ai-usage-hint">💡 1 prompt = 1 credit</div>
-          <div className="ai-chat-searchbar-container">
-            <input
-              className={`ai-chat-searchbar ${credits <= 0 ? 'disabled' : ''}`}
-              value={input}
-              placeholder={credits <= 0 ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              disabled={credits <= 0}
-            />
+          <div className="ai-chat-search-panel">
+            <div className="ai-usage-hint">💡 1 prompt = 1 credit</div>
+            <div className="ai-chat-searchbar-container">
+              <input
+                className={`ai-chat-searchbar ${credits <= 0 ? 'disabled' : ''}`}
+                value={input}
+                placeholder={credits <= 0 ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={credits <= 0}
+              />
 
-            {credits <= 0 ? (
-               <button className="ai-recharge-overlay-btn" onClick={() => navigate("/pricing")}>
-                  Subscribe Now
-               </button>
-            ) : (
-                <button
+              <button
                 className="ai-chat-search-button"
                 onClick={() => handleSend()}
                 disabled={!input.trim() || loading || credits <= 0}
-                >
+              >
                 <img src={sendIcon} alt="Send" />
-                </button>
-            )}
+              </button>
+            </div>
           </div>
         </div>
 
