@@ -227,7 +227,19 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
 
 
         {!showChat && (
-          <div className="ai-home-content">
+          <div className={`ai-home-content ${credits <= 0 ? 'credits-locked' : ''}`}>
+            {credits <= 0 && (
+              <div className="ai-locked-overlay">
+                <div className="ai-locked-card">
+                  <span className="lock-icon">🔒</span>
+                  <h3>You've used all your credits</h3>
+                  <p>Subscribe to unlock exclusive offers and AI-powered savings.</p>
+                  <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
+                    Subscribe Now
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="ai-mobile-title">
               <h2>
                 Top Offers Available On <br />
@@ -256,7 +268,19 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
         )}
 
         {showChat && (
-          <div className="ai-chat-communication">
+          <div className={`ai-chat-communication ${credits <= 0 ? 'credits-locked' : ''}`}>
+             {credits <= 0 && (
+              <div className="ai-locked-overlay">
+                <div className="ai-locked-card">
+                  <span className="lock-icon">🔒</span>
+                  <h3>Credits Exhausted</h3>
+                  <p>Please subscribe to continue chatting with HiSAVE AI.</p>
+                  <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
+                    Subscribe Now
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="ai-chat-message-list">
 
               {messages.map((msg) => (
