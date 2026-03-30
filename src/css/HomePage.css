@@ -519,6 +519,17 @@
   /* Make it perfectly big and fit */
 }
 
+/* Slide 1 (flight.png) & Slide 2 (3d.png) — larger image, no layout change */
+.ai-image-slide1 {
+  transform: scale(1.45) translateX(-20px);
+  max-width: 600px;
+}
+
+.ai-image-slide2 {
+  transform: scale(1.45);
+  max-width: 600px;
+}
+
 /* 🔥 MEDIUM RESPONSIVE (Tablets & Small Laptops) */
 @media (max-width: 1024px) {
   .ai-splash {
@@ -550,6 +561,16 @@
     max-width: 360px;
     height: 300px;
     transform: scale(1.2) translateX(10px);
+  }
+
+  .ai-image-slide1 {
+    transform: scale(1.42) translateX(-10px);
+    max-width: 420px;
+  }
+
+  .ai-image-slide2 {
+    transform: scale(1.42) translateX(10px);
+    max-width: 420px;
   }
 
   .ai-img-col {

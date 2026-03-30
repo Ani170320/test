@@ -3,9 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Oval } from 'react-loader-spinner';
 import '../css/header.css'
-import HomeService from '../services/HomeService';
-import { useCart } from '../context/CartContext';
-import { useLocation } from 'react-router-dom';
+
 import { useAuth } from '../context/AuthContext';
 import { useSearch } from '../context/SearchContext';
 
@@ -33,26 +31,20 @@ const HiSaveAILogo = () => (
   </svg>
 );
 
-const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
+interface HeaderProps {
+    onLoginClick: () => void;
+    onProfileClick: () => void;
+    onMyCardsClick: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick }) => {
     const [isLoading, setLoading] = useState(false);
-    const [searchWords, setSearchWords] = useState('')
     const [showImage, setShowImage] = useState(false);
     
-    const { cartCount } = useCart(); 
-    const { clearCartCount  } = useCart();
     const navigate = useNavigate();
     
-    const location = useLocation();
-    const isLandingPage = location.pathname === '/';
-
-    const { uid, setUID, user, setUser } = useAuth(); 
+    const { uid, setUID, setUser, user } = useAuth(); 
     const { searchTerm, setSearchTerm, setShowSearchResults } = useSearch();
-
-    useEffect(() => {
-        if (uid) {
-            fetchCartCount();
-        }
-    }, [uid]);
 
     useEffect(() => {
         if (searchTerm.trim().length > 3) {
@@ -62,21 +54,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
         }
     }, [searchTerm, setShowSearchResults]);
           
-    const fetchCartCount = async () => {   
-        try {
-            setLoading(true)
-            const payload = { uid: uid }
-            const result = await HomeService.getCartCount(payload);
-            const count = result.filter((item: { quantity: number }) => item.quantity > 0).length;
-            console.log('cart count:', count);
-            setLoading(false)
-        } catch (error) {
-            setLoading(false)
-            console.error('Error fetching homepage categories:', error);
-        }
-    };
-
-    const handleInputChange = (e) => {
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const term = e.target.value;
         setSearchTerm(term);
     };
@@ -85,10 +63,6 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
         setShowImage(prev => !prev);
     };
     
-    const cartPage = () => {
-        navigate('/cart')
-    }
-
     const goToAi = () => {
         navigate('/hisave-ai');
     };
@@ -99,7 +73,6 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
         localStorage.removeItem('user')
         setUID('');
         setUser('')
-        clearCartCount();
         navigate('/')
         setLoading(false);
     };
@@ -125,12 +98,9 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                 <div className="logo-section">
                     <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
                 </div>
-<button
-        className="nav-btn"
-        onClick={onMyCardsClick}
-    >
-        My Cards
-    </button>
+                <button className="nav-btn" onClick={onMyCardsClick}>
+                    My Cards
+                </button>
                 <div className="mob-search-section-1">
                     <div className='search-img-1'>
                         <img src="/assets/search.png" alt="Search" className="search-icon-1 w-5 h-5 mr-2" />
@@ -149,7 +119,7 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
 
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
-                    {/* ✅ HiSave AI Button Added */}
+                    {/* ✅ HiSave AI Button */}
                     <div className="ai-btn" onClick={goToAi} title="HiSave AI">
                         <HiSaveAILogo />
                     </div>
@@ -161,19 +131,16 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                             <img src="/assets/get-app.png" alt="Download App" className="get-app-img w-28" />
                         )}
                     </div>
-
-                    <div className="cart-section d-flex align-items-center" onClick={cartPage}>
-                        <img src="/assets/cart.png" alt="cart" className="cart-icon m-1" />
-                        {cartCount > 0 && (
-                            <span className="cart-count-badge">{cartCount}</span>
-                        )}
-                        <span className="header-text">Cart</span>
-                    </div>
                 
                     <div className="login-wrapper">
+                        {uid && user?.ai_credits_remaining !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_remaining}
+                            </div>
+                        )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
                             <span className="header-text login-text">
-                                {uid ? 'My Profile' : 'Login'}
+                                {uid ? `My Profile` : 'Login'}
                             </span>
                         </div>
                         {uid && (
@@ -200,17 +167,15 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
                         <HiSaveAILogo />
                     </div>
 
-                    <div className="cart-section d-flex align-items-center" onClick={cartPage}>
-                        <img src="/assets/cart.png" alt="cart" className="cart-icon m-1" />
-                        {cartCount > 0 && uid && (
-                            <span className="cart-count-badge">{cartCount}</span>
-                        )}
-                    </div>
-
                     <div className="login-wrapper">
+                        {uid && user?.ai_credits_remaining !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_remaining}
+                            </div>
+                        )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
                             <span className="header-text login-text">
-                                {uid ? 'My Profile' : 'Login'}
+                                {uid ? `My Profile` : 'Login'}
                             </span>
                         </div>
                         {uid && (
@@ -230,3 +195,4 @@ const Header = ({ onLoginClick, onProfileClick, onSearch, onMyCardsClick }) => {
 };
 
 export default Header;
+ Header;

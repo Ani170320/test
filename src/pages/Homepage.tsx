@@ -468,7 +468,7 @@ const Home: React.FC = () => {
               </div>
 
               <div className="ai-img-col">
-                <img src="/assets/flight.png" className="ai-image" />
+                <img src="/assets/flight.png" className="ai-image ai-image-slide1" />
               </div>
             </div>
           </div>
@@ -502,7 +502,7 @@ const Home: React.FC = () => {
               </div>
 
               <div className="ai-img-col">
-                <img src="/assets/3d.png" className="ai-image" />
+                <img src="/assets/3d.png" className="ai-image ai-image-slide2" />
               </div>
             </div>
           </div>

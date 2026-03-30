@@ -1,10 +1,15 @@
-// context/SearchContext.tsx
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-import { createContext, useContext, useState } from 'react';
+interface SearchContextType {
+  searchTerm: string;
+  setSearchTerm: (term: string) => void;
+  showSearchResults: boolean;
+  setShowSearchResults: (show: boolean) => void;
+}
 
-const SearchContext = createContext();
+const SearchContext = createContext<SearchContextType | null>(null);
 
-export const SearchProvider = ({ children }) => {
+export const SearchProvider = ({ children }: { children: ReactNode }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showSearchResults, setShowSearchResults] = useState(false);
 
@@ -17,4 +22,10 @@ export const SearchProvider = ({ children }) => {
   );
 };
 
-export const useSearch = () => useContext(SearchContext);
+export const useSearch = () => {
+  const context = useContext(SearchContext);
+  if (!context) {
+    throw new Error('useSearch must be used within a SearchProvider');
+  }
+  return context;
+};

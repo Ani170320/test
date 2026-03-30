@@ -410,27 +410,134 @@ body {
   width: 16px;
 }
 
-.ai-chat-search-button:disabled {
-  background: #cbd5e1;
-  cursor: not-allowed;
+/* ================= CREDIT PILL ================= */
+
+.ai-credit-pill {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
 }
 
-/* ================= CREDIT BADGE ================= */
+.ai-credit-pill.low-credits {
+  background: #fff7ed;
+  border-color: #ffedd5;
+  color: #c2410c;
+  animation: pulse-danger 2s infinite;
+}
 
-.ai-credit-badge {
-  background: #eff6ff;
-  color: #2563eb;
-  padding: 4px 10px;
-  border-radius: 6px;
+@keyframes pulse-danger {
+  0% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(194, 65, 12, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0); }
+}
+
+.credit-icon {
+  font-size: 14px;
+}
+
+/* ================= WARNING BANNER ================= */
+
+.ai-low-credit-banner {
+  background: #fff7ed;
+  border-bottom: 1px solid #ffedd5;
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #c2410c;
+  animation: slideDown 0.4s ease-out;
+  z-index: 5;
+}
+
+.ai-low-credit-banner span {
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ================= SUBSCRIPTION WRAPPER ================= */
+
+.ai-subscription-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ai-sub-tooltip {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ================= USAGE HINT ================= */
+
+.ai-usage-hint {
   font-size: 11px;
-  font-weight: 600;
-  border: 1px solid #dbeafe;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  text-align: center;
+  font-weight: 500;
 }
 
+/* ================= RECHARGE OVERLAY BTN ================= */
+
+.ai-recharge-overlay-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 18px;
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  z-index: 10;
+}
+
+.ai-recharge-overlay-btn:hover {
+  background: #0284c7;
+}
 
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 768px) {
+  .ai-mobile-header {
+    height: 120px;
+    padding: 0 16px;
+  }
+  
+  .ai-header-right {
+    gap: 8px;
+  }
+  
+  .ai-subscription-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    margin-right: 0;
+  }
+  
+  .ai-credit-pill {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
 
   .ai-mobile-title h2 {
     font-size: 20px;
@@ -450,17 +557,17 @@ body {
   }
 }
 
-.ai-subscription-btn{
-  background:#2f6fed;
-  color:white;
-  border:none;
-  padding:6px 12px;
-  border-radius:6px;
-  font-size:12px;
-  cursor:pointer;
-  margin-right:10px;
+.ai-subscription-btn {
+  background: #2f6fed;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-right: 10px;
 }
 
-.ai-subscription-btn:hover{
-  background:#1d56c7;
+.ai-subscription-btn:hover {
+  background: #1d56c7;
 }

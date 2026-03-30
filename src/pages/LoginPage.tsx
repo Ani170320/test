@@ -1,19 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Oval } from 'react-loader-spinner';
 import HomeService from '../services/HomeService'; // adjust this import
 import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
 import '../css/LoginPage.css';
 
-const LoginPopup = ({ onClose }) => {
+interface LoginPopupProps {
+    onClose: () => void;
+}
+
+const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
     const [mobile, setMobile] = useState('');
-    const { uid, setUID, user, setUser } = useAuth(); 
+    const { setUID, setUser } = useAuth(); 
     const [userid, setUserid] = useState(''); 
     
-    const { getCount } = useCart();
     const [consent, setConsent] = useState(false);
     const [showOtpModal, setShowOtpModal] = useState(false);
-    const [otp, setOtp] = useState(Array(4).fill(''));
+    const [otp, setOtp] = useState<string[]>(Array(4).fill(''));
     const [error, setError] = useState('');
     const [isLoading, setLoading] = useState(false)
     const isValidMobile = mobile.length === 10;
@@ -43,7 +45,7 @@ const LoginPopup = ({ onClose }) => {
         }
     };
 
-    const handleOtpChange = (index, value) => {
+    const handleOtpChange = (index: number, value: string) => {
         if (/^\d?$/.test(value)) {
         const updated = [...otp];
         updated[index] = value;
@@ -51,7 +53,7 @@ const LoginPopup = ({ onClose }) => {
 
         if (value && index < 3) {
             const nextInput = document.getElementById(`otp-${index + 1}`);
-            if (nextInput) nextInput.focus();
+            if (nextInput) (nextInput as HTMLInputElement).focus();
         }
         }
     };
@@ -83,7 +85,6 @@ const LoginPopup = ({ onClose }) => {
                 }                
 
                 setLoading(false)
-                getCount()
                 onClose(); // ✅ Close the modal
             } else {
                 setLoading(false)
@@ -186,7 +187,7 @@ const LoginPopup = ({ onClose }) => {
                         <p>Enter 4 digit OTP sent to your mobile</p>
                         <div className="otp-inputs">
                         {otp.map((digit, index) => (
-                            <input key={index} id={`otp-${index}`} type="text" maxLength="1" value={digit} 
+                            <input key={index} id={`otp-${index}`} type="text" maxLength={1} value={digit} 
                             onChange={(e) => handleOtpChange(index, e.target.value)} />
                         ))}
                         </div>

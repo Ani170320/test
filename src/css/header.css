@@ -347,3 +347,29 @@
     width: auto;
     object-fit: contain;
 }
+
+/* AI CREDITS INDICATOR */
+.header-credits-pill {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+    padding: 1px 6px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 5;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-credits-pill.low {
+    background: #fff7ed;
+    border-color: #fb923c;
+    color: #c2410c;
+}

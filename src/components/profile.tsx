@@ -1,30 +1,27 @@
 import React, { useState } from 'react';
-import axios from 'axios'; // Make sure axios is installed
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HomeService from '../services/HomeService';
 import { Oval } from 'react-loader-spinner';
 import '../css/profile.css'
 
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { FaCalendarAlt } from 'react-icons/fa'; // Optional: calendar icon
+interface EditProfileModalProps {
+    onClose: () => void;
+}
 
-
-const interestsList = ["Groceries", "Sports", "Movies", "fashion", "OTT", "Dinning"];
-
-const EditProfileModal = ({ onClose }) => {
-    const { user, uid, setUser } = useAuth()
+const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
+    const { user, uid, setUser } = useAuth();
+    const navigate = useNavigate();
     const [isLoading, setLoading] = useState(false);
+    
     const [formData, setFormData] = useState({
-        user_name: '',
-        gender: 'Male',
-        dob: '',
-        anniversary: '',
-        profession: '',
-        interests: interestsList
+        user_name: user?.user_name || '',
+        gender: user?.gender || 'Male',
+        dob: user?.dob || '',
+        profession: user?.profession || '',
     });
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
@@ -38,111 +35,131 @@ const EditProfileModal = ({ onClose }) => {
         );
     };
 
-      
     const handleSubmit = async () => {
         try {
-            setLoading(true)
-            // Parse user if it’s stored as string in localStorage
-            const existingUser = typeof user === 'string' ? JSON.parse(user) : user;
-
-            // Merge updated fields into the user payload
+            setLoading(true);
             const updated_payload = {
-                ...existingUser,
+                ...user,
                 ...formData,
                 modified_by: "API",
-                modified_date: new Date().toUTCString(), // updated timestamp
+                modified_date: new Date().toUTCString(),
             };
             const response = await HomeService.updateUser(updated_payload);
-            console.log('Profile submitted:', response.data);
-            const user_result = await HomeService.getUser({uid})
-            localStorage.removeItem('user')
-            localStorage.setItem('user', JSON.stringify(user_result))
-            console.log('local', localStorage.getItem('user'));
-            setUser(user_result)
-            setLoading(false)
-            onClose()
+            console.log('Profile updated:', response.data);
+            
+            // Refresh local user data
+            const user_result = await HomeService.getUser({ uid });
+            setUser(user_result);
+            setLoading(false);
+            onClose();
         } catch (error) {
-            setLoading(false)
-            onClose()
-        console.error('Error submitting profile:', error);
+            setLoading(false);
+            console.error('Error submitting profile:', error);
+            alert("Failed to update profile. Please try again.");
         }
     };
 
+    const currentCredits = user?.ai_credits_remaining ?? 0;
+    const totalCredits = user?.ai_credits_allowance ?? 15; // Assumption: default to 15 for progress calculation
+
     return (
-        <div className="">
+        <div className="profile-modal-overlay">
             {isLoading ? (
                 <div className="loading-overlay">
-                    <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
+                    <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" />
                 </div>
-                ) : (
-            <div className="modal d-block" tabIndex="-1" role="dialog" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-                <div className="profile-modal-overlay profile-modal-overlay-centered" role="document">
-                    <div className="profile-modal p-4">
-                        <div className="modal-header border-0">
-                            <h5 className="modal-title w-100 text-center">My Profile</h5>
-                            <button type="button" onClick={onClose} className="fw-semibold border-0 bg-transparent fs-4" aria-label="Close" >
-                                ×
-                            </button>
-                        </div>
-                        <div className="modal-body">
-                            {/* Name */}
-                            <div className="form-group">
-                            <label>Name</label>
-                            <input type="text" name="user_name" value={formData.user_name} onChange={handleChange} />
-                        </div>
-
-
-                        <div className="form-group d-none">
-                            <label>Date Of Birth</label>
-                            <div className="custom-date-picker">
-                                <span className="calendar-icon">
-                                <FaCalendarAlt />
-                                </span>
-                                <DatePicker
-                                selected={formData.dob ? new Date(formData.dob) : null}
-                                onChange={(date) =>
-                                    setFormData((prev) => ({
-                                    ...prev,
-                                    dob: date.toISOString().split("T")[0],
-                                    }))
-                                }
-                                dateFormat="yyyy-MM-dd"
-                                placeholderText="YYYY-MM-DD"
-                                className="date-picker-input"
-                                />
-                            </div>
-                        </div>
-
-
-                        <div className="form-group">
-                            <label>Gender</label>
-                            <div className="radio-group">
-                            {["Male", "Female", "Others"].map((g) => (
-                                <label key={g} className="radio-option">
-                                <input type="radio" name="gender" value={g} onChange={handleChange}/>
-                                <span>{g}</span>
-                                </label>
-                            ))}
-                            </div>
-                        </div>
-
-                        <div className="form-group">
-                            <label>Date Of Birth</label>
-                            <input type="date" name="dob" value={formData.dob} onChange={handleChange} />
-                        </div>
-
-                        <div className="form-group">
-                            <label>My Profession</label>
-                            <input type="text" name="profession" value={formData.profession} onChange={handleChange} />
-                        </div>
-
-                        <button className={`submit-btn ${isFormValid() ? 'active' : ''}`} disabled={!isFormValid()} onClick={handleSubmit}>
-                            Continue
+            ) : (
+                <div className="profile-modal expanded-dashboard shadow-lg">
+                    <div className="modal-header border-0 pb-1">
+                        <h5 className="modal-title w-100 text-center fw-bold text-gradient">HiSAVE Dashboard</h5>
+                        <button type="button" onClick={onClose} className="close-x" aria-label="Close">
+                            ×
                         </button>
+                    </div>
+
+                    <div className="modal-body custom-scrollbar pt-2">
+                        {/* 🚀 TOP: Credits Hero Column */}
+                        <div className="dashboard-top-section mb-3">
+                            {currentCredits <= 5 && (
+                                <div className="warning-alert mb-2">
+                                    <span className="warning-icon">⚠️</span>
+                                    Only {currentCredits} credits left. Recharge now.
+                                </div>
+                            )}
+                            <div className="recharge-container">
+                                <button className="recharge-btn-saas" onClick={() => { onClose(); navigate('/pricing'); }}>
+                                    Recharge Now
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* 📋 MIDDLE: Active Plan Info */}
+                        <div className="dashboard-card plan-info mb-3">
+                            <span className="section-subtitle">Active Plan</span>
+                            <div className="d-flex justify-content-between align-items-center">
+                                <h4 className="plan-name-display mt-1">{user?.plan_name || 'Free Trial Plan'}</h4>
+                                <div className="plan-credits-status">
+                                    <span className="status-label">Credits Left: </span>
+                                    <span className="status-value">{currentCredits}</span>
+                                </div>
+                            </div>
+                            <p className="plan-meta mb-2">{totalCredits} Total Credits</p>
+                            
+                            {/* Restored Progress Bar */}
+                            <div className="progress-bar-container">
+                                <div 
+                                    className="progress-fill" 
+                                    style={{ width: `${Math.min((currentCredits / totalCredits) * 100, 100)}%` }}
+                                ></div>
+                            </div>
+                        </div>
+
+                        {/* 👤 BOTTOM: Account Settings Form (2 columns) */}
+                        <div className="dashboard-card form-section-saas">
+                            <span className="section-subtitle mb-3 d-block">Account Settings</span>
+                            
+                            <div className="form-grid">
+                                <div className="form-column">
+                                    <div className="form-group mb-3">
+                                        <label className="input-label">Full Name</label>
+                                        <input type="text" name="user_name" value={formData.user_name} onChange={handleChange} placeholder="Update name" className="saas-input" />
+                                    </div>
+
+                                    <div className="form-group mb-3">
+                                        <label className="input-label">Gender</label>
+                                        <div className="radio-container-row">
+                                            {["Male", "Female", "Others"].map((g) => (
+                                                <label key={g} className={`radio-pill-item ${formData.gender === g ? 'active' : ''}`}>
+                                                    <input type="radio" name="gender" value={g} checked={formData.gender === g} onChange={handleChange} />
+                                                    <span>{g}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="form-column">
+                                    <div className="form-group mb-3">
+                                        <label className="input-label">Date Of Birth</label>
+                                        <input type="date" name="dob" value={formData.dob} onChange={handleChange} className="saas-input" />
+                                    </div>
+
+                                    <div className="form-group mb-3">
+                                        <label className="input-label">My Profession</label>
+                                        <input type="text" name="profession" value={formData.profession} onChange={handleChange} placeholder="e.g. Designer" className="saas-input" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="form-footer mt-4">
+                                <button className={`save-btn-horizontal ${isFormValid() ? 'active' : ''}`} disabled={!isFormValid()} onClick={handleSubmit}>
+                                    Save Profile Changes
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>)}
+            )}
         </div>
     );
 };

@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import { useAi } from "../ai/context/AiContext";
+import { useAuth } from "../context/AuthContext";
+import HomeService from "../services/HomeService";
 
 import "../ai/css/AIChatThemeStyle.css";
 import "../ai/css/AIChatStyle.css";
@@ -46,30 +48,75 @@ interface HisaveAiPageProps {
 const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
   const navigate = useNavigate();
   const { messages, loading, sendMessage, clearChat } = useAi();
+  const { user, setUser, uid } = useAuth();
 
   const messageEndRef = useRef<HTMLDivElement | null>(null);
 
   const [input, setInput] = useState("");
   const [showChat, setShowChat] = useState(false);
-  const [credits, setCredits] = useState(3);
+
+  // Get credits from global user state, default to 0 if not logged in
+  const credits = user?.ai_credits_remaining ?? 0;
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
-  const handleSend = (text?: string) => {
+  const handleSend = async (text?: string) => {
     const messageText = text ?? input;
     if (!messageText.trim()) return;
 
+    // 1. Check if user is logged in
+    if (!uid) {
+      alert("Please login to use HiSave AI");
+      return;
+    }
+
+    // 2. Check if credits are available
     if (credits <= 0) {
+      alert("You have 0 credits left. Redirecting to pricing page...");
       navigate("/pricing");
       return;
     }
 
-    setCredits((prev) => prev - 1);
-    setShowChat(true);
-    sendMessage(messageText);
-    setInput("");
+    // 3. Decrement credits and sync with backend
+    try {
+      const updatedRemaining = credits - 1;
+      const updatedUsed = (user?.ai_credits_used ?? 0) + 1;
+      
+      // Alert message for last 5 credits
+      if (updatedRemaining <= 5 && updatedRemaining > 0) {
+        alert(`You have only ${updatedRemaining} credits remaining. Pay now to continue enjoying HiSave AI!`);
+      }
+
+      // Prepare updated user object with new keys
+      const updatedUser = {
+        ...user,
+        ai_credits_remaining: updatedRemaining,
+        ai_credits_used: updatedUsed,
+        modified_by: "HiSave AI",
+        modified_date: new Date().toISOString(),
+      };
+
+      // Update backend
+      await HomeService.updateUser(updatedUser);
+      
+      // Update global state
+      setUser(updatedUser);
+
+      // Proceed with message
+      setShowChat(true);
+      sendMessage(messageText);
+      setInput("");
+    } catch (error) {
+      console.error("Error updating credits:", error);
+      alert("Proceeding with prompt, but failed to sync credits.");
+      // Fallback: still send message but maybe don't decrement? 
+      // User requirement says it should decrement.
+      setShowChat(true);
+      sendMessage(messageText);
+      setInput("");
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -133,20 +180,26 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
           </div>
 
           <div className="ai-header-right">
-            <button
-              className="ai-subscription-btn"
-              onClick={() => navigate("/pricing")}
-            >
-              Subscribe
-            </button>
-            <div className="ai-credit-badge">
-              {credits} Free Credits
+            <div className="ai-subscription-wrapper">
+              <button
+                className="ai-subscription-btn"
+                onClick={() => navigate("/pricing")}
+              >
+                Subscribe
+              </button>
+              <span className="ai-sub-tooltip">Get more credits</span>
+            </div>
+
+            <div className={`ai-credit-pill ${credits <= 5 ? 'low-credits' : ''}`}>
+               <span className="credit-icon">✨</span>
+               <span className="credit-count">{credits} Credits Left</span>
             </div>
 
             <div className="ai-header-icons">
               <img
                 src={trashIcon}
                 alt="Clear"
+                title="Clear Chat"
                 className="ai-header-icon"
                 onClick={() => {
                   clearChat();
@@ -156,12 +209,20 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
               <img
                 src={refreshIcon}
                 alt="Refresh"
+                title="Refresh data"
                 className="ai-header-icon"
                 onClick={() => window.location.reload()}
               />
             </div>
           </div>
         </div>
+
+        {/* 🎫 Low Credits Warning Banner */}
+        {credits > 0 && credits <= 5 && (
+          <div className="ai-low-credit-banner">
+            <p>⚠️ Only <strong>{credits}</strong> credits left. <span onClick={() => navigate("/pricing")}>Recharge now</span> to keep saving.</p>
+          </div>
+        )}
 
         {!showChat && (
           <div className="ai-home-content">
@@ -233,23 +294,30 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
         )}
 
         <div className="ai-chat-search-panel">
+          <div className="ai-usage-hint">💡 1 prompt = 1 credit</div>
           <div className="ai-chat-searchbar-container">
             <input
-              className="ai-chat-searchbar"
+              className={`ai-chat-searchbar ${credits <= 0 ? 'disabled' : ''}`}
               value={input}
-              placeholder="Ask HiSAVE anything..."
+              placeholder={credits <= 0 ? "Credits exhausted..." : "Ask HiSAVE anything..."}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               disabled={credits <= 0}
             />
 
-            <button
-              className="ai-chat-search-button"
-              onClick={() => handleSend()}
-              disabled={!input.trim() || loading || credits <= 0}
-            >
-              <img src={sendIcon} alt="Send" />
-            </button>
+            {credits <= 0 ? (
+               <button className="ai-recharge-overlay-btn" onClick={() => navigate("/pricing")}>
+                  Recharge
+               </button>
+            ) : (
+                <button
+                className="ai-chat-search-button"
+                onClick={() => handleSend()}
+                disabled={!input.trim() || loading || credits <= 0}
+                >
+                <img src={sendIcon} alt="Send" />
+                </button>
+            )}
           </div>
         </div>
 
