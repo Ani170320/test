@@ -166,9 +166,14 @@ const startPayment = async (amount: number, planName: string, ) => {
             <div className="card-features">
 
               <ul className="feature-points">
-                {plan.features.map((feature, i) => (
-                  <li key={i}>✔ {feature}</li>
-                ))}
+                {plan.features.map((feature, i) => {
+                  const isHighlight = feature.includes("savings") || feature.includes("Lowest") || feature.includes("Maximum");
+                  return (
+                    <li key={i} className={isHighlight ? "highlight-feature" : ""}>
+                      <span className="check-icon">✔</span> {feature}
+                    </li>
+                  );
+                })}
               </ul>
 
               <p className="plan-desc">{plan.description}</p>
