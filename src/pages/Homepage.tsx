@@ -179,8 +179,8 @@ const Home: React.FC = () => {
       const result = await HomeService.getData();
       let cats = result?.homePageCategoryImages || [];
 
-      // Remove 'All' category as requested
-      cats = cats.filter((c: any) => c.name !== 'All');
+      // Remove 'All' and 'BankPlus' categories
+      cats = cats.filter((c: any) => c.name !== 'All' && c.name !== 'BankPlus' && c.name !== 'Bank Plus');
 
       // Define card network categories
       const cardNetworks = [

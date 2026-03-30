@@ -1,193 +1,271 @@
-.card-details-container {
-    padding: 20px;
-}
-  
-.back-header {
-    display: inline-flex;
-    /* flex-direction: column; */
-    align-items: center;
-    margin: 0 auto;
-    max-width: 800px;
-    cursor: pointer;
-    transition: transform 0.1s ease;
-    touch-action: manipulation;
-}
-  
-.back-arrow {
-    width: 24px;
-    height: 24px;
-    margin-right: 10px;
-}
-  
-.voucher-title {
-    font-family: Inter;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    margin-top: 5px;
-}
-  
-.image-container {
+.detailed-page-wrapper {
+    background-color: #f5f6f8;
+    min-height: 100vh;
+    padding: 24px 16px;
     display: flex;
-    justify-content: center;
-    margin-bottom: 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
-  
+
+.card-details-container {
+    width: 100%;
+    max-width: 680px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.back-header {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.back-header:hover {
+    opacity: 0.7;
+}
+
+.back-arrow {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.voucher-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.image-container {
+    width: 100%;
+}
+
 .card-image {
-    width: 570px;
-    height: 336px;
-    border-radius: 10px;
+    width: 100%;
+    height: 280px;
+    border-radius: 12px;
     object-fit: cover;
+    display: block;
 }
-  
+
 .offer-text-content {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    max-width: 800px;
-    margin: 0 auto;
+    gap: 20px;
 }
-  
+
+.title-desc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .merchant-name {
     font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 0%;
+    color: #1a1a1a;
+    margin: 0;
 }
-  
+
 .offer-summary {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 12px;
+    font-size: 15px;
+    color: #666;
     line-height: 1.5;
-    letter-spacing: -0.3px;
-    margin-top: 4px;
-    text-align: justify;
+    margin: 0;
 }
-  
+
 .icon-container {
-    width: 64px;
-    height: 24px;
     display: flex;
     gap: 16px;
-    align-items: center; /* optional, centers icons vertically */
+    margin-top: 4px;
 }
-  
-.valid-date-section {
-    width: 100%;
-    height: 64px;
-    /* align-items: center;
-    gap: 24px; */
-    /* padding-left: 12px; */
-    padding-bottom: 16px;
-    border-bottom: 1px solid #0000001A;
-}
-  
-.valid {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color: #ADADAD;
-}
-  
-.valid-date-text {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color: #000;
-}
-  
-.days-section {
+
+.icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f0f2f5;
     display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.icon-wrapper:hover {
+    background: #e4e6eb;
+    transform: scale(1.1);
+}
+
+.icon-wrapper img {
+    width: 20px;
+    height: 20px;
+}
+
+.valid-date-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-pill {
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.validity-pill {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.validity-pill .valid-date-text {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.days-pill {
+    background: #fff1f2;
+    color: #be123c;
 }
 
 .days-left {
-    width: 90px;
-    height: 28px;
-    padding: 6px 10px;
-    border-radius: 18px;
-    background: #0F334133;
-    font-family: 'DM Sans', sans-serif;    
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #0F3341;
+    font-weight: 700;
 }
-/* 
-.expand-section {
-    width: 100%;
-    height: 48px;
-    gap: 16px;
-    justify-content: space-between;
-    border: 0px;
+
+.voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.voucher-item-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
     border-radius: 12px;
-    padding: 12px;
-    background: #FFFFFF;
-    box-shadow: 0px 8px 32px 0px #0000000F;
-    box-shadow: 0px 4px 8px 0px #00000008;
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.voucher-item-card:hover {
+    border-color: #004a7f;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.voucher-section {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-} */
+}
+
+.voucher-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.voucher-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.voucher-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.discount-badge {
+    background: #f0fdf4;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+}
 
 .redeem-offer-btn {
-    width: 100%;
-    height: 52px;
-    border-radius: 6px;
-    padding: 0 20px;
-    background: #004A7F;
-    box-shadow: 0px 8px 32px 0px #0000000F;
-    box-shadow: 0px 4px 8px 0px #00000008;
-    box-shadow: 0px 25px 50px 0px #00000017;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
-}
-
-.redeem-offer-txt {
-    font-family: 'inter';
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: -0.3px;
-    color: #FFFFFF;
-}
-
-.expand-section {
-    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    background: #004a7f;
+    color: #ffffff;
+    height: 52px;
     border-radius: 12px;
-    padding: 12px;
-    background: #FFFFFF;
-    box-shadow: 0px 4px 8px 0px #00000008;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.expand-content {
-    font-size: 14px;
-    color: #333;
-}
-
-.expand {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 16px;
-    line-height: 100%;
-    letter-spacing: 0%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 74, 127, 0.2);
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.redeem-offer-btn:hover {
+    background: #003a66;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 74, 127, 0.3);
+}
+
+.redeem-offer-btn:active {
+    transform: scale(0.98);
+}
+
+.redeem-offer-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.expand-section-container {
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.expand-header {
+    padding: 16px 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.expand-header:hover {
+    background: #f8fafc;
+}
+
+.expand-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #0f172a;
 }
 
 .expand-img {
+    width: 14px;
+    height: 14px;
     transition: transform 0.3s ease;
 }
 
@@ -195,175 +273,151 @@
     transform: rotate(180deg);
 }
 
-.bullet-list {
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 136%;
-    letter-spacing: 0%;
-    color: #263238;
-}
-
-.voucher {
-    width: 100%;
-    align-items: center;
-}
-
-.voucher-section {
-    width: 100%;
-    height: 71px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #FFFFFF;
-    box-shadow: 0px 8px 32px 0px #0000000F, 0px 4px 8px 0px #00000008;
-}
-  
-.voucher-field {
+.expand-content-steps {
+    padding: 16px;
+    background: #f8fafc;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-}
-  
-.voucher-label {
-    font-family: 'Inter';
-    font-weight: 500;
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 4px;
-    line-height: 100%;
-    letter-spacing: -0.3px; 
-}
-  
-.voucher-value {
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 14px;
-    color: #000;
-}
-  
-.discount-value {
-    gap: 8px;
-    display: flex;
-    border-radius: 9px;
-    padding: 6px;
-    background: #BBFEEA;
-    align-items: center;
-}
-
-.discount-text {
-    font-family: Inter;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 100%;
-    letter-spacing: -0.3px;
-    color: #263238;
-  }
-
-.discount-no {
-    font-family: Inter;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0%;
-    vertical-align: middle;
-    color: #03865F;
-}
-
-.voucher-add-button .add-btn {
-    background: #004A7F;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-}
-  
-.qty-controls {
-    width: 95px;
-    height: 44px;
     gap: 10px;
-    padding: 10px;
-    border-radius: 12px;
-    border-width: 1px;
-    background: #E5E5E5;
+    border-top: 1px solid #f1f5f9;
+}
+
+.step-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
     align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
 
-.qty {
-    font-family: Inter;
+.step-number {
+    width: 26px;
+    height: 26px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
     font-weight: 700;
-    font-size: 16px;
-    line-height: 100%;
-    letter-spacing: -0.3px;    
+    flex-shrink: 0;
 }
 
-.mob-voucher-section {
-    display: none;
+.step-text {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.5;
 }
-  
-@media screen and (max-width: 426px) {
-    
-    .voucher-section {
-        display: none;
+
+.step-link {
+    color: #004a7f;
+    text-decoration: underline;
+}
+
+.terms-card-container {
+    width: 100%;
+    max-width: 680px;
+    margin-bottom: 24px;
+}
+
+.tertiary-card {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.expand-content-terms {
+    padding: 20px;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+}
+
+.terms-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.term-item {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Mobile Styles */
+@media (max-width: 640px) {
+    .detailed-page-wrapper {
+        padding: 0;
+        gap: 0;
+    }
+
+    .card-details-container, .terms-card-container {
+        border-radius: 0;
+        padding: 20px;
+        max-width: 100%;
+        box-shadow: none;
+    }
+
+    .card-details-container {
+        border-bottom: 1px solid #f1f5f9;
     }
 
     .card-image {
-        width: 327px;
-        height: 193px;
+        height: 220px;
     }
-  
-.mob-voucher-section {
-    width: 100%;
-    height: 119px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #FFFFFF;
-    box-shadow: 0px 8px 32px 0px #0000000F, 0px 4px 8px 0px #00000008;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .voucher-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .voucher-bottom-row {
-    display: flex;
-    margin-top: 4px;
-  }
-  
-  .mob-voucher-field {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  
-  .mob-voucher-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: #666;
-    font-family: 'DM Sans', sans-serif;
-    margin-bottom: 2px;
-  }
-  
-  .mob-voucher-value {
-    font-size: 14px;
-    font-weight: 600;
-    font-family: 'DM Sans', sans-serif;
-  }
-  
-  .full-width {
-    width: 100%;
-  }
-    
+
+    .merchant-name {
+        font-size: 18px;
+    }
+
+    .redeem-offer-btn {
+        width: 100%;
+    }
 }
+
+.desktop-only {
+    display: flex;
+}
+
+.mobile-only {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .desktop-only {
+        display: none;
+    }
+    
+    .mobile-only {
+        display: flex;
+    }
+
+    .mob-voucher-section {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .voucher-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .mob-voucher-label {
+        font-size: 11px;
+        color: #64748b;
+    }
+
+    .mob-voucher-value {
+        font-size: 14px;
+        font-weight: 700;
+    }
+}
+
+
   

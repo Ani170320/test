@@ -124,124 +124,133 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
     const expandTandC = () => setShowTnC(!showTnC);
       
     return (
-        <div className="card-details-container">
-            <div className="back-header" onClick={() => navigate('/')}>
-                <img src="/assets/arrow-left.png" alt="back" className="back-arrow" />
-                <h2 className="voucher-title">{type} Details</h2>
-            </div>
-
-            <div className="image-container mt-3">
-                <img src={offer.offerImageLink} alt={offer.merchantName} className="card-image" />
-            </div>
-
-            <div className="offer-text-content">
-                <h3 className="merchant-name">{offer.merchantName}</h3>
-                <p className="offer-summary">{offer.summary}</p>
-                <div className='icon-container'>
-                    <img src='/assets/heart.png' alt='heart' className='like-img'/>
-                    <img src='/assets/share.png' alt='heart' className='share-img'/>
+        <div className="detailed-page-wrapper">
+            <div className="card-details-container">
+                <div className="back-header" onClick={() => navigate('/')}>
+                    <img src="/assets/arrow-left.png" alt="back" className="back-arrow" />
+                    <h2 className="voucher-title">{type} Details</h2>
                 </div>
 
-                <div className="valid-date-section">
-                    <span className="valid">Valid til</span>
-                    <div className='days-section'>
-                        <span className="valid-date-text">{formattedEndDate}</span>
-                        <span className="days-left">{daysLeft} days left</span>
+                <div className="image-container">
+                    <img src={offer.offerImageLink} alt={offer.merchantName} className="card-image" />
+                </div>
+
+                <div className="offer-text-content">
+                    <div className="title-desc-stack">
+                        <h3 className="merchant-name">{offer.merchantName}</h3>
+                        <p className="offer-summary">{offer.summary}</p>
                     </div>
-                </div>
 
-                <div className='voucher'>
-                    {denomination.map((item, index) => (
-                        <div key={index}>
-                            {/* Desktop View */}
-                            <div className="voucher-section mt-4 desktop-only">
-                                <div className="voucher-field">
-                                    <span className="voucher-label">Voucher Value</span>
-                                    <span className="voucher-value">₹{item.denominations}</span>
-                                </div>
-                                <div className="voucher-field">
-                                    <span className="voucher-label">Voucher Price</span>
-                                    <span className="voucher-value">₹{item.sold_price}</span>
-                                </div>
-                                <div className="discount-value">
-                                    <div className="discount-text">Discount</div>
-                                    <div className="discount-no">{item.discount_percentage}%</div>
-                                </div>
-                            </div>
-
-                            {/* Mobile View */}
-                            <div className="mob-voucher-section mt-3 mobile-only">
-                                <div className="voucher-top-row">
-                                    <div className="mob-voucher-field">
-                                        <span className="mob-voucher-label">Voucher Value</span>
-                                        <span className="mob-voucher-value">₹{item.denominations}</span>
-                                    </div>
-                                    <div className="mob-voucher-field">
-                                        <span className="mob-voucher-label">Voucher Price</span>
-                                        <span className="mob-voucher-value">₹{item.sold_price}</span>
-                                    </div>
-                                </div>
-                                <div className="voucher-bottom-row">
-                                    <div className="discount-value">
-                                        <span className="discount-text">Discount</span>
-                                        <span className="discount-no">{item.discount_percentage}%</span>
-                                    </div>
-                                </div>
-                            </div>
+                    <div className='icon-container'>
+                        <div className="icon-wrapper">
+                            <img src='/assets/heart.png' alt='heart' className='like-img'/>
                         </div>
-                    ))}
-                </div>
+                        <div className="icon-wrapper">
+                            <img src='/assets/share.png' alt='share' className='share-img'/>
+                        </div>
+                    </div>
 
-                {redeemLink !== '' && (
-                    <a href={uid ? redeemLink : '#'} target={uid ? '_blank' : undefined} rel={uid ? 'noopener noreferrer' : undefined} 
-                        className='mt-2 mb-2 redeem-offer-btn text-decoration-none'
-                        onClick={(e) => {
-                            if (!uid) {
-                                e.preventDefault();
-                                onLoginClick();
-                            } else triggerRedeemEvent()
-                        }} 
-                    >
-                        <div className='redeem-offer'>
+                    <div className="valid-date-section">
+                        <div className="info-pill validity-pill">
+                            <span className="valid">Expires: </span>
+                            <span className="valid-date-text">{formattedEndDate}</span>
+                        </div>
+                        <div className="info-pill days-pill">
+                            <span className="days-left">{daysLeft} days left</span>
+                        </div>
+                    </div>
+
+                    <div className='voucher-list'>
+                        {denomination.map((item, index) => (
+                            <div key={index} className="voucher-item-card">
+                                {/* Desktop View */}
+                                <div className="voucher-section desktop-only">
+                                    <div className="voucher-field">
+                                        <span className="voucher-label">Value</span>
+                                        <span className="voucher-value">₹{item.denominations}</span>
+                                    </div>
+                                    <div className="voucher-field">
+                                        <span className="voucher-label">Price</span>
+                                        <span className="voucher-value">₹{item.sold_price}</span>
+                                    </div>
+                                    <div className="discount-badge">
+                                        <span className="discount-no">{item.discount_percentage}% OFF</span>
+                                    </div>
+                                </div>
+
+                                {/* Mobile View */}
+                                <div className="mob-voucher-section mobile-only">
+                                    <div className="voucher-top-row">
+                                        <div className="mob-voucher-field">
+                                            <span className="mob-voucher-label">Value</span>
+                                            <span className="mob-voucher-value">₹{item.denominations}</span>
+                                        </div>
+                                        <div className="mob-voucher-field">
+                                            <span className="mob-voucher-label">Price</span>
+                                            <span className="mob-voucher-value">₹{item.sold_price}</span>
+                                        </div>
+                                        <div className="discount-badge sm">
+                                            <span className="discount-no">{item.discount_percentage}% OFF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {redeemLink !== '' && (
+                        <a href={uid ? redeemLink : '#'} target={uid ? '_blank' : undefined} rel={uid ? 'noopener noreferrer' : undefined} 
+                            className='redeem-offer-btn text-decoration-none'
+                            onClick={(e) => {
+                                if (!uid) {
+                                    e.preventDefault();
+                                    onLoginClick();
+                                } else triggerRedeemEvent()
+                            }} 
+                        >
                             <span className="redeem-offer-txt">
-                                Redeem Offer <img src="/assets/offer-redeem.png" alt="Redeem" className="redeem-offer-icon" /> 
+                                Redeem Offer
                             </span>
-                        </div>
-                    </a>
-                )}
-
-                <div className="expand-section d-flex flex-column mt-2">
-                    <div className="d-flex justify-content-between align-items-center" onClick={() => expandRedeem()}>
-                        <span className="expand">How to redeem?</span>
-                        <img src='/assets/expand.png' alt='expand' className={`expand-img ${showRedeem ? 'rotate' : ''}`} />
-                    </div>
-
-                    {showRedeem && (
-                        <div className="expand-content mt-2">
-                            <ul className="bullet-list">
-                                {redeemSection.map((item: string, index: number) => (
-                                    <li key={index}>
-                                        {item.startsWith('http') ? (
-                                            <a href={item} target="_blank" rel="noopener noreferrer">{item}</a>
-                                        ) : (item)}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                            <img src="/assets/offer-redeem.png" alt="Redeem" className="redeem-offer-icon" /> 
+                        </a>
                     )}
-                </div>
 
-                <div className="expand-section d-flex flex-column mt-2">
-                    <div className="d-flex justify-content-between align-items-center" onClick={() => expandTandC()}>
-                        <span className="expand">Terms & Conditions</span>
+                    <div className="expand-section-container">
+                        <div className="expand-header" onClick={() => expandRedeem()}>
+                            <span className="expand-title">How to redeem?</span>
+                            <img src='/assets/expand.png' alt='expand' className={`expand-img ${showRedeem ? 'rotate' : ''}`} />
+                        </div>
+
+                        {showRedeem && (
+                            <div className="expand-content-steps">
+                                {redeemSection.map((item: string, index: number) => (
+                                    <div key={index} className="step-card">
+                                        <div className="step-number">{index + 1}</div>
+                                        <div className="step-text">
+                                            {item.startsWith('http') ? (
+                                                <a href={item} target="_blank" rel="noopener noreferrer" className="step-link">{item}</a>
+                                            ) : (item)}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            <div className="terms-card-container">
+                <div className="expand-section-container tertiary-card">
+                    <div className="expand-header" onClick={() => expandTandC()}>
+                        <span className="expand-title">Terms & Conditions</span>
                         <img src='/assets/expand.png' alt='expand' className={`expand-img ${showTnC ? 'rotate' : ''}`} />
                     </div>
 
                     {showTnC && (
-                        <div className="expand-content mt-2">
-                            <ul className="bullet-list">
+                        <div className="expand-content-terms">
+                            <ul className="terms-list">
                                 {termsSection.map((item: string, index: number) => (
-                                    <li key={index}>{item}</li>
+                                    <li key={index} className="term-item">{item}</li>
                                 ))}
                             </ul>
                         </div>
