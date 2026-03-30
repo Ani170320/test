@@ -44,21 +44,43 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
         let termsSection: string[] = [];
         let current: 'redeem' | 'terms' | null = null;
     
-        list.forEach((item: string) => {
-            const lowerItem = item.toLowerCase();
-            if (lowerItem.includes('how to redeem') || lowerItem.includes('steps to redeem')) {
-                current = 'redeem';
-                return;
-            } else if (lowerItem.includes('terms & conditions')) {
-                current = 'terms';
-                return;
-            }
-            if (current === 'redeem') {
-                redeemSection.push(item);
-            } else if (current === 'terms') {
-                termsSection.push(item);
-            }
-        });
+        if (list && list.length > 0) {
+            list.forEach((item: string) => {
+                const lowerItem = item.toLowerCase();
+                if (lowerItem.includes('how to redeem') || lowerItem.includes('steps to redeem')) {
+                    current = 'redeem';
+                    return;
+                } else if (lowerItem.includes('terms & conditions')) {
+                    current = 'terms';
+                    return;
+                }
+                if (current === 'redeem') {
+                    redeemSection.push(item);
+                } else if (current === 'terms') {
+                    termsSection.push(item);
+                }
+            });
+        }
+
+        // Apply defaults if sections are empty
+        if (redeemSection.length === 0) {
+            redeemSection = [
+                'Click on the "Redeem Offer" button to proceed.',
+                'You will be redirected to the merchant\'s official website or app.',
+                'Select your desired products and add them to your cart.',
+                'Complete your purchase, and the discount/cashback will be handled as per the merchant\'s policy.'
+            ];
+        }
+
+        if (termsSection.length === 0) {
+            termsSection = [
+                'This offer is valid for a limited period and subject to availability.',
+                'Rewards or discounts are processed based on the merchant’s validation of the transaction.',
+                'The offer cannot be combined with other ongoing promotions unless specified by the merchant.',
+                'HiSAVE is a discovery platform and is not responsible for merchant-side product issues or fulfillment.'
+            ];
+        }
+
         return { redeemSection, termsSection };
     };
     

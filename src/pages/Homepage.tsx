@@ -83,7 +83,11 @@ const CatPrevArrow = (props: CustomArrowProps) => {
   );
 };
 
-const Home: React.FC = () => {
+interface HomeProps {
+  onShowMyCards?: () => void;
+}
+
+const Home: React.FC<HomeProps> = ({ onShowMyCards }) => {
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [carouselImages, setCarouselImages] = useState<string[]>([]);
@@ -464,7 +468,7 @@ const Home: React.FC = () => {
                   <div><h3>Max</h3><p>Cashback</p></div>
                 </div>
 
-                <button className="ai-main-btn">Explore Offers →</button>
+                <div className="ai-normal-text">Explore Offers →</div>
               </div>
 
               <div className="ai-img-col">
@@ -520,7 +524,7 @@ const Home: React.FC = () => {
                 <p className="ai-subtext">
                   Securely add your card to unlock real-time offers, cashback, and rewards tailored to you.
                   <br /><br />
-                  We never store your card number or CVV. Zero risk.
+                  No CVV required, and your card details are never stored.
                 </p>
 
                 <div className="ai-stats">
@@ -529,7 +533,7 @@ const Home: React.FC = () => {
                   <div><h3>Zero</h3><p>Risk</p></div>
                 </div>
 
-                <button className="ai-main-btn">Add Your Card →</button>
+                <button className="ai-main-btn" onClick={onShowMyCards}>Add Your Card →</button>
               </div>
 
               <div className="ai-img-col">

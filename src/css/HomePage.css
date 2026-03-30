@@ -482,6 +482,18 @@
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
+.ai-normal-text {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 12px;
+  opacity: 0.95;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* RIGHT */
 .ai-img-col {
   flex: 1;
