@@ -71,7 +71,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
             ) : (
                 <div className="profile-modal expanded-dashboard shadow-lg">
                     <div className="modal-header border-0 pb-1">
-                        <h5 className="modal-title w-100 text-center fw-bold text-gradient">{user?.user_name || "User"}'s Dashboard</h5>
+                        <h5 className="modal-title w-100 text-center fw-bold text-gradient">Account Details</h5>
                         <button type="button" onClick={onClose} className="close-x" aria-label="Close">
                             ×
                         </button>
