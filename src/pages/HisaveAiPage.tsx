@@ -74,7 +74,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
 
     // 2. Check if credits are available
     if (credits <= 0) {
-      alert("You have 0 credits left. Redirecting to pricing page...");
+      alert("You're out of credits. Subscribe to continue.");
       navigate("/pricing");
       return;
     }
@@ -84,11 +84,6 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
       const updatedRemaining = credits - 1;
       const updatedUsed = (user?.ai_credits_used ?? 0) + 1;
       
-      // Alert message for last 5 credits
-      if (updatedRemaining <= 5 && updatedRemaining > 0) {
-        alert(`You have only ${updatedRemaining} credits remaining. Pay now to continue enjoying HiSave AI!`);
-      }
-
       // Prepare updated user object with new keys
       const updatedUser = {
         ...user,
@@ -180,19 +175,24 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
           </div>
 
           <div className="ai-header-right">
-            <div className="ai-subscription-wrapper">
-              <button
-                className="ai-subscription-btn"
-                onClick={() => navigate("/pricing")}
-              >
-                Subscribe
-              </button>
-              <span className="ai-sub-tooltip">Get more credits</span>
-            </div>
+            <div className="ai-header-actions-col">
+              <div className="ai-header-buttons-row">
+                <button
+                  className="ai-view-plans-btn"
+                  onClick={() => navigate("/pricing")}
+                >
+                  View Plans
+                </button>
 
-            <div className={`ai-credit-pill ${credits <= 5 ? 'low-credits' : ''}`}>
-               <span className="credit-icon">✨</span>
-               <span className="credit-count">{credits} Credits Left</span>
+                <div 
+                  className={`ai-credit-pill ${credits < 5 ? 'low-credits-badge' : ''}`}
+                  title="1 prompt = 1 credit"
+                >
+                   <span className="credit-icon">✨</span>
+                   <span className="credit-count">{credits} Credits Left</span>
+                </div>
+              </div>
+              <span className="ai-sub-info">Get more credits</span>
             </div>
 
             <div className="ai-header-icons">
@@ -216,13 +216,15 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
             </div>
           </div>
         </div>
+        <div className="ai-status-bar">
+          {credits <= 10 && (
+            <div className={`ai-static-alert ${credits < 5 ? 'critical' : ''}`}>
+               {credits < 5 ? '⚠️' : 'ℹ️'} Only {credits} credits left. {credits < 5 ? 'Subscribe to continue.' : 'View plans to get more.'}
+            </div>
+          )}
+        </div>
 
-        {/* 🎫 Low Credits Warning Banner */}
-        {credits > 0 && credits <= 5 && (
-          <div className="ai-low-credit-banner">
-            <p>⚠️ Only <strong>{credits}</strong> credits left. <span onClick={() => navigate("/pricing")}>Recharge now</span> to keep saving.</p>
-          </div>
-        )}
+
 
         {!showChat && (
           <div className="ai-home-content">
@@ -237,11 +239,16 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
               {options.map((item, index) => (
                 <div
                   key={index}
-                  className="ai-mobile-card"
+                  className={`ai-mobile-card ${item.label === "Add Cards" ? 'ai-card-primary' : ''}`}
                   onClick={() => optionClick(item.label)}
                 >
                   <img src={item.icon} alt={item.label} />
-                  <span>{item.label}</span>
+                  <div className="ai-card-content">
+                    <span className="ai-card-label">{item.label}</span>
+                    {item.label === "Add Cards" && (
+                      <span className="ai-card-subtext">Unlock personalized offers</span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -299,7 +306,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
             <input
               className={`ai-chat-searchbar ${credits <= 0 ? 'disabled' : ''}`}
               value={input}
-              placeholder={credits <= 0 ? "Credits exhausted..." : "Ask HiSAVE anything..."}
+              placeholder={credits <= 0 ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               disabled={credits <= 0}
@@ -307,7 +314,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards }) => {
 
             {credits <= 0 ? (
                <button className="ai-recharge-overlay-btn" onClick={() => navigate("/pricing")}>
-                  Recharge
+                  Subscribe Now
                </button>
             ) : (
                 <button

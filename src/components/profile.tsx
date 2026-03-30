@@ -71,7 +71,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
             ) : (
                 <div className="profile-modal expanded-dashboard shadow-lg">
                     <div className="modal-header border-0 pb-1">
-                        <h5 className="modal-title w-100 text-center fw-bold text-gradient">HiSAVE Dashboard</h5>
+                        <h5 className="modal-title w-100 text-center fw-bold text-gradient">{user?.user_name || "User"}'s Dashboard</h5>
                         <button type="button" onClick={onClose} className="close-x" aria-label="Close">
                             ×
                         </button>
@@ -80,15 +80,15 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                     <div className="modal-body custom-scrollbar pt-2">
                         {/* 🚀 TOP: Credits Hero Column */}
                         <div className="dashboard-top-section mb-3">
-                            {currentCredits <= 5 && (
-                                <div className="warning-alert mb-2">
+                            {currentCredits < 5 && (
+                                <div className="warning-alert">
                                     <span className="warning-icon">⚠️</span>
-                                    Only {currentCredits} credits left. Recharge now.
+                                    Only {currentCredits} credits left. Subscribe to continue.
                                 </div>
                             )}
                             <div className="recharge-container">
                                 <button className="recharge-btn-saas" onClick={() => { onClose(); navigate('/pricing'); }}>
-                                    Recharge Now
+                                    Subscribe Now
                                 </button>
                             </div>
                         </div>

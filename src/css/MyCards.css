@@ -5,10 +5,11 @@
   position: fixed;
   inset: 0;
 
-  background: rgba(0, 0, 0, 0.35);
+  /* Slightly darker for better focus on modal */
+  background: rgba(0, 0, 0, 0.45);
 
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 
   display: flex;
   justify-content: center;
@@ -21,17 +22,18 @@
 
 .mycards-modal,
 .addcard-modal {
-  width: 760px;
+  width: 720px; /* Slightly narrower for better focus */
   max-height: 85vh;
 
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 20px; /* Smoother corners */
 
-  padding: 24px 28px 30px;
+  padding: 32px; /* More generous padding */
 
-  box-shadow: 0px 30px 80px rgba(0, 0, 0, 0.18);
+  box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
 
-  animation: fadeUp 0.25s ease-in-out;
+  /* Bouncy premium entrance */
+  animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 
   display: flex;
   flex-direction: column;
@@ -42,13 +44,41 @@
 
 @keyframes fadeUp {
   from {
-    transform: translateY(20px);
+    transform: translateY(40px) scale(0.95);
     opacity: 0;
   }
   to {
-    transform: translateY(0px);
+    transform: translateY(0px) scale(1);
     opacity: 1;
   }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes springScale {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInScale {
+  from { transform: scale(0.98); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes breathingGlow {
+  0% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.05); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12); }
+  100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.05); }
 }
 
 /* ================= HEADER ================= */
@@ -58,7 +88,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .mycards-header h2,
@@ -87,26 +117,38 @@
 .mycards-tabs,
 .addcard-tabs {
   display: flex;
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #f9fafb;
+  padding: 6px;
+  border-radius: 14px;
+  width: fit-content;
+  border: 1px solid #f3f4f6;
 }
 
 .mycards-tabs .tab,
 .addcard-tabs .tab {
-  padding: 8px 18px;
+  padding: 10px 20px;
   border-radius: 10px;
-  background: #f3f4f6;
+  background: transparent;
   font-size: 14px;
   cursor: pointer;
-  color: #374151;
-  transition: 0.2s ease;
+  color: #6b7280;
+  transition: all 0.3s ease;
+  font-weight: 500;
 }
 
 .mycards-tabs .tab.active,
 .addcard-tabs .tab.active {
-  background: #2563eb;
-  color: #ffffff;
-  font-weight: 500;
+  background: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.mycards-tabs .tab:hover:not(.active),
+.addcard-tabs .tab:hover:not(.active) {
+  color: #111827;
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* ================= CARD GRID ================= */
@@ -198,33 +240,60 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-top: 24px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 8px;
+  /* Animate content entry */
+  animation: fadeInScale 0.4s ease-out;
 }
 
 .saved-card-item {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 16px;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  padding: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: #fff;
-  transition: 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 80px;
+  /* Staggered entry */
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
 }
 
+/* Stagger delays for first 10 items */
+.saved-card-item:nth-child(1) { animation-delay: 0.1s; }
+.saved-card-item:nth-child(2) { animation-delay: 0.15s; }
+.saved-card-item:nth-child(3) { animation-delay: 0.2s; }
+.saved-card-item:nth-child(4) { animation-delay: 0.25s; }
+.saved-card-item:nth-child(5) { animation-delay: 0.3s; }
+.saved-card-item:nth-child(6) { animation-delay: 0.35s; }
+.saved-card-item:nth-child(7) { animation-delay: 0.4s; }
+.saved-card-item:nth-child(8) { animation-delay: 0.45s; }
+.saved-card-item:nth-child(9) { animation-delay: 0.5s; }
+.saved-card-item:nth-child(10) { animation-delay: 0.55s; }
+
 .saved-card-item:hover {
-  box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
-  border-color: #d1d5db;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+  border-color: #e5e7eb;
 }
 
 .saved-card-bank-logo {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  margin-right: 16px;
-  border-radius: 8px;
+  margin-right: 18px;
+  border-radius: 50%; /* Uniform circle shape */
   background: #fff;
-  padding: 4px;
+  padding: 6px;
   border: 1px solid #f3f4f6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  /* Spring loading animation */
+  animation: springScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 
 .saved-card-bank-logo-placeholder {
@@ -245,45 +314,54 @@
 
 .saved-card-bank-name {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   color: #111827;
+  letter-spacing: -0.01em;
 }
 
 .saved-card-name {
-  font-size: 14px;
-  color: #374151;
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 1px;
 }
 
 .saved-card-meta {
-  font-size: 12px;
-  color: #6b7280;
-  text-transform: capitalize;
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
 }
 
 .saved-card-delete-btn {
-  background: #fee2e2;
+  background: #fff;
   color: #ef4444;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
+  border: 1.5px solid #fee2e2;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .saved-card-delete-btn:hover {
-  background: #fca5a5;
-  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fca5a5;
+  transform: scale(1.03);
+}
+
+.saved-card-delete-btn:active {
+  transform: scale(0.97);
 }
 
 /* ================= FORM SECTION ================= */
 
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .form-group label {
@@ -296,16 +374,20 @@
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
   border: 1px solid #e5e7eb;
   font-size: 14px;
   outline: none;
+  background: #f9fafb;
+  transition: all 0.2s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus {
   border-color: #2563eb;
+  background: #ffffff;
+  animation: breathingGlow 2s infinite ease-in-out;
 }
 
 /* ================= CARD TYPE TOGGLE ================= */
@@ -322,13 +404,23 @@
   background: #f3f4f6;
   text-align: center;
   cursor: pointer;
-  font-weight: 500;
-  transition: 0.2s ease;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #6b7280;
+  border: 1.5px solid #f3f4f6;
+}
+
+.type-btn:hover:not(.active) {
+  border-color: #d1d5db;
+  background: #f9fafb;
+  color: #111827;
 }
 
 .type-btn.active {
-  background: #2563eb;
-  color: #ffffff;
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.15); /* Stronger active indicator */
 }
 
 /* ================= NETWORK ROW ================= */
@@ -341,18 +433,27 @@
 .network {
   flex: 1;
   border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: 14px;
+  padding: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
 }
 
 .network.active {
   border-color: #2563eb;
-  box-shadow: 0px 0px 0px 2px rgba(37, 99, 235, 0.15);
+  background: #f5f7ff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+
+.network:hover:not(.active) {
+  border-color: #d1d5db;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
 }
 
 .network img {
@@ -367,16 +468,23 @@
   padding: 14px;
   border-radius: 14px;
   border: none;
-  background: linear-gradient(90deg, #5b7cfa, #4f6fdc);
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
   color: #ffffff;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
 }
 
 .addcard-button:hover {
-  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  opacity: 1;
+}
+
+.addcard-button:active {
+  transform: translateY(0) scale(0.96);
 }
 /* ================= DROPDOWN FIX ================= */
 
@@ -465,15 +573,19 @@
   border-radius: 10px;
 }
 /* Smooth scrollbar */
-.mycards-modal div::-webkit-scrollbar {
-  width: 6px;
+.mycards-modal *::-webkit-scrollbar {
+  width: 4px; /* Thinner scrollbar */
 }
 
-.mycards-modal div::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 10px;
+.mycards-modal *::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.mycards-modal div::-webkit-scrollbar-thumb:hover {
-  background: #999;
+.mycards-modal *::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 20px;
+}
+
+.mycards-modal *::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
 }

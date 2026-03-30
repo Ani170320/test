@@ -140,12 +140,12 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
                             <span className="header-text login-text">
-                                {uid ? `My Profile` : 'Login'}
+                                {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
                         {uid && (
                             <ul className="profile-dropdown">
-                                <li onClick={onProfileClick}>My Profile</li>
+                                <li onClick={onProfileClick}>{user?.user_name || "My Profile"}</li>
                                 <li onClick={handleLogout}>Logout</li>
                             </ul>
                         )}
@@ -175,12 +175,12 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
                             <span className="header-text login-text">
-                                {uid ? `My Profile` : 'Login'}
+                                {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
                         {uid && (
                             <ul className="profile-dropdown">
-                                <li onClick={onProfileClick}>My Profile</li>
+                                <li onClick={onProfileClick}>{user?.user_name || "My Profile"}</li>
                                 <li onClick={handleLogout}>Logout</li>
                             </ul>
                         )}

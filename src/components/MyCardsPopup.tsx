@@ -130,7 +130,7 @@ try{
               </div>
             </div> {/* ✅ NEW: SHOW CARDS */}
             {activeTab === "cards" && (
-              <div className="saved-cards-list" style={{ marginTop: "20px", maxHeight: "400px", overflowY: "auto", paddingRight: "10px" }}>
+              <div className="saved-cards-list">
                 {cards.length === 0 ? (
                   <p>No cards saved</p>
                 ) : (
