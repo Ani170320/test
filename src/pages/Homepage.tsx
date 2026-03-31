@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { CustomArrowProps } from 'react-slick';
 import { Oval } from 'react-loader-spinner';
-import Header from '../components/header';
-import Footer from '../components/footer';
 import HomeService from '../services/HomeService';
+import { useAuth } from '../context/AuthContext';
 import Slider from 'react-slick'; // Import react-slick
-import LoadingEarnings from '../components/loader';
 import '../css/HomePage.css';
 
 import OfferList from '../components/OfferList';
@@ -13,7 +11,7 @@ import SearchList from '../components/SearchList'
 
 import { useSearch } from '../context/SearchContext';
 
-import { FaArrowLeft, FaArrowRight, FaRegClock } from 'react-icons/fa';
+import { FaRegClock } from 'react-icons/fa';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 
@@ -89,8 +87,17 @@ interface HomeProps {
 }
 
 const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
+  const { user } = useAuth();
   const [isLoading, setLoading] = useState(false);
-  const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [categories, setCategories] = useState<CategoryItem[]>(() => {
+    const cached = localStorage.getItem('homepage_categories');
+    const defaults = [
+      { name: 'Visa', icon: '/assets/Visa_Logo.png' },
+      { name: 'Mastercard', icon: '/assets/Mastercard_Logo.png' },
+      { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
+    ];
+    return cached ? JSON.parse(cached) : defaults;
+  });
   const [carouselImages, setCarouselImages] = useState<string[]>([]);
   const sliderRef = useRef<Slider | null>(null);
   const trendingRef = useRef<HTMLDivElement | null>(null); // ✅ Ref for scrolling
@@ -103,6 +110,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
   const [tick, setTick] = useState(0);
   const [timeLeft, setTimeLeft] = useState("");
+
+  const creditsRemaining = user?.ai_credits_remaining ?? 3;
 
 
   useEffect(() => {
@@ -203,6 +212,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       }
 
       setCategories(cats);
+      localStorage.setItem('homepage_categories', JSON.stringify(cats));
     } catch (error) {
       console.error('Error fetching homepage categories:', error);
     }
@@ -210,7 +220,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
   const fetchCarousel = async () => {
     try {
-      setLoading(true);
+      if (carouselImages.length === 0) setLoading(true);
       const result = await HomeService.getCarousel();
       const imageLinks = result
         ?.filter((offer: any) => offer?.c_image_link) // optional: remove if all have it
@@ -355,66 +365,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   };
 
 
-  const PrevArrow = ({ onClick }: { onClick?: () => void }) => (
-    <button
-      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md z-10 hover:bg-gray-100"
-      onClick={onClick}
-    >
-      <FaArrowLeft className="text-gray-700 text-xl" />
-    </button>
-  );
-
-  const NextArrow = ({ onClick }: { onClick?: () => void }) => (
-    <button
-      className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md z-10 hover:bg-gray-100"
-      onClick={onClick}
-    >
-      <FaArrowRight className="text-gray-700 text-xl" />
-    </button>
-  );
-
-
-
-  // Move this before carousel_settings
-  const NxtArrow: React.FC<CustomArrowProps> = ({ onClick }) => {
-    return (
-      <div className="custom-arrow left-arrow" onClick={onClick}>
-        <div className="arrow-icon rotate-180" />
-      </div>
-    );
-  };
-
-  const PreArrow: React.FC<CustomArrowProps> = ({ onClick }) => {
-    return (
-      <div className="custom-arrow left-arrow" onClick={onClick}>
-        <div className="arrow-icon" />
-      </div>
-    );
-  };
-
   // Now it's safe to use these in carousel_settings
-  const carosel_settings = {
-    infinite: false,
-    slidesToShow: 2,
-    slidesToScroll: 1,
-    arrows: true,
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
-    dots: true,
-    focusOnSelect: true,
-    speed: 500,
-    // draggable: true,
-    swipeToSlide: true,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-        },
-      },
-    ],
-  };
-
   const carousel_settings = {
     infinite: false,
     slidesToShow: 2,
@@ -457,7 +408,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           <div className="ai-splash">
             <div className="ai-container">
               <div className="ai-text-block">
-                <div className="ai-top-badge">⚡ 3 free searches remaining</div>
+                <div className="ai-top-badge">⚡ {creditsRemaining} free searches remaining</div>
 
                 <h1 className="ai-heading">
                   Unlock Hidden Savings <br /> on Every Payment

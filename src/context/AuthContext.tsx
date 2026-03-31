@@ -26,13 +26,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         const parsedUser = typeof storedUser === 'string' ? JSON.parse(storedUser) : storedUser;
         
-        // Use the new key 'ai_credits_remaining' from API
-        if (parsedUser && (parsedUser.ai_credits_remaining === undefined || parsedUser.ai_credits_remaining === null)) {
-          // Fallback to 3 if not present (for new local testing)
-          parsedUser.ai_credits_remaining = 3;
-          localStorage.setItem('user', JSON.stringify(parsedUser));
-        }
-
+        // Ensure the parsed user is set as-is from local storage or API
         setUser(parsedUser);
       } catch (e) {
         console.error("Error parsing user data from localStorage:", e);

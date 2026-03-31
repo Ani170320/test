@@ -2,13 +2,13 @@ import axios, { AxiosInstance } from 'axios';
 
 
 const apiClient: AxiosInstance = axios.create({
-    baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
+    //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
     //baseURL: 'http://localhost:5000/',
     //baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
     //baseURL: 'https://a1f8-113-199-229-235.ngrok-free.app/',
       //baseURL: 'https://e2r6ag63u9.ap-south-1.awsapprunner.com',
 //baseURL:'https://185e-2400-1a00-4ba0-996d-d463-6c30-65c2-2e24.ngrok-free.app',
-  //baseURL:'https://fcf4-113-199-231-116.ngrok-free.app',
+  baseURL:'https://b2eb-49-244-112-71.ngrok-free.app',
    
     headers: {
         'Content-Type': 'application/json',
@@ -272,7 +272,7 @@ getCardList: async (params: Record<string, unknown> = {}) => {
     const response = await apiClient.post('getCardList', params);
     console.log('card list', response.data);
 
-    return response.data; // ✅ return full response
+    return response.data; 
 
   } catch (error) {
     console.error('Error in getCardList:', error);
