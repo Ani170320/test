@@ -125,8 +125,11 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ HiSave AI Button */}
-                    <div className="ai-btn" onClick={goToAi} title="HiSave AI">
-                        <HiSaveAILogo />
+                    <div className="ai-logo-wrapper" onClick={goToAi} title="HiSave AI">
+                        <div className="ai-btn">
+                            <HiSaveAILogo />
+                        </div>
+                        <span className="logo-text-ai">HISAVE AI</span>
                     </div>
 
                     <div className="getapp-section d-flex align-items-center" onClick={getApp}>
@@ -168,8 +171,11 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ AI Button Mobile */}
-                    <div className="ai-btn" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSave AI">
-                        <HiSaveAILogo />
+                    <div className="ai-logo-wrapper" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSave AI">
+                        <div className="ai-btn">
+                            <HiSaveAILogo />
+                        </div>
+                        <span className="logo-text-ai">HISAVE AI</span>
                     </div>
 
                     <div className="login-wrapper">

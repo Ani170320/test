@@ -14,9 +14,23 @@
 
 .logo-section {
     width: 250px;
-    height: 68px;
+    height: 80px; /* Increased height to accommodate text */
     display: flex;
     align-items: center;
+}
+
+.flex-direction-column {
+    flex-direction: column !important;
+    justify-content: center;
+}
+
+.logo-text {
+    font-size: 10px;
+    font-weight: 800;
+    color: #004A7F;
+    margin-top: -6px;
+    letter-spacing: 0.1em;
+    font-family: 'Inter', sans-serif;
 }
 
 .mob-search-section {
@@ -320,9 +334,36 @@
   transform: translateY(0);
 }
 
+/* AI Button Wrapper for Vertical Layout */
+.ai-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.ai-logo-wrapper:hover .ai-btn {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.logo-text-ai {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #004A7F;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
 /* AI Button Image */
 .ai-btn {
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,13 +371,8 @@
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   background: white;
-  width: 54px;
-  height: 54px;
-}
-
-.ai-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  width: 50px; /* Slightly reduced to fit text comfortably */
+  height: 50px;
 }
 
 .ai-logo-svg {

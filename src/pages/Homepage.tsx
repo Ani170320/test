@@ -93,6 +93,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [carouselImages, setCarouselImages] = useState<string[]>([]);
   const sliderRef = useRef<Slider | null>(null);
+  const trendingRef = useRef<HTMLDivElement | null>(null); // ✅ Ref for scrolling
   const [vouchers, setVouchers] = useState<HomepageOffer[]>([]);
   const [offers, setOffers] = useState<HomepageOffer[]>([]);
   const [flashDeals, setFlashDeals] = useState<HomepageOffer[]>([]);
@@ -180,7 +181,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
   const fetchCategory = async () => {
     try {
-      setLoading(true);
       const result = await HomeService.getData();
       let cats = result?.homePageCategoryImages || [];
 
@@ -203,9 +203,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       }
 
       setCategories(cats);
-      setLoading(false);
     } catch (error) {
-      setLoading(false);
       console.error('Error fetching homepage categories:', error);
     }
   };
@@ -350,6 +348,12 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     }
   };
 
+  const scrollToTrending = () => {
+    if (trendingRef.current) {
+      trendingRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
 
   const PrevArrow = ({ onClick }: { onClick?: () => void }) => (
     <button
@@ -469,7 +473,9 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>Max</h3><p>Cashback</p></div>
                 </div>
 
-                <div className="ai-normal-text">Explore Offers →</div>
+                <button className="ai-main-btn" onClick={scrollToTrending}>
+                  Explore Offers →
+                </button>
               </div>
 
               <div className="ai-img-col">
@@ -523,7 +529,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 </h1>
 
                 <p className="ai-subtext">
-                  Securely add your card to unlock real-time offers, cashback, and rewards tailored to you.
+                  Securely add your card to unlock real-time offers, cashback, and rewards.
                   <br /><br />
                   No CVV required, and your card details are never stored.
                 </p>
@@ -551,115 +557,133 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         <SearchList onBack={() => { setShowSearchResults(false); setSearchTerm('') }} />
       ) : (
         <>
-          {!isLoading && (
-            <>
-              <div className="category-section-wrapper" onWheel={handleWheel}>
-                <Slider ref={sliderRef} key={categories.length} {...settings}>
-                  {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
-                    <div key={index} className="flex-shrink-0">
-                      <div className="flex flex-col items-center category-carousel">
-                        <div className="flex items-center justify-center shadow-md category" onClick={() => searchCategory(item.name)}>
-                          <img src={item.icon} alt={item.name} className='category-img' />
-                        </div>
-                        <div className="text-center category-text">
-                          <span className="text-sm font-medium cat-txt">{item.name}</span>
-                        </div>
+          {/* Always show categories instantly - either skeleton or slider */}
+          <div className="category-section-wrapper" onWheel={handleWheel}>
+            {categories.length > 0 ? (
+              <Slider ref={sliderRef} key={categories.length} {...settings}>
+                {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
+                  <div key={index} className="flex-shrink-0">
+                    <div className="flex flex-col items-center category-carousel">
+                      <div className="flex items-center justify-center shadow-md category" onClick={() => searchCategory(item.name)}>
+                        <img src={item.icon} alt={item.name} className='category-img' />
+                      </div>
+                      <div className="text-center category-text">
+                        <span className="text-sm font-medium cat-txt">{item.name}</span>
                       </div>
                     </div>
-                  ))}
-                </Slider>
+                  </div>
+                ))}
+              </Slider>
+            ) : (
+              /* Skeleton Loader for Categories */
+              <div className="d-flex gap-4 overflow-hidden px-5 py-2">
+                {[1,2,3,4,5,6,7,8].map(i => (
+                  <div key={i} className="skeleton-category-circle"></div>
+                ))}
               </div>
+            )}
+          </div>
 
-              <div className="d-none carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
-                <Slider className="carousel-banner" {...carousel_settings}>
-                  {carouselImages.map((img, index) => (
-                    <div key={index} className="px-2">
-                      <img src={img} alt={`carousel-${index}`} className="carousel-img w-full h-auto rounded-lg object-cover" />
-                    </div>
-                  ))}
-                </Slider>
-              </div>
-
-              {/* 🔥 FLASH DEALS SECTION 🔥 */}
-              {offers.length > 0 && (
-                <div className="flash-deals-wrapper px-5 pb-5 mt-5">
-                  <div className="d-flex justify-content-center mb-4">
-                    <div className="flash-header-badge">
-                      <div className="d-flex align-items-center gap-2">
-                        <FaRegClock className="fs-5" /> Today's Flash Deals
-                      </div>
-                      <div className="flash-timer-divider"></div>
-                      <div className="flash-timer-block">
-                        Ends in: <span className="timer-countdown">{timeLeft}</span>
-                      </div>
-                    </div>
+          {/* Always show carousel once loaded */}
+          {carouselImages.length > 0 && (
+            <div className="d-none carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
+              <Slider className="carousel-banner" {...carousel_settings}>
+                {carouselImages.map((img, index) => (
+                  <div key={index} className="px-2">
+                    <img src={img} alt={`carousel-${index}`} className="carousel-img w-full h-auto rounded-lg object-cover" />
                   </div>
-                  <div className="flash-deals-container container pt-4">
-                    <Slider className="flash-slider" {...{
-                      infinite: offers.length > 2,
-                      slidesToShow: 2,
-                      slidesToScroll: 1,
-                      autoplay: true,
-                      autoplaySpeed: 3000,
-                      pauseOnHover: false,
-                      arrows: true,
-                      dots: false,
-
-                      nextArrow: <FlashNextArrow />,
-                      prevArrow: <FlashPrevArrow />,
-                      responsive: [
-                        {
-                          breakpoint: 992,
-                          settings: {
-                            slidesToShow: 1,
-                          }
-                        }
-                      ]
-                    }}>
-                      {flashDeals.map((deal: any) => (
-                        <div key={deal.offerId} className="px-3">
-                          <div className={`flash-card-premium ${deal.isExpiring ? 'expiring' : ''}`}>
-                            <div className="flash-premium-content">
-                              <div className="flash-premium-text-block">
-                                <h4 className="flash-premium-title">{deal.shortTitle || "Up to 50% Off"}</h4>
-                                <p className="flash-premium-subtitle">On {deal.merchantName}</p>
-                              </div>
-                            </div>
-
-                            <div className="flash-premium-image">
-                              <img src={deal.offerImageLink || deal.sourceImageLink} alt={deal.merchantName} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                            </div>
-
-                            <button className="flash-premium-btn" onClick={() => navigate(`/offer-details/${deal.offerId}`, { state: { offer: deal } })}>Grab Deal</button>
-                          </div>
-                        </div>
-                      ))}
-                    </Slider>
-                  </div>
-                </div>
-              )}
-
-              {offers.length > 0 && (
-                <>
-                  <OfferList
-                    title="TOP Offers"
-                    offers={offers.slice(0, 6) as any}
-                  />
-                  <div className="mt-4">
-                    <OfferList
-                      title="More Trending Offers"
-                      offers={offers.slice(6).slice(0, Math.max(0, Math.floor((offers.length - 6) / 4) * 4)) as any}
-                      columns={4}
-                    />
-                  </div>
-                </>
-              )}
-            </>
+                ))}
+              </Slider>
+            </div>
           )}
 
-          {isLoading && (
-            <div className="loading-overlay">
-              <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
+          {!isLoading ? (
+            <>
+
+              {/* 🔥 FLASH DEALS SECTION 🔥 */}
+              <div>
+                {offers.length > 0 && (
+                  <>
+                    <div className="flash-deals-wrapper px-5 pb-5 mt-5">
+                      <div className="d-flex justify-content-center mb-4">
+                        <div className="flash-header-badge">
+                          <div className="d-flex align-items-center gap-2">
+                            <FaRegClock className="fs-5" /> Today's Flash Deals
+                          </div>
+                          <div className="flash-timer-divider"></div>
+                          <div className="flash-timer-block">
+                            Ends in: <span className="timer-countdown">{timeLeft}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flash-deals-container container pt-4">
+                        <Slider className="flash-slider" {...{
+                          infinite: offers.length > 2,
+                          slidesToShow: 2,
+                          slidesToScroll: 1,
+                          autoplay: true,
+                          autoplaySpeed: 3000,
+                          pauseOnHover: false,
+                          arrows: true,
+                          dots: false,
+
+                          nextArrow: <FlashNextArrow />,
+                          prevArrow: <FlashPrevArrow />,
+                          responsive: [
+                            {
+                              breakpoint: 992,
+                              settings: {
+                                slidesToShow: 1,
+                              }
+                            }
+                          ]
+                        }}>
+                          {flashDeals.map((deal: any) => (
+                            <div key={deal.offerId} className="px-3">
+                              <div className={`flash-card-premium ${deal.isExpiring ? 'expiring' : ''}`}>
+                                <div className="flash-premium-content">
+                                  <div className="flash-premium-text-block">
+                                    <h4 className="flash-premium-title">{deal.shortTitle || "Up to 50% Off"}</h4>
+                                    <p className="flash-premium-subtitle">On {deal.merchantName}</p>
+                                  </div>
+                                </div>
+
+                                <div className="flash-premium-image">
+                                  <img src={deal.offerImageLink || deal.sourceImageLink} alt={deal.merchantName} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                                </div>
+
+                                <button className="flash-premium-btn" onClick={() => navigate(`/offer-details/${deal.offerId}`, { state: { offer: deal } })}>Grab Deal</button>
+                              </div>
+                            </div>
+                          ))}
+                        </Slider>
+                      </div>
+                    </div>
+
+                    {offers.length > 0 && (
+                      <>
+                        <OfferList
+                          title="TOP Offers"
+                          offers={offers.slice(0, 6) as any}
+                        />
+                        <div ref={trendingRef} style={{ scrollMarginTop: '20px' }} className="mt-4">
+                          <OfferList
+                            title="More Trending Offers"
+                            offers={offers.slice(6).slice(0, Math.max(0, Math.floor((offers.length - 6) / 4) * 4)) as any}
+                            columns={4}
+                          />
+                        </div>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="loading-container py-5 mt-5">
+              <div className="d-flex justify-content-center">
+                <Oval visible={true} height="60" width="60" color="#004A7F" ariaLabel="oval-loading" />
+              </div>
             </div>
           )}
         </>

@@ -23,7 +23,7 @@ const LoginPromptModal: React.FC<LoginPromptModalProps> = ({ isOpen, onClose, on
                 <h2 className="prompt-title">Login to Continue</h2>
                 
                 <p className="prompt-description">
-                    Please login to access this feature and unlock exclusive offers tailored for you.
+                   Please log in to unlock this feature.
                 </p>
 
                 <div className="prompt-actions">

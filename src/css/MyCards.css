@@ -76,9 +76,9 @@
 }
 
 @keyframes breathingGlow {
-  0% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.05); }
-  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12); }
-  100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.05); }
+  0% { box-shadow: 0 0 0 4px rgba(0, 74, 127, 0.05); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 74, 127, 0.12); }
+  100% { box-shadow: 0 0 0 4px rgba(0, 74, 127, 0.05); }
 }
 
 /* ================= HEADER ================= */
@@ -141,7 +141,7 @@
 .mycards-tabs .tab.active,
 .addcard-tabs .tab.active {
   background: #ffffff;
-  color: #2563eb;
+  color: #004A7F;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
@@ -385,7 +385,7 @@
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #2563eb;
+  border-color: #004A7F;
   background: #ffffff;
   animation: breathingGlow 2s infinite ease-in-out;
 }
@@ -418,9 +418,9 @@
 
 .type-btn.active {
   background: #ffffff;
-  color: #2563eb;
-  border-color: #2563eb;
-  box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.15); /* Stronger active indicator */
+  color: #004A7F;
+  border-color: #004A7F;
+  box-shadow: 0 8px 16px -4px rgba(0, 74, 127, 0.15); /* Stronger active indicator */
 }
 
 /* ================= NETWORK ROW ================= */
@@ -444,9 +444,9 @@
 }
 
 .network.active {
-  border-color: #2563eb;
-  background: #f5f7ff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  border-color: #004A7F;
+  background: #f0f7ff;
+  box-shadow: 0 0 0 4px rgba(0, 74, 127, 0.1);
   transform: translateY(-2px);
 }
 
@@ -457,7 +457,9 @@
 }
 
 .network img {
-  max-height: 28px;
+  max-width: 60px;
+  max-height: 48px;
+  object-fit: contain;
 }
 
 /* ================= ADD BUTTON ================= */
@@ -468,18 +470,19 @@
   padding: 14px;
   border-radius: 14px;
   border: none;
-  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  background: #004A7F;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(0, 74, 127, 0.2);
 }
 
 .addcard-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(0, 74, 127, 0.3);
+  background: #00365d;
   opacity: 1;
 }
 

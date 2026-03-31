@@ -424,6 +424,7 @@
   margin-top: 0;
   margin-bottom: 8px;
   letter-spacing: -0.02em;
+  opacity: 0; /* Hidden by default for animation */
 }
 
 /* TEXT */
@@ -481,8 +482,10 @@
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: max-content;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 20px rgba(255, 224, 102, 0.2);
   margin-top: 8px;
+  position: relative; /* Needed for glow animation */
+  overflow: hidden;    /* Clips the light sweep */
 }
 
 .ai-main-btn:hover {
@@ -493,6 +496,47 @@
 
 .ai-main-btn:active {
   transform: scale(0.96);
+}
+
+/* ✨ INTERACTIVE GLOW SWEEP ✨ */
+.ai-main-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: none;
+  pointer-events: none;
+  animation: bannerButtonSweep 4s infinite ease-in-out;
+}
+
+@keyframes bannerButtonSweep {
+  0% {
+    left: -80%;
+  }
+  15% {
+    left: 140%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* Add a subtle breathing shadow for more depth */
+@keyframes buttonBreathe {
+  100% { box-shadow: 0 8px 15px rgba(255, 224, 102, 0.2); }
+}
+
+.ai-main-btn {
+  animation: buttonBreathe 3s infinite ease-in-out;
 }
 
 .ai-normal-text {
@@ -506,6 +550,69 @@
   align-items: center;
   gap: 10px;
   transition: transform 0.2s ease;
+}
+
+/* ✨ HERO TEXT ANIMATIONS ✨ */
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reset states when slide is not active */
+.hero-slider .ai-top-badge,
+.hero-slider .ai-heading,
+.hero-slider .ai-subtext,
+.hero-slider .ai-stats,
+.hero-slider .ai-main-btn {
+  opacity: 0;
+}
+
+/* Staggered animation trigger when slide becomes active */
+.hero-slider .slick-active .ai-top-badge {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.1s;
+}
+
+.hero-slider .slick-active .ai-heading {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+.hero-slider .slick-active .ai-subtext {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+.hero-slider .slick-active .ai-stats {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+.hero-slider .slick-active .ai-main-btn {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.5s;
+}
+
+/* SKELETON LOADERS */
+.skeleton-category-circle {
+  width: 80px;
+  height: 80px;
+  background: #f1f5f9;
+  border-radius: 50%;
+  animation: skeletonPulse 1.5s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes skeletonPulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.4; }
 }
 
 .ai-normal-text:hover {
@@ -975,19 +1082,13 @@
 }
 
 .flash-premium-image {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  bottom: 20px;
-  width: 40%;
+  background: transparent;
+  width: 45%;
   z-index: 1;
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* Remove gradient mask entirely since we use a boxed image now */
@@ -996,25 +1097,28 @@
 }
 
 .flash-premium-image img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05); /* Enhance logo clarity */
 }
 
 .flash-premium-btn {
   position: absolute;
-  bottom: 24px;
-  right: 24px;
-  background: white;
-  color: #2563eb;
+  bottom: 12px;
+  right: 12px;
+  background: #ffe066; /* Matching brand yellow for better visibility */
+  color: #111;
   border: none;
   font-weight: 800;
-  padding: 10px 24px;
+  padding: 8px 20px;
   border-radius: 8px;
   cursor: pointer;
   z-index: 3;
   transition: all 0.2s ease;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
 }
 
 .flash-premium-btn:hover {
