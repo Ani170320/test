@@ -60,7 +60,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     };
 
     const currentCredits = user?.ai_credits_remaining ?? 0;
-    const totalCredits = user?.ai_credits_allowance ?? 3; // Default to 3 for the free tier provided by backend
+    const totalCredits = user?.ai_credits_allowance ?? 0; // Default to 0, backend provides the allowance
 
     return (
         <div className="profile-modal-overlay">

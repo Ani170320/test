@@ -111,7 +111,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const [tick, setTick] = useState(0);
   const [timeLeft, setTimeLeft] = useState("");
 
-  const creditsRemaining = user?.ai_credits_remaining ?? 3;
+  const creditsRemaining = user?.ai_credits_remaining ?? 0;
 
 
   useEffect(() => {
