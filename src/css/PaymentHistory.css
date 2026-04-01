@@ -1,0 +1,254 @@
+/* PAYMENT HISTORY MODAL OVERLAY */
+.history-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.15s ease-out;
+}
+
+/* MODAL CARD */
+.history-modal-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px; /* More compact */
+  max-height: 85vh;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* HEADER */
+.history-modal-header {
+  padding: 20px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.history-close-btn {
+  background: #f8fafc;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* TABS */
+.history-tabs {
+  display: flex;
+  padding: 8px 20px;
+  gap: 8px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.history-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.history-tab:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.history-tab.active {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* BODY */
+.history-list-container {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  background: #fcfdfe;
+}
+
+/* ACTIVITY CARDS */
+.history-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.history-card:hover {
+  border-color: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.history-card.free-trial {
+  background: #f8fafc;
+  border-style: dashed;
+}
+
+.history-card.usage {
+  border-left: 4px solid #3b82f6;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history-row:last-child {
+  margin-bottom: 0;
+}
+
+.history-label {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.history-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.history-value.time {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+/* USAGE SPECIFIC */
+.usage-credits {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.usage-bolt {
+  color: #eab308;
+}
+
+/* BADGES */
+.history-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.history-badge.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.history-badge.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.history-badge.processing {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+/* EMPTY STATE */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.history-empty-icon {
+  font-size: 40px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.history-empty-text {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* CUSTOM SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}

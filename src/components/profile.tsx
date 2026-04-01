@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HomeService from '../services/HomeService';
 import { Oval } from 'react-loader-spinner';
-import '../css/profile.css'
+import { FaReceipt } from 'react-icons/fa';
+import '../css/profile.css';
+import PaymentHistoryModal from './PaymentHistoryModal';
 
 interface EditProfileModalProps {
     onClose: () => void;
@@ -13,6 +15,10 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     const { user, uid, setUser } = useAuth();
     const navigate = useNavigate();
     const [isLoading, setLoading] = useState(false);
+    const [isHistoryOpen, setHistoryOpen] = useState(false);
+    const [historyData, setHistoryData] = useState<any[]>([]);
+    const [usageData, setUsageData] = useState<any[]>([]);
+    const [isHistoryLoading, setHistoryLoading] = useState(true);
     
     const [formData, setFormData] = useState({
         user_name: user?.user_name || '',
@@ -21,9 +27,37 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         profession: user?.profession || '',
     });
 
+    React.useEffect(() => {
+        const prefetchHistory = async () => {
+            if (!uid) return;
+            setHistoryLoading(true);
+            try {
+                const params = { uid, phone_number: user?.phone_number || user?.phone || '' };
+                const [paymentRes, usageRes] = await Promise.allSettled([
+                    HomeService.getPaymentHistory(params),
+                    HomeService.getUsageHistory(params)
+                ]);
+
+                if (paymentRes.status === 'fulfilled') {
+                    const data = Array.isArray(paymentRes.value) ? paymentRes.value : (paymentRes.value.history || paymentRes.value.transactions || []);
+                    setHistoryData(data);
+                }
+                if (usageRes.status === 'fulfilled') {
+                    const data = Array.isArray(usageRes.value) ? usageRes.value : (usageRes.value.usage || []);
+                    setUsageData(data);
+                }
+            } catch (error) {
+                console.error("Prefetch error:", error);
+            } finally {
+                setHistoryLoading(false);
+            }
+        };
+        prefetchHistory();
+    }, [uid, user]);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData((prev: any) => ({ ...prev, [name]: value }));
     };
 
     const isFormValid = () => {
@@ -120,15 +154,39 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                                     <span className="status-value">{currentCredits}</span>
                                 </div>
                             </div>
+                            
                             <p className="plan-meta mb-2">{totalCredits} Total Credits</p>
                             
                             {/* Restored Progress Bar */}
-                            <div className="progress-bar-container">
+                            <div className="progress-bar-container mb-3">
                                 <div 
                                     className="progress-fill" 
-                                    style={{ width: `${Math.min((currentCredits / totalCredits) * 100, 100)}%` }}
+                                    style={{ width: `${Math.min((currentCredits / (totalCredits || 1)) * 100, 100)}%` }}
                                 ></div>
                             </div>
+
+                            <button 
+                                onClick={() => setHistoryOpen(true)} 
+                                style={{
+                                    padding: '8px 16px',
+                                    backgroundColor: '#f8fafc',
+                                    color: '#475569',
+                                    border: '1px solid #e2e8f0',
+                                    borderRadius: '8px',
+                                    fontWeight: '600',
+                                    fontSize: '13px',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                    boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                                }}
+                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
+                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                            >
+                                <FaReceipt size={14} /> Payment History
+                            </button>
                         </div>
 
                         {/* 👤 BOTTOM: Account Settings Form (2 columns) */}
@@ -176,6 +234,15 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                         </div>
                     </div>
                 </div>
+            )}
+
+            {isHistoryOpen && (
+                <PaymentHistoryModal 
+                    onClose={() => setHistoryOpen(false)} 
+                    initialHistory={historyData}
+                    initialUsage={usageData}
+                    isDataLoading={isHistoryLoading}
+                />
             )}
         </div>
     );

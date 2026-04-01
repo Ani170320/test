@@ -301,6 +301,28 @@ deletePaymentMethod: async (params: Record<string, unknown> = {}) => {
     throw error;
   }
 },
+  getPaymentHistory: async (params: Record<string, unknown> = {}) => {
+    try {
+      // The backend endpoint accepting UID and phone_number
+      const response = await apiClient.post('/getPaymentHistory', params);
+      console.log('payment history resp', response.data);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching payment history:', error);
+      throw error;
+    }
+  },
+  getUsageHistory: async (params: Record<string, unknown> = {}) => {
+    try {
+      // Endpoint to fetch AI credit usage logs
+      const response = await apiClient.post('/getUsageHistory', params);
+      console.log('usage history resp', response.data);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching usage history:', error);
+      throw error;
+    }
+  },
 };
 
 export default HomeService;
