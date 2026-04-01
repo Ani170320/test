@@ -3,12 +3,12 @@ import axios, { AxiosInstance } from 'axios';
 
 const apiClient: AxiosInstance = axios.create({
     //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
-    baseURL: 'http://localhost:5000/',
+    //baseURL: 'http://localhost:5000/',
     //baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
     //baseURL: 'https://a1f8-113-199-229-235.ngrok-free.app/',
       //baseURL: 'https://e2r6ag63u9.ap-south-1.awsapprunner.com',
 //baseURL:'https://185e-2400-1a00-4ba0-996d-d463-6c30-65c2-2e24.ngrok-free.app',
-  //baseURL:'https://b2eb-49-244-112-71.ngrok-free.app',
+  baseURL:'https://2fe2-120-89-104-30.ngrok-free.app',
    
     headers: {
         'Content-Type': 'application/json',
@@ -309,17 +309,6 @@ deletePaymentMethod: async (params: Record<string, unknown> = {}) => {
       return response.data;
     } catch (error) {
       console.error('Error fetching payment history:', error);
-      throw error;
-    }
-  },
-  getUsageHistory: async (params: Record<string, unknown> = {}) => {
-    try {
-      // Endpoint to fetch AI credit usage logs
-      const response = await apiClient.post('/getUsageHistory', params);
-      console.log('usage history resp', response.data);
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching usage history:', error);
       throw error;
     }
   },

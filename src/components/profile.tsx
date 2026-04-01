@@ -17,7 +17,6 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     const [isLoading, setLoading] = useState(false);
     const [isHistoryOpen, setHistoryOpen] = useState(false);
     const [historyData, setHistoryData] = useState<any[]>([]);
-    const [usageData, setUsageData] = useState<any[]>([]);
     const [isHistoryLoading, setHistoryLoading] = useState(true);
     
     const [formData, setFormData] = useState({
@@ -33,18 +32,13 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
             setHistoryLoading(true);
             try {
                 const params = { uid, phone_number: user?.phone_number || user?.phone || '' };
-                const [paymentRes, usageRes] = await Promise.allSettled([
+                const [paymentRes] = await Promise.allSettled([
                     HomeService.getPaymentHistory(params),
-                    HomeService.getUsageHistory(params)
                 ]);
 
                 if (paymentRes.status === 'fulfilled') {
                     const data = Array.isArray(paymentRes.value) ? paymentRes.value : (paymentRes.value.history || paymentRes.value.transactions || []);
                     setHistoryData(data);
-                }
-                if (usageRes.status === 'fulfilled') {
-                    const data = Array.isArray(usageRes.value) ? usageRes.value : (usageRes.value.usage || []);
-                    setUsageData(data);
                 }
             } catch (error) {
                 console.error("Prefetch error:", error);
@@ -240,7 +234,6 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                 <PaymentHistoryModal 
                     onClose={() => setHistoryOpen(false)} 
                     initialHistory={historyData}
-                    initialUsage={usageData}
                     isDataLoading={isHistoryLoading}
                 />
             )}

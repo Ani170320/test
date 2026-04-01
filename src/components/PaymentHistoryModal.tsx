@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { FaCheckCircle, FaTimesCircle, FaExclamationCircle, FaReceipt, FaHistory, FaBolt } from 'react-icons/fa';
+import { FaCheckCircle, FaTimesCircle, FaExclamationCircle, FaReceipt } from 'react-icons/fa';
 import { ColorRing } from 'react-loader-spinner';
 import '../css/PaymentHistory.css';
 
 interface PaymentHistoryModalProps {
     onClose: () => void;
     initialHistory?: Transaction[];
-    initialUsage?: UsageRecord[];
     isDataLoading?: boolean;
 }
 
@@ -22,21 +21,13 @@ interface Transaction {
     isFreeTrial?: boolean;
 }
 
-interface UsageRecord {
-    id: string;
-    creditsUsed: number;
-    feature: string;
-    time: string;
-}
 
 const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({ 
     onClose, 
     initialHistory = [], 
-    initialUsage = [], 
     isDataLoading = false 
 }) => {
     const { user } = useAuth();
-    const [activeTab, setActiveTab] = useState<'purchase' | 'usage'>('purchase');
     
     // Inject Free Trial into the provided history if it doesn't already have it
     const getFinalHistory = () => {
@@ -55,7 +46,6 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     };
 
     const history = getFinalHistory();
-    const usageHistory = initialUsage;
     const isLoading = isDataLoading;
 
     const getStatusClass = (status: string) => {
@@ -88,20 +78,6 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                     <button className="history-close-btn" onClick={onClose}>&times;</button>
                 </div>
 
-                <div className="history-tabs">
-                    <button 
-                        className={`history-tab ${activeTab === 'purchase' ? 'active' : ''}`}
-                        onClick={() => setActiveTab('purchase')}
-                    >
-                        <FaReceipt /> Purchase History
-                    </button>
-                    <button 
-                        className={`history-tab ${activeTab === 'usage' ? 'active' : ''}`}
-                        onClick={() => setActiveTab('usage')}
-                    >
-                        <FaHistory /> Usage History
-                    </button>
-                </div>
 
                 <div className="history-list-container custom-scrollbar">
                     {isLoading ? (
@@ -114,65 +90,40 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                 colors={['#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe']}
                             />
                         </div>
-                    ) : activeTab === 'purchase' ? (
-                        history.length === 0 ? (
-                            <div className="history-empty">
-                                <FaReceipt className="history-empty-icon" />
-                                <div className="history-empty-text">No purchase history yet.</div>
-                            </div>
-                        ) : (
-                            history.map((txn, index) => (
-                                <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || index}>
-                                    <div className="history-row">
-                                        <span className="history-label">Pack:</span>
-                                        <span className="history-value">
-                                            {txn.isFreeTrial ? 'Free Trial' : `₹${txn.amount || '129'} ${txn.plan_name || 'Plan'}`}
-                                        </span>
-                                    </div>
-                                    <div className="history-row">
-                                        <span className="history-label">Credits:</span>
-                                        <span className="history-value">{txn.credits || 15}</span>
-                                    </div>
-                                    <div className="history-row">
-                                        <span className="history-label">Status:</span>
-                                        <span 
-                                            className={`history-badge ${
-                                                txn.isFreeTrial 
-                                                    ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'error' : 'success')
-                                                    : getStatusClass(txn.status)
-                                            }`}
-                                        >
-                                            {txn.isFreeTrial 
-                                                ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
-                                                : getStatusText(txn.status)}
-                                        </span>
-                                    </div>
-                                </div>
-                            ))
-                        )
+                    ) : history.length === 0 ? (
+                        <div className="history-empty">
+                            <FaReceipt className="history-empty-icon" />
+                            <div className="history-empty-text">No purchase history yet.</div>
+                        </div>
                     ) : (
-                        usageHistory.length === 0 ? (
-                            <div className="history-empty">
-                                <FaHistory className="history-empty-icon" />
-                                <div className="history-empty-text">No usage history yet.</div>
-                            </div>
-                        ) : (
-                            usageHistory.map((usage) => (
-                                <div className="history-card usage" key={usage.id}>
-                                    <div className="usage-credits">
-                                        <FaBolt className="usage-bolt" /> Used {usage.creditsUsed} credit
-                                    </div>
-                                    <div className="history-row">
-                                        <span className="history-label">Feature:</span>
-                                        <span className="history-value">{usage.feature}</span>
-                                    </div>
-                                    <div className="history-row">
-                                        <span className="history-label">Time:</span>
-                                        <span className="history-value time">{usage.time}</span>
-                                    </div>
+                        history.map((txn, index) => (
+                            <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || index}>
+                                <div className="history-row">
+                                    <span className="history-label">Pack:</span>
+                                    <span className="history-value">
+                                        {txn.isFreeTrial ? 'Free Trial' : `₹${txn.amount || '129'} ${txn.plan_name || 'Plan'}`}
+                                    </span>
                                 </div>
-                            ))
-                        )
+                                <div className="history-row">
+                                    <span className="history-label">Credits:</span>
+                                    <span className="history-value">{txn.credits || 15}</span>
+                                </div>
+                                <div className="history-row">
+                                    <span className="history-label">Status:</span>
+                                    <span 
+                                        className={`history-badge ${
+                                            txn.isFreeTrial 
+                                                ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'error' : 'success')
+                                                : getStatusClass(txn.status)
+                                        }`}
+                                    >
+                                        {txn.isFreeTrial 
+                                            ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
+                                            : getStatusText(txn.status)}
+                                    </span>
+                                </div>
+                            </div>
+                        ))
                     )}
                 </div>
             </div>
