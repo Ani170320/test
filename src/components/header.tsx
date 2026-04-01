@@ -75,10 +75,10 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
     const handleLogout = () => {
         setLoading(true);
         localStorage.removeItem('uid');
-        localStorage.removeItem('user')
-        setUID('');
-        setUser('')
-        navigate('/')
+        localStorage.removeItem('user');
+        setUID(null);
+        setUser(null);
+        navigate('/');
         setLoading(false);
     };
     
@@ -141,9 +141,9 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     </div>
                 
                     <div className="login-wrapper">
-                        {uid && user?.ai_credits_remaining !== undefined && (
-                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
-                                ⚡{user.ai_credits_remaining}
+                        {uid && user?.ai_credits_allowance !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_allowance <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_allowance}
                             </div>
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
@@ -179,9 +179,9 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     </div>
 
                     <div className="login-wrapper">
-                        {uid && user?.ai_credits_remaining !== undefined && (
-                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
-                                ⚡{user.ai_credits_remaining}
+                        {uid && user?.ai_credits_allowance !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_allowance <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_allowance}
                             </div>
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>

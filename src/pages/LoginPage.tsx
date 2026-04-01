@@ -10,7 +10,7 @@ interface LoginPopupProps {
 
 const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
     const [mobile, setMobile] = useState('');
-    const { setUID, setUser } = useAuth(); 
+    const { setUID } = useAuth(); 
     const [userid, setUserid] = useState(''); 
     
     const [consent, setConsent] = useState(false);
@@ -75,13 +75,7 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                 localStorage.setItem('uid', result.uid);
                 const storedUid = localStorage.getItem('uid'); // Or sessionStorage.getItem(...)
                 if (storedUid) {
-                  setUID(storedUid);
-                  const payload = {uid: storedUid}
-                  const result = await HomeService.getUser(payload);
-                  localStorage.setItem('user', JSON.stringify(result))
-                  console.log('local', localStorage.getItem('user'));
-                  setUser(result)
-                  console.log('user', result);                  
+                  setUID(storedUid);           
                 }                
 
                 setLoading(false)

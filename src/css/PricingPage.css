@@ -3,7 +3,7 @@
 .pricing-container {
   min-height: 100vh;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  padding: 40px 20px 80px;
+  padding: 10px 20px 20px;
   font-family: 'Inter', sans-serif;
 }
 
@@ -29,7 +29,7 @@
 
 .pricing-header {
   max-width: 1000px;
-  margin: 0 auto 24px auto;
+  margin: 0 auto 12px auto;
   text-align: center;
 }
 
@@ -37,17 +37,17 @@
 /* TITLE */
 
 .pricing-title {
-  font-size: 42px;
+  font-size: 32px;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   letter-spacing: -0.02em;
 }
 
 .pricing-logo {
-  height: 50px;
+  height: 36px;
   width: auto;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -61,10 +61,10 @@
 
 .pricing-subtitle {
   color: #475569;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
-  margin-bottom: 8px;
-  line-height: 1.5;
+  margin-bottom: 4px;
+  line-height: 1.4;
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
@@ -74,10 +74,10 @@
 /* FORCE H2 INTO SINGLE LINE */
 
 .pricing-header h2 {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 600;
   color: #1e293b;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 
@@ -89,19 +89,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 48px;
-  margin: 16px 0 32px;
+  gap: 32px;
+  margin: 8px 0 16px;
 }
 
 .card-logos img {
-  height: 48px;
+  height: 36px;
   width: auto;
   object-fit: contain;
-  opacity: 0.85;
-  transition: opacity 0.3s ease;
-}
-
-.card-logos img:hover {
   opacity: 1;
 }
 
@@ -138,10 +133,10 @@
 
 .pricing-card {
   position: relative;
-  width: 350px;
+  width: 330px;
   background: white;
   border-radius: 16px;
-  padding: 40px 28px;
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -190,10 +185,10 @@
 /* PLAN HEADER */
 
 .plan-name {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   letter-spacing: -0.01em;
 }
 
@@ -205,7 +200,7 @@
 }
 
 .plan-price {
-  font-size: 44px;
+  font-size: 36px;
   font-weight: 900;
   color: #2563eb;
   letter-spacing: -0.03em;
@@ -228,13 +223,13 @@
 .feature-points {
   list-style: none;
   padding: 0;
-  margin: 24px 0;
+  margin: 16px 0;
   flex-grow: 1;
 }
 
 .feature-points li {
-  margin: 14px 0;
-  font-size: 15px;
+  margin: 10px 0;
+  font-size: 14px;
   color: #475569;
   display: flex;
   align-items: flex-start;
@@ -254,10 +249,10 @@
 }
 
 .plan-desc {
-  font-size: 14px;
+  font-size: 13px;
   color: #64748b;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 
@@ -265,13 +260,13 @@
 
 .plan-btn {
   width: 100%;
-  padding: 16px;
+  padding: 14px;
   border: none;
   border-radius: 12px;
   background: #2563eb;
   color: white;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);

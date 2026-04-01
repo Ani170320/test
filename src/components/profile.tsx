@@ -59,8 +59,20 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         }
     };
 
-    const currentCredits = user?.ai_credits_remaining ?? 0;
+    const currentCredits = user?.ai_credits_allowance ?? 0;
     const totalCredits = user?.ai_credits_allowance ?? 0; // Default to 0, backend provides the allowance
+
+    const determinePlanName = () => {
+        if (user?.plan_name && user.plan_name.trim() !== '') {
+            return user.plan_name;
+        }
+        if (totalCredits >= 180) return 'Annual Plan (Premium)';
+        if (totalCredits >= 45) return 'Quarterly Plan (Standard)';
+        if (totalCredits >= 15) return 'Monthly Plan (Starter)';
+        return 'Free Trial Plan';
+    };
+
+    const activePlanName = determinePlanName();
 
     return (
         <div className="profile-modal-overlay">
@@ -80,10 +92,15 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                     <div className="modal-body custom-scrollbar pt-2">
                         {/* 🚀 TOP: Credits Hero Column */}
                         <div className="dashboard-top-section mb-3">
-                            {currentCredits < 5 && (
+                            {currentCredits < 5 ? (
                                 <div className="warning-alert">
                                     <span className="warning-icon">⚠️</span>
                                     Only {currentCredits} credits left. Subscribe to continue.
+                                </div>
+                            ) : (
+                                <div className="status-alert">
+                                    <span className="status-icon">✨</span>
+                                    You're all set! {currentCredits} AI credits ready to use.
                                 </div>
                             )}
                             <div className="recharge-container">
@@ -97,7 +114,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                         <div className="dashboard-card plan-info mb-3">
                             <span className="section-subtitle">Active Plan</span>
                             <div className="d-flex justify-content-between align-items-center">
-                                <h4 className="plan-name-display mt-1">{user?.plan_name || 'Free Trial Plan'}</h4>
+                                <h4 className="plan-name-display mt-1">{activePlanName}</h4>
                                 <div className="plan-credits-status">
                                     <span className="status-label">Credits Left: </span>
                                     <span className="status-value">{currentCredits}</span>
