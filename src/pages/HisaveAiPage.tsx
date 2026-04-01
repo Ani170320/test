@@ -56,8 +56,8 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   const [input, setInput] = useState("");
   const [showChat, setShowChat] = useState(false);
 
-  // Get credits exclusively from backend mapping to ai_credits_allowance without fake defaults
-  const credits = user?.ai_credits_allowance ?? 0;
+  // Get credits exclusively from backend mapping to ai_credits_remaining without fake defaults
+  const credits = user?.ai_credits_remaining ?? 0;
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -88,7 +88,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       // Prepare updated user object with new keys
       const updatedUser = {
         ...user,
-        ai_credits_allowance: updatedRemaining,
+        ai_credits_remaining: updatedRemaining,
         ai_credits_used: updatedUsed,
         is_free_trial_used: true,
         modified_by: "HiSave AI",

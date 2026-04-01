@@ -87,7 +87,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         }
     };
 
-    const currentCredits = user?.ai_credits_allowance ?? 0;
+    const currentCredits = user?.ai_credits_remaining ?? 0;
     const totalCredits = user?.ai_credits_allowance ?? 0; // Default to 0, backend provides the allowance
 
     const determinePlanName = () => {

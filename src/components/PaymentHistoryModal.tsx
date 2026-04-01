@@ -113,12 +113,12 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                     <span 
                                         className={`history-badge ${
                                             txn.isFreeTrial 
-                                                ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'error' : 'success')
+                                                ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'error' : 'success')
                                                 : getStatusClass(txn.status)
                                         }`}
                                     >
                                         {txn.isFreeTrial 
-                                            ? ((user?.ai_credits_allowance === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
+                                            ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
                                             : getStatusText(txn.status)}
                                     </span>
                                 </div>

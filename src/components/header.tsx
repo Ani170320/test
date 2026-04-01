@@ -141,9 +141,9 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     </div>
                 
                     <div className="login-wrapper">
-                        {uid && user?.ai_credits_allowance !== undefined && (
-                            <div className={`header-credits-pill ${user.ai_credits_allowance <= 5 ? 'low' : ''}`} title="Available AI Credits">
-                                ⚡{user.ai_credits_allowance}
+                        {uid && user?.ai_credits_remaining !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_remaining}
                             </div>
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
@@ -179,9 +179,9 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     </div>
 
                     <div className="login-wrapper">
-                        {uid && user?.ai_credits_allowance !== undefined && (
-                            <div className={`header-credits-pill ${user.ai_credits_allowance <= 5 ? 'low' : ''}`} title="Available AI Credits">
-                                ⚡{user.ai_credits_allowance}
+                        {uid && user?.ai_credits_remaining !== undefined && (
+                            <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
+                                ⚡{user.ai_credits_remaining}
                             </div>
                         )}
                         <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
