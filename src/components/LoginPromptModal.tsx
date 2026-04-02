@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaUserCircle } from 'react-icons/fa';
+import { FaLock, FaMobileAlt } from 'react-icons/fa';
 import '../css/LoginPromptModal.css';
 
 interface LoginPromptModalProps {
@@ -16,19 +16,23 @@ const LoginPromptModal: React.FC<LoginPromptModalProps> = ({ isOpen, onClose, on
             <div className="prompt-modal" onClick={(e) => e.stopPropagation()}>
                 <button className="prompt-close-btn" onClick={onClose}>&times;</button>
                 
-                <div className="prompt-icon-container">
-                    <FaUserCircle className="prompt-icon" />
+                <div className="prompt-icon-container premium-glow">
+                    <FaLock className="prompt-icon" />
                 </div>
 
                 <h2 className="prompt-title">Login to Continue</h2>
                 
                 <p className="prompt-description">
-                   Please log in to unlock this feature.
+                   Login to unlock AI-powered savings and exclusive offers for your cards.
                 </p>
+
+                <div className="prompt-trust-line">
+                    <span className="trust-icon">🔒</span> Secure login • OTP based • No spam
+                </div>
 
                 <div className="prompt-actions">
                     <button className="prompt-btn-primary" onClick={onContinue}>
-                        Continue with Mobile
+                        <FaMobileAlt className="btn-icon" /> Login with Mobile Number
                     </button>
                     <button className="prompt-btn-secondary" onClick={onClose}>
                         Cancel
