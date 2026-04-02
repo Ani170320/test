@@ -17,7 +17,12 @@ const AddCardPage: React.FC = () => {
   const [search, setSearch] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
 
-  const filteredCards = cardList.filter((card: any) => {
+  const mergedBanks = Array.from(new Set([
+    ...banks,
+    ...cards.map(c => c.bankName)
+  ]));
+
+  const filteredCards = [...cardList, ...cards].filter((card: any) => {
     return (
       bankName &&
       card.bankName === bankName &&
@@ -32,7 +37,10 @@ const AddCardPage: React.FC = () => {
       return;
     }
 
-    if (!bankName || !cardName || !network) {
+    const finalBank = bankName || search;
+    const finalCard = cardName || search;
+
+    if (!finalBank || !finalCard || !network) {
       alert("Fill all fields");
       return;
     }
@@ -45,8 +53,8 @@ const AddCardPage: React.FC = () => {
         paymentMethod: {
           pmtType: cardType + " card",
           network: network.toLowerCase(),
-          cardName: cardName,
-          bankName: bankName,
+          cardName: finalCard,
+          bankName: finalBank,
           walletType: null,
           upiType: null
         }
@@ -117,22 +125,53 @@ const AddCardPage: React.FC = () => {
         {activeTab === "add" && (
           <>
             {/* BANK */}
-            <select
-              value={bankName}
-              onChange={(e) => {
-                setBankName(e.target.value);
-                setCardName("");
-                setSearch("");
-                setNetwork("");
-              }}
-            >
-              <option value="">Select Bank</option>
-              {banks.map((bank, index) => (
-                <option key={index} value={bank}>
-                  {bank}
-                </option>
-              ))}
-            </select>
+            <div className="card-search-container">
+              <input
+                placeholder="Search bank"
+                value={bankName || search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setShowDropdown(true);
+                  setBankName(""); // Clear canonical on type
+                }}
+                onFocus={() => setShowDropdown(true)}
+              />
+
+              {showDropdown && (
+                <div className="card-dropdown">
+                  {/* ➕ Manual Entry Option */}
+                  {search && (
+                    <div
+                      className="card-option"
+                      onClick={() => {
+                        setBankName(search);
+                        setShowDropdown(false);
+                        setSearch("");
+                      }}
+                    >
+                      <span>➕</span>
+                      <div>Add "{search}"</div>
+                    </div>
+                  )}
+
+                  {mergedBanks
+                    .filter(b => b.toLowerCase().includes(search.toLowerCase()))
+                    .map((bank, index) => (
+                      <div
+                        key={index}
+                        className="card-option"
+                        onClick={() => {
+                          setBankName(bank);
+                          setShowDropdown(false);
+                          setSearch("");
+                        }}
+                      >
+                        {bank}
+                      </div>
+                    ))}
+                </div>
+              )}
+            </div>
 
             {/* CARD TYPE */}
             <div className="card-type-container">
@@ -171,9 +210,24 @@ const AddCardPage: React.FC = () => {
                 onFocus={() => setShowDropdown(true)}
               />
 
-              {showDropdown && bankName && (
+              {showDropdown && (
                 <div className="card-dropdown">
-                  {filteredCards.length === 0 ? (
+                  {/* ➕ Manual Entry Option */}
+                  {search && (
+                    <div
+                      className="card-option"
+                      onClick={() => {
+                        setCardName(search);
+                        setShowDropdown(false);
+                        setSearch("");
+                      }}
+                    >
+                      <span>➕</span>
+                      <div>Add "{search}"</div>
+                    </div>
+                  )}
+
+                  {filteredCards.length === 0 && !search ? (
                     <div className="no-data">No cards found</div>
                   ) : (
                     filteredCards.map((card: any, index: number) => (

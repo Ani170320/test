@@ -15,6 +15,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
   const [cardType, setCardType] = useState<"credit" | "debit">("credit");
   const [bankName, setBankName] = useState("");
+  const [cardName, setCardName] = useState("");
   const [network, setNetwork] = useState("");
 
   const [bankSearch, setBankSearch] = useState("");
@@ -40,7 +41,13 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
     };
   }, []);
 
-  const filteredCards = cardList.filter((card: any) => {
+  // Merge API banks with user's saved card banks for suggestions
+  const mergedBanks = Array.from(new Set([
+    ...banks,
+    ...cards.map(c => c.bankName)
+  ]));
+
+  const filteredCards = [...cardList, ...cards].filter((card: any) => {
     let bankMatch = true;
     if (bankName)
       bankMatch =
@@ -52,8 +59,6 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
       card.cardName.toLowerCase().includes(cardSearch.toLowerCase())
     );
   });
-
-  let filteredBanks = banks;
 
   let networks = [
     { name: "VISA", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/visa.jpg" },
@@ -78,8 +83,8 @@ try{
       paymentMethod: {
         pmtType: cardType + " card",
         network: network.toLowerCase(),
-        cardName: cardSearch,
-        bankName: bankSearch,
+        cardName: cardName || cardSearch, // Preference for canonical selection
+        bankName: bankName || bankSearch, // Preference for canonical selection
         walletType: null,
         upiType: null
       }
@@ -226,10 +231,30 @@ try{
                            <span>Select Bank</span>
                            <span className="dropdown-close" onClick={() => setShowBankDropdown(false)}>×</span>
                         </div>
-                        {filteredBanks.length === 0 ? (
+                        {/* ➕ Manual Entry Option */}
+                        {bankSearch && (
+                          <div
+                            className="card-option manual-add"
+                            onClick={() => {
+                              setBankName(bankSearch);
+                              setShowBankDropdown(false);
+                            }}
+                          >
+                            <div className="card-row">
+                              <span className="add-icon">➕</span>
+                              <div className="card-title">Add "{bankSearch}"</div>
+                            </div>
+                          </div>
+                        )}
+
+                        {mergedBanks
+                          .filter((b) =>
+                            b.toLowerCase().includes(bankSearch.toLowerCase())
+                          )
+                          .length === 0 && !bankSearch ? (
                           <div className="no-data">No banks found</div>
                         ) : (
-                          filteredBanks
+                          mergedBanks
                             .filter((b) =>
                               b.toLowerCase().includes(bankSearch.toLowerCase())
                             )
@@ -283,7 +308,23 @@ try{
                            <span>Select Card</span>
                            <span className="dropdown-close" onClick={() => setShowCardDropdown(false)}>×</span>
                         </div>
-                        {filteredCards.length === 0 ? (
+                        {/* ➕ Manual Entry Option */}
+                        {cardSearch && (
+                          <div
+                            className="card-option manual-add"
+                            onClick={() => {
+                              // We don't set network here as user will pick below
+                              setShowCardDropdown(false);
+                            }}
+                          >
+                            <div className="card-row">
+                              <span className="add-icon">➕</span>
+                              <div className="card-title">Add "{cardSearch}"</div>
+                            </div>
+                          </div>
+                        )}
+
+                        {filteredCards.length === 0 && !cardSearch ? (
                           <div className="no-data">No cards found</div>
                         ) : (
                           filteredCards.map((card: any, i: number) => (
@@ -291,6 +332,7 @@ try{
                               key={i}
                               className="card-option"
                               onClick={() => {
+                                setCardName(card.cardName);
                                 setCardSearch(card.cardName);
                                 setNetwork(card.network.toUpperCase());
                                 setCardType(card.cardType.toLowerCase() as "credit" | "debit");
