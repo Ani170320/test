@@ -13,7 +13,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   const { cards, banks, cardList, addCard, deleteCard } = useUserCards();
 
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
-  const [cardType, setCardType] = useState<"credit" | "debit">("credit");
+  const [cardType, setCardType] = useState<"credit" | "debit" | "">("credit");
   const [bankName, setBankName] = useState("");
   const [cardName, setCardName] = useState("");
   const [network, setNetwork] = useState("");
@@ -137,7 +137,9 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                         {card.bankImage ? (
                           <img src={card.bankImage} alt={card.bankName} className="saved-card-bank-logo" />
                         ) : (
-                          <div className="saved-card-bank-logo-placeholder"></div>
+                          <div className="saved-card-avatar-fallback">
+                            {card.bankName ? card.bankName.charAt(0).toUpperCase() : "?"}
+                          </div>
                         )}
                         <div className="saved-card-details">
                           <div className="saved-card-bank-name">{card.bankName}</div>
@@ -171,8 +173,30 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                     <div className="form-group">
                       <label>Card Type</label>
                       <div className="card-type-toggle">
-                        <div className={cardType === "credit" ? "type-btn active" : "type-btn"} onClick={() => { setCardType("credit"); setNetwork(""); setBankName(""); }}>Credit</div>
-                        <div className={cardType === "debit" ? "type-btn active" : "type-btn"} onClick={() => { setCardType("debit"); setNetwork(""); setBankName(""); }}>Debit</div>
+                        <div 
+                          className={cardType === "credit" ? "type-btn active" : "type-btn"} 
+                          onClick={() => { 
+                            if (cardType === "credit") {
+                              setCardType(""); 
+                            } else {
+                              setCardType("credit"); setNetwork(""); setBankName(""); 
+                            }
+                          }}
+                        >
+                          Credit
+                        </div>
+                        <div 
+                          className={cardType === "debit" ? "type-btn active" : "type-btn"} 
+                          onClick={() => { 
+                            if (cardType === "debit") {
+                              setCardType("");
+                            } else {
+                              setCardType("debit"); setNetwork(""); setBankName(""); 
+                            }
+                          }}
+                        >
+                          Debit
+                        </div>
                       </div>
                     </div>
 
@@ -180,7 +204,14 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                       <label>Bank Name</label>
                       <div className="card-search-container has-input-icon">
                         <span className="search-input-icon">🏦</span>
-                        <input type="text" placeholder="Search bank (e.g., HDFC Bank)" className="with-icon" value={bankSearch} onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); }} onFocus={() => setShowBankDropdown(true)} />
+                        <input 
+                          type="text" 
+                          placeholder="Search bank (e.g., HDFC Bank)" 
+                          className="with-icon" 
+                          value={bankSearch} 
+                          onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); }} 
+                          onClick={() => setShowBankDropdown(!showBankDropdown)} 
+                        />
                         {showBankDropdown && (
                           <div className="card-dropdown">
                             <div className="dropdown-header">
@@ -212,7 +243,14 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                       <label>Card Name</label>
                       <div className="card-search-container has-input-icon">
                         <span className="search-input-icon">💳</span>
-                        <input type="text" placeholder="Search card (e.g., Regalia Credit Card)" className="with-icon" value={cardSearch} onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); }} onFocus={() => setShowCardDropdown(true)} />
+                        <input 
+                          type="text" 
+                          placeholder="Search card (e.g., Regalia Credit Card)" 
+                          className="with-icon" 
+                          value={cardSearch} 
+                          onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); }} 
+                          onClick={() => setShowCardDropdown(!showCardDropdown)}
+                        />
                         {showCardDropdown && (
                           <div className="card-dropdown">
                             <div className="dropdown-header">
@@ -252,7 +290,17 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                       <label>Card Network</label>
                       <div className="network-row">
                         {networks.map((n) => (
-                          <div key={n.name} className={network === n.name ? "network active" : "network"} onClick={() => setNetwork(n.name)}>
+                          <div 
+                            key={n.name} 
+                            className={network === n.name ? "network active" : "network"} 
+                            onClick={() => {
+                              if (network === n.name) {
+                                setNetwork("");
+                              } else {
+                                setNetwork(n.name);
+                              }
+                            }}
+                          >
                             <img src={n.img} />
                           </div>
                         ))}
