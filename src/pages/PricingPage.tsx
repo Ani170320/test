@@ -32,15 +32,13 @@ const startPayment = async (amount: number, planName: string, ) => {
   data?.decentro_response?.data?.upi_uris?.common_uri;
 
     if (redirectUrl) {
-
       localStorage.setItem("payment_reference", reference_id);
+      localStorage.setItem("last_plan_name", planName);
+      localStorage.setItem("last_plan_amount", amount.toString());
 
-    window.location.href = redirectUrl;
-
+      window.location.href = redirectUrl;
     } else {
-
       alert("Could not start payment. Please try again.");
-
     }
 
   } catch (error) {

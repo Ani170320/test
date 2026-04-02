@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
-
-const TEST_UID = "test-user"; // ✅ SAME UID FOR ADD + FETCH
+import { useAuth } from "../context/AuthContext";
 
 interface Props {
   isOpen: boolean;
@@ -10,12 +9,12 @@ interface Props {
 }
 
 const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
-  const { cards, cardList, addCard, getFilteredBanks,deleteCard } = useUserCards();
+  const { uid } = useAuth();
+  const { cards, banks, cardList, addCard, deleteCard } = useUserCards();
 
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
   const [cardType, setCardType] = useState<"credit" | "debit">("credit");
   const [bankName, setBankName] = useState("");
-  const [cardName, setCardName] = useState("");
   const [network, setNetwork] = useState("");
 
   const [bankSearch, setBankSearch] = useState("");
@@ -42,26 +41,19 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   }, []);
 
   const filteredCards = cardList.filter((card: any) => {
-    let typeMatch = true;
-    let networkMatch = true;
     let bankMatch = true;
-
-    if (cardType) typeMatch = card.cardType.toLowerCase() === cardType;
-    if (network) networkMatch = card.network.toUpperCase() === network;
     if (bankName)
       bankMatch =
         card.bankName.toLowerCase().trim() ===
         bankName.toLowerCase().trim();
 
     return (
-      typeMatch &&
-      networkMatch &&
       bankMatch &&
       card.cardName.toLowerCase().includes(cardSearch.toLowerCase())
     );
   });
 
-  let filteredBanks = getFilteredBanks(cardType, network);
+  let filteredBanks = banks;
 
   let networks = [
     { name: "VISA", img: "https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/visa.jpg" },
@@ -72,25 +64,28 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
   // ✅ FIXED FUNCTION
   const handleAddCard = async () => {
-    if (!bankName || !cardName || !network) {
+    if (!bankSearch || !cardSearch || !network) {
       alert("Please fill all fields");
       return;
     }
 try{
+    if (!uid) {
+      alert("❌ Please login to add a card");
+      return;
+    }
     await addCard({
-      uid: TEST_UID, // ✅ SAME UID
+      uid: uid,
       paymentMethod: {
         pmtType: cardType + " card",
         network: network.toLowerCase(),
-        cardName: cardName,
-        bankName: bankName,
+        cardName: cardSearch,
+        bankName: bankSearch,
         walletType: null,
         upiType: null
       }
     });
  alert("✅ Card added successfully");
     setBankName("");
-    setCardName("");
     setNetwork("");
     setBankSearch("");
     setCardSearch("");
@@ -110,7 +105,9 @@ try{
             {/* HEADER */}
             <div className="mycards-header">
               <h2>My Cards</h2>
-              <span onClick={onClose}>×</span>
+              <div className="mycards-close-btn" onClick={onClose}>
+                ×
+              </div>
             </div>
 
             {/* TABS */}
@@ -189,7 +186,6 @@ try{
                         setCardType("credit");
                         setNetwork("");
                         setBankName("");
-                        setCardName("");
                       }}
                     >
                       Credit
@@ -201,7 +197,6 @@ try{
                         setCardType("debit");
                         setNetwork("");
                         setBankName("");
-                        setCardName("");
                       }}
                     >
                       Debit
@@ -209,27 +204,7 @@ try{
                   </div>
                 </div>
 
-                {/* NETWORK */}
-                <div className="form-group">
-                  <label>Card Network</label>
-                  <div className="network-row">
-                    {networks.map((n) => (
-                      <div
-                        key={n.name}
-                        className={network === n.name ? "network active" : "network"}
-                        onClick={() => {
-                          setNetwork(n.name);
-                          setBankName("");
-                          setCardName("");
-                        }}
-                      >
-                        <img src={n.img} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* BANK */}
+                {/* BANK NAME */}
                 <div className="form-group">
                   <label>Bank Name</label>
 
@@ -245,8 +220,12 @@ try{
                       onFocus={() => setShowBankDropdown(true)}
                     />
 
-                    {network && showBankDropdown && (
+                    {showBankDropdown && (
                       <div className="card-dropdown">
+                        <div className="dropdown-header">
+                           <span>Select Bank</span>
+                           <span className="dropdown-close" onClick={() => setShowBankDropdown(false)}>×</span>
+                        </div>
                         {filteredBanks.length === 0 ? (
                           <div className="no-data">No banks found</div>
                         ) : (
@@ -298,8 +277,12 @@ try{
                       onFocus={() => setShowCardDropdown(true)}
                     />
 
-                    {bankName && network && showCardDropdown && (
+                    {showCardDropdown && (
                       <div className="card-dropdown">
+                        <div className="dropdown-header">
+                           <span>Select Card</span>
+                           <span className="dropdown-close" onClick={() => setShowCardDropdown(false)}>×</span>
+                        </div>
                         {filteredCards.length === 0 ? (
                           <div className="no-data">No cards found</div>
                         ) : (
@@ -308,8 +291,11 @@ try{
                               key={i}
                               className="card-option"
                               onClick={() => {
-                                setCardName(card.cardName);
                                 setCardSearch(card.cardName);
+                                setNetwork(card.network.toUpperCase());
+                                setCardType(card.cardType.toLowerCase() as "credit" | "debit");
+                                setBankName(card.bankName);
+                                setBankSearch(card.bankName);
                                 setShowCardDropdown(false);
                               }}
                             >
@@ -331,9 +317,32 @@ try{
                   </div>
                 </div>
 
-                <button className="addcard-button" onClick={handleAddCard}>
-                  Add Card
-                </button>
+                {/* CARD NETWORK */}
+                <div className="form-group">
+                  <label>Card Network</label>
+                  <div className="network-row">
+                    {networks.map((n) => (
+                      <div
+                        key={n.name}
+                        className={network === n.name ? "network active" : "network"}
+                        onClick={() => {
+                          setNetwork(n.name);
+                        }}
+                      >
+                        <img src={n.img} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="addcard-actions">
+                  <button className="cancel-button" onClick={() => setActiveTab("cards")}>
+                    Cancel
+                  </button>
+                  <button className="addcard-button" onClick={handleAddCard}>
+                    Add Card
+                  </button>
+                </div>
               </>
             )}
           </div>

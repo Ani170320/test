@@ -312,6 +312,17 @@ deletePaymentMethod: async (params: Record<string, unknown> = {}) => {
       throw error;
     }
   },
+
+  getDecentroTxnStatus: async (reference_id: string) => {
+    try {
+      // The backend endpoint for checking transaction status
+      const response = await apiClient.get(`/getDecentroTxnStatus?reference_id=${reference_id}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error checking payment status:', error);
+      throw error;
+    }
+  },
 };
 
 export default HomeService;

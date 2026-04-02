@@ -4,10 +4,8 @@ import { useAuth } from "../context/AuthContext";
 import { useUserCards } from "../context/UserCardContext";
 
 const AddCardPage: React.FC = () => {
-  const { user } = useAuth();
+  const { uid } = useAuth();
   const { cards, banks, cardList, addCard, fetchCards } = useUserCards();
-
-  const uid = user?.uid;
 
   const [activeTab, setActiveTab] = useState("add");
   const [cardType, setCardType] = useState("credit");
@@ -30,7 +28,7 @@ const AddCardPage: React.FC = () => {
 
   const handleAddCard = async () => {
     if (!uid) {
-      alert("User not logged in");
+      alert("❌ Please login to add a card");
       return;
     }
 

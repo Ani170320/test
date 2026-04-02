@@ -26,7 +26,7 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [cards, setCards] = useState<UserCard[]>([]);
   const [banks, setBanks] = useState<string[]>([]);
   const [cardList, setCardList] = useState<any[]>([]);
-  const { user } = useAuth();
+  const { user, uid } = useAuth();
 
   const fetchCards = async () => {
     try {
@@ -50,10 +50,13 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setBanks(Array.from(bankSet));
 
       // 🔹 2. GET USER SAVED CARDS
-      let uidToUse = user?.uid || "test-user";
-
+      if (!uid) {
+        setCards([]);
+        return;
+      }
+      
       const userResp = await HomeService.getPaymentMethods({
-        uid: uidToUse,
+        uid: uid,
       });
 
       console.log("user saved cards:", userResp);
@@ -126,12 +129,12 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // ✅ FIXED DELETE CARD (INSTANT UI UPDATE)
   const deleteCard = async (card: any) => {
     try {
-      let uidToUse = user?.uid || "test-user";
-
+      if (!uid) return false;
+      
       console.log("CARD SENT FOR DELETE:", card);
 
       let payload = {
-        uid: uidToUse,
+        uid: uid,
         paymentMethod: {
           pmtType: card.pmtType.replace(" card", ""),
           network: card.network,
@@ -161,8 +164,12 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   useEffect(() => { 
-    fetchCards();
-  }, []);
+    if (uid) {
+      fetchCards();
+    } else {
+      setCards([]); // Clear cards on logout or if no user
+    }
+  }, [uid]);
 
   return (
     <UserCardContext.Provider

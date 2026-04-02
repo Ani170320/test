@@ -99,17 +99,34 @@
   color: #111827;
 }
 
-.mycards-header span,
-.addcard-header span {
-  font-size: 20px;
+.mycards-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
   color: #6b7280;
-  transition: 0.2s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #e5e7eb;
+  z-index: 10;
+  font-size: 18px;
+  line-height: 1;
 }
 
-.mycards-header span:hover,
-.addcard-header span:hover {
-  color: #000;
+.mycards-close-btn:hover {
+  background: #e5e7eb;
+  color: #111827;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.mycards-close-btn:active {
+  transform: scale(0.9);
 }
 
 /* ================= TABS ================= */
@@ -464,19 +481,43 @@
 
 /* ================= ADD BUTTON ================= */
 
+.addcard-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .addcard-button {
-  margin-top: 20px;
-  width: 100%;
+  flex: 2;
   padding: 14px;
   border-radius: 14px;
   border: none;
   background: #004A7F;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 6px -1px rgba(0, 74, 127, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 74, 127, 0.2);
+}
+
+.cancel-button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-button:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: #111827;
 }
 
 .addcard-button:hover {
@@ -500,23 +541,85 @@
   top: 100%;
   left: 0;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 8px;
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  max-height: 220px;
+  border-radius: 14px;
+  max-height: 240px;
   overflow-y: auto;
   z-index: 10000;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  animation: dropdownFadeIn 0.2s cubic-bezier(0, 0, 0.2, 1);
+  transform-origin: top;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.dropdown-header {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  border-bottom: 1px solid #f3f4f6;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  border-radius: 14px 14px 0 0;
+}
+
+.dropdown-header span:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dropdown-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 16px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.dropdown-close:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  border-color: #fca5a5;
 }
 
 .card-option {
   padding: 14px;
   cursor: pointer;
-  border-bottom: 1px solid #f1f1f1;
+  border-bottom: 1px solid #f9fafb;
+  transition: all 0.2s ease;
+}
+
+.card-option:last-child {
+  border-bottom: none;
 }
 
 .card-option:hover {
-  background: #f5f7ff;
+  background: #f5faff;
+  transform: translateX(4px);
 }
 
 .card-sub {
