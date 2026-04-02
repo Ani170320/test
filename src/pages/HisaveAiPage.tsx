@@ -224,14 +224,36 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
         <div className="ai-chat-body">
           {credits <= 0 && (
             <div className="ai-locked-overlay">
-              <div className="ai-locked-card">
-                <div className="lock-icon-wrapper">
-                  <span className="lock-icon">🔒</span>
+              <div className="ai-locked-card v2">
+                <div className="lock-icon-wrapper premium-pulse">
+                  <span className="lock-icon">⚡</span>
                 </div>
-                <h3>You've used all your credits</h3>
-                <p>Subscribe to unlock exclusive offers and AI-powered savings.</p>
-                <button className="ai-locked-cta" onClick={() => navigate("/pricing")}>
-                  Subscribe Now
+                
+                <div className="ai-loss-header">
+                  <div className="loss-label">YOU ARE MISSING</div>
+                  <div className="loss-amount v2-small">Up to ₹500 cashback</div>
+                </div>
+
+                <div className="ai-roi-badge v2">
+                  <span>Upgrade for just</span> <strong>₹129/mo</strong>
+                </div>
+
+                <div className="ai-value-highlights v2">
+                   <div className="val-item">💎 <span>AI automatically switches to the best card</span></div>
+                   <div className="val-item">🛡️ <span>Smart personalized card offers</span></div>
+                </div>
+
+                <div className="ai-trust-pills">
+                   <span>🔒 Secure & Private</span>
+                   <span>💳 Works with all cards</span>
+                </div>
+
+                <button className="ai-locked-cta primary-gradient v2-pulse" onClick={() => navigate("/pricing")}>
+                  Unlock My Savings
+                </button>
+                
+                <button className="ai-locked-secondary v2-dim" onClick={() => navigate(-1)}>
+                   Continue with limited access
                 </button>
               </div>
             </div>
