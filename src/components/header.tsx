@@ -103,8 +103,8 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                 <div className="logo-section">
                     <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
                 </div>
-                <button className="nav-btn" onClick={onMyCardsClick}>
-                    My Cards
+                <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
+                    <span className="my-cards-icon">💳</span> My Cards
                 </button>
                 <div className="mob-search-section-1">
                     <div className='search-img-1'>

@@ -460,7 +460,6 @@
   }
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   .ac-form-card {
     padding: 20px;
@@ -473,4 +472,31 @@
   .ac-type-toggle {
     flex-direction: column;
   }
+}
+
+/* ================= INPUT ICONS ================= */
+
+.has-input-icon {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.with-icon {
+  padding-left: 42px !important;
+}
+
+.ac-input.with-icon {
+  padding-left: 42px !important;
 }

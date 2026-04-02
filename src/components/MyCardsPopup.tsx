@@ -178,8 +178,9 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
                     <div className="form-group">
                       <label>Bank Name</label>
-                      <div className="card-search-container">
-                        <input type="text" placeholder="Search bank" value={bankSearch} onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); }} onFocus={() => setShowBankDropdown(true)} />
+                      <div className="card-search-container has-input-icon">
+                        <span className="search-input-icon">🏦</span>
+                        <input type="text" placeholder="Search bank (e.g., HDFC Bank)" className="with-icon" value={bankSearch} onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); }} onFocus={() => setShowBankDropdown(true)} />
                         {showBankDropdown && (
                           <div className="card-dropdown">
                             <div className="dropdown-header">
@@ -209,8 +210,9 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
                     <div className="form-group">
                       <label>Card Name</label>
-                      <div className="card-search-container">
-                        <input type="text" placeholder="Search card" value={cardSearch} onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); }} onFocus={() => setShowCardDropdown(true)} />
+                      <div className="card-search-container has-input-icon">
+                        <span className="search-input-icon">💳</span>
+                        <input type="text" placeholder="Search card (e.g., Regalia Credit Card)" className="with-icon" value={cardSearch} onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); }} onFocus={() => setShowCardDropdown(true)} />
                         {showCardDropdown && (
                           <div className="card-dropdown">
                             <div className="dropdown-header">
@@ -258,7 +260,6 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                     </div>
 
                     <div className="addcard-actions">
-                      <button className="cancel-button" onClick={() => setActiveTab("cards")}>Cancel</button>
                       <button className="addcard-button" onClick={handleAddCard}>Add Card</button>
                     </div>
                   </div>

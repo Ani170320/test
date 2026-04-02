@@ -157,9 +157,10 @@ const AddCardPage: React.FC = () => {
 
               <div className="ac-field">
                 <label className="ac-label">Bank Name</label>
-                <div className="card-search-container">
+                <div className="card-search-container has-input-icon">
+                  <span className="search-input-icon">🏦</span>
                   <input
-                    className="ac-input"
+                    className="ac-input with-icon"
                     placeholder="Search bank"
                     value={bankName || search}
                     onChange={(e) => { setSearch(e.target.value); setShowDropdown(true); setBankName(""); }}
@@ -189,9 +190,10 @@ const AddCardPage: React.FC = () => {
 
               <div className="ac-field">
                 <label className="ac-label">Card Name</label>
-                <div className="card-search-container">
+                <div className="card-search-container has-input-icon">
+                  <span className="search-input-icon">💳</span>
                   <input
-                    className="ac-input"
+                    className="ac-input with-icon"
                     placeholder="Search card"
                     value={search}
                     onChange={(e) => { setSearch(e.target.value); setShowDropdown(true); }}

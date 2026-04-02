@@ -334,6 +334,46 @@
   transform: translateY(0);
 }
 
+.my-cards-btn {
+  background: transparent;
+  color: #004A7F;
+  border: 1.5px solid #004A7F;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 74, 127, 0.08); /* Soft shadow */
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px; /* Improved padding */
+  border-radius: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* Fintech smooth transition */
+  cursor: pointer;
+  outline: none;
+}
+
+.my-cards-btn:hover {
+  background: #004A7F;
+  color: #ffffff;
+  border-color: #004A7F;
+  transform: translateY(-2px); /* Lift effect */
+  box-shadow: 0 8px 20px rgba(0, 74, 127, 0.18); /* Stronger lift shadow */
+}
+
+.my-cards-btn:active {
+  transform: scale(0.96); /* Click feedback */
+  box-shadow: 0 4px 10px rgba(0, 74, 127, 0.12);
+}
+
+.my-cards-btn:focus-visible {
+  outline: 2px solid rgba(0, 74, 127, 0.4);
+  outline-offset: 3px;
+}
+
+.my-cards-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
 /* AI Button Wrapper for Vertical Layout */
 .ai-logo-wrapper {
   display: flex;
