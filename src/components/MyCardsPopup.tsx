@@ -132,32 +132,54 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                   {cards.length === 0 ? (
                     <p className="no-cards-msg">No cards saved</p>
                   ) : (
-                    cards.map((card: any, index: number) => (
-                      <div key={index} className="saved-card-item">
-                        {card.bankImage ? (
-                          <img src={card.bankImage} alt={card.bankName} className="saved-card-bank-logo" />
-                        ) : (
-                          <div className="saved-card-avatar-fallback">
-                            {card.bankName ? card.bankName.charAt(0).toUpperCase() : "?"}
+                    cards.map((card: any, index: number) => {
+                      // Helper to generate dynamic colors for manual bank avatars
+                      const getAvatarStyle = (name: string) => {
+                        const palettes = [
+                          { bg: "#f0f9ff", color: "#0369a1" }, // Blue
+                          { bg: "#f0fdf4", color: "#15803d" }, // Green
+                          { bg: "#fff7ed", color: "#c2410c" }, // Orange
+                          { bg: "#f5f3ff", color: "#6d28d9" }, // Purple
+                          { bg: "#fff1f2", color: "#be123c" }, // Rose
+                          { bg: "#f0fdfa", color: "#0f766e" }, // Teal
+                        ];
+                        // Deterministic pick based on first char code
+                        const charCode = name ? name.charCodeAt(0) : 0;
+                        return palettes[charCode % palettes.length];
+                      };
+                      
+                      const avatarStyle = getAvatarStyle(card.bankName);
+
+                      return (
+                        <div key={index} className="saved-card-item">
+                          {card.bankImage ? (
+                            <img src={card.bankImage} alt={card.bankName} className="saved-card-bank-logo" />
+                          ) : (
+                            <div 
+                              className="saved-card-avatar-fallback" 
+                              style={{ backgroundColor: avatarStyle.bg, color: avatarStyle.color, borderColor: avatarStyle.color + "20" }}
+                            >
+                              {card.bankName ? card.bankName.charAt(0).toUpperCase() : "?"}
+                            </div>
+                          )}
+                          <div className="saved-card-details">
+                            <div className="saved-card-bank-name">{card.bankName}</div>
+                            <div className="saved-card-name">{card.cardName}</div>
+                            <div className="saved-card-meta">{card.pmtType} • {card.network}</div>
                           </div>
-                        )}
-                        <div className="saved-card-details">
-                          <div className="saved-card-bank-name">{card.bankName}</div>
-                          <div className="saved-card-name">{card.cardName}</div>
-                          <div className="saved-card-meta">{card.pmtType} • {card.network}</div>
+                          <button
+                            className="saved-card-delete-btn"
+                            onClick={() => {
+                              if (window.confirm("Are you sure you want to delete this card?")) {
+                                deleteCard(card);
+                              }
+                            }}
+                          >
+                            Delete
+                          </button>
                         </div>
-                        <button
-                          className="saved-card-delete-btn"
-                          onClick={() => {
-                            if (window.confirm("Are you sure you want to delete this card?")) {
-                              deleteCard(card);
-                            }
-                          }}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                 </div>
               )}
