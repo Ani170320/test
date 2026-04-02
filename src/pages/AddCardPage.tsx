@@ -60,7 +60,6 @@ const AddCardPage: React.FC = () => {
         }
       });
 
-      // ✅ Correct refresh
       await fetchCards();
 
       setBankName("");
@@ -68,7 +67,6 @@ const AddCardPage: React.FC = () => {
       setNetwork("");
       setSearch("");
       setShowDropdown(false);
-
       setActiveTab("cards");
 
     } catch (error) {
@@ -79,189 +77,163 @@ const AddCardPage: React.FC = () => {
   };
 
   return (
-    <div className="addcard-overlay">
-      <div className="addcard-modal">
-        <h2>My Cards</h2>
+    <div className="ac-page">
+      <div className="ac-container">
+        <div className="ac-header">
+           <div>
+              <h1 className="ac-title">My Cards</h1>
+              <p className="ac-subtitle">Manage your payment options securely</p>
+           </div>
+        </div>
 
-        <div className="addcard-tabs">
-          <div
-            className={activeTab === "cards" ? "tab active" : "tab"}
+        <div className="ac-tabs">
+          <button
+            className={activeTab === "cards" ? "ac-tab active" : "ac-tab"}
             onClick={() => setActiveTab("cards")}
           >
-            My Cards ({cards.length})
-          </div>
+            My Cards <span className="ac-badge">{cards.length}</span>
+          </button>
 
-          <div
-            className={activeTab === "add" ? "tab active" : "tab"}
+          <button
+            className={activeTab === "add" ? "ac-tab active" : "ac-tab"}
             onClick={() => setActiveTab("add")}
           >
             Add New Card
-          </div>
+          </button>
         </div>
 
-        {/* ✅ MY CARDS */}
         {activeTab === "cards" && (
-          <div className="cards-row">
+          <div className="ac-cards-section">
             {cards.length === 0 ? (
-              <p>No cards added yet.</p>
+              <div className="ac-empty">
+                <h3>No cards added yet</h3>
+                <p>Start by adding your first card to get personalized offers.</p>
+                <button className="ac-add-first-btn" onClick={() => setActiveTab("add")}>Add Card</button>
+              </div>
             ) : (
-              cards.map((card: any, index: number) => (
-                <div key={index} className="card-box">
-                  <div className="card-top">
-                    <span>{card?.network || "-"}</span>
+              <div className="ac-card-grid">
+                {cards.map((card: any, index: number) => (
+                  <div key={index} className="ac-card-item" style={{ background: index % 2 === 0 ? 'linear-gradient(135deg, #1e3a8a, #3b82f6)' : 'linear-gradient(135deg, #0f172a, #334155)' }}>
+                    <div className="ac-card-content">
+                      <div className="ac-card-top">
+                        <span className="ac-card-bank">{card.bankName}</span>
+                        <span className="ac-network-badge">{card.network.toUpperCase()}</span>
+                      </div>
+                      <div className="ac-chip"></div>
+                      <div className="ac-card-number">•••• •••• •••• ••••</div>
+                      <div className="ac-card-bottom">
+                         <div>
+                            <div className="ac-card-label">Card Holder</div>
+                            <div className="ac-card-value">{card.cardName}</div>
+                         </div>
+                         <div>
+                            <div className="ac-card-label">Type</div>
+                            <div className="ac-card-value">{card.pmtType}</div>
+                         </div>
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="card-bottom">
-                    <span>{card?.cardName || "-"}</span>
-                    <span>{card?.pmtType || "-"}</span>
-                  </div>
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
         )}
 
-        {/* ✅ ADD CARD */}
         {activeTab === "add" && (
-          <>
-            {/* BANK */}
-            <div className="card-search-container">
-              <input
-                placeholder="Search bank"
-                value={bankName || search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setShowDropdown(true);
-                  setBankName(""); // Clear canonical on type
-                }}
-                onFocus={() => setShowDropdown(true)}
-              />
+          <div className="ac-add-section">
+            <div className="ac-offers-header" style={{ marginBottom: '24px' }}>
+              <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#1e3a8a', margin: '0 0 8px' }}>Find great offers tailored to your payment options</h2>
+              <p style={{ color: '#64748b', fontSize: '15px' }}>Add your bank or card name—even if it's not listed! 🏢 💳</p>
+            </div>
 
-              {showDropdown && (
-                <div className="card-dropdown">
-                  {/* ➕ Manual Entry Option */}
-                  {search && (
-                    <div
-                      className="card-option"
-                      onClick={() => {
-                        setBankName(search);
-                        setShowDropdown(false);
-                        setSearch("");
-                      }}
-                    >
-                      <span>➕</span>
-                      <div>Add "{search}"</div>
-                    </div>
-                  )}
-
-                  {mergedBanks
-                    .filter(b => b.toLowerCase().includes(search.toLowerCase()))
-                    .map((bank, index) => (
-                      <div
-                        key={index}
-                        className="card-option"
-                        onClick={() => {
-                          setBankName(bank);
-                          setShowDropdown(false);
-                          setSearch("");
-                        }}
-                      >
-                        {bank}
-                      </div>
-                    ))}
+            <div className="ac-form-card">
+              <div className="ac-field">
+                <label className="ac-label">Card Type</label>
+                <div className="ac-type-toggle">
+                  <button className={cardType === "credit" ? "ac-type-btn active" : "ac-type-btn"} onClick={() => { setCardType("credit"); setCardName(""); setSearch(""); }}>Credit Card</button>
+                  <button className={cardType === "debit" ? "ac-type-btn active" : "ac-type-btn"} onClick={() => { setCardType("debit"); setCardName(""); setSearch(""); }}>Debit Card</button>
                 </div>
-              )}
-            </div>
+              </div>
 
-            {/* CARD TYPE */}
-            <div className="card-type-container">
-              <button
-                className={cardType === "credit" ? "active" : ""}
-                onClick={() => {
-                  setCardType("credit");
-                  setCardName("");
-                  setSearch("");
-                }}
-              >
-                Credit Card
-              </button>
-
-              <button
-                className={cardType === "debit" ? "active" : ""}
-                onClick={() => {
-                  setCardType("debit");
-                  setCardName("");
-                  setSearch("");
-                }}
-              >
-                Debit Card
-              </button>
-            </div>
-
-            {/* SEARCH */}
-            <div className="card-search-container">
-              <input
-                placeholder="Search card"
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setShowDropdown(true);
-                }}
-                onFocus={() => setShowDropdown(true)}
-              />
-
-              {showDropdown && (
-                <div className="card-dropdown">
-                  {/* ➕ Manual Entry Option */}
-                  {search && (
-                    <div
-                      className="card-option"
-                      onClick={() => {
-                        setCardName(search);
-                        setShowDropdown(false);
-                        setSearch("");
-                      }}
-                    >
-                      <span>➕</span>
-                      <div>Add "{search}"</div>
-                    </div>
-                  )}
-
-                  {filteredCards.length === 0 && !search ? (
-                    <div className="no-data">No cards found</div>
-                  ) : (
-                    filteredCards.map((card: any, index: number) => (
-                      <div
-                        key={index}
-                        className="card-option"
-                        onClick={() => {
-                          setCardName(card.cardName);
-                          setCardType(card.cardType.toLowerCase());
-                          setNetwork(card.network);
-                          setSearch(card.cardName);
-                          setShowDropdown(false);
-                        }}
-                      >
-                        <div className="card-icon">💳</div>
-
-                        <div>
-                          <div>{card.cardName}</div>
-                          <div className="card-sub">
-                            {card.bankName} • {card.cardType}
-                          </div>
+              <div className="ac-field">
+                <label className="ac-label">Bank Name</label>
+                <div className="card-search-container">
+                  <input
+                    className="ac-input"
+                    placeholder="Search bank"
+                    value={bankName || search}
+                    onChange={(e) => { setSearch(e.target.value); setShowDropdown(true); setBankName(""); }}
+                    onFocus={() => setShowDropdown(true)}
+                  />
+                  {showDropdown && (
+                    <div className="card-dropdown">
+                      <div className="dropdown-header">
+                        <span>Select Bank</span>
+                        <span className="dropdown-close" onClick={() => setShowDropdown(false)}>×</span>
+                      </div>
+                      {search && (
+                        <div className="card-option manual-add" onClick={() => { setBankName(search); setShowDropdown(false); setSearch(""); }}>
+                          <span className="add-icon">➕</span>
+                          <div className="card-title">Add "{search}"</div>
                         </div>
-                      </div>
-                    ))
+                      )}
+                      {mergedBanks.filter(b => b.toLowerCase().includes(search.toLowerCase())).map((bank, index) => (
+                        <div key={index} className="card-option" onClick={() => { setBankName(bank); setShowDropdown(false); setSearch(""); }}>
+                          {bank}
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
-              )}
-            </div>
+              </div>
 
-            {/* BUTTON */}
-            <button onClick={handleAddCard}>
-              {loading ? "Adding..." : "Add Card"}
-            </button>
-          </>
+              <div className="ac-field">
+                <label className="ac-label">Card Name</label>
+                <div className="card-search-container">
+                  <input
+                    className="ac-input"
+                    placeholder="Search card"
+                    value={search}
+                    onChange={(e) => { setSearch(e.target.value); setShowDropdown(true); }}
+                    onFocus={() => setShowDropdown(true)}
+                  />
+                  {showDropdown && (
+                    <div className="card-dropdown">
+                      <div className="dropdown-header">
+                        <span>Select Card</span>
+                        <span className="dropdown-close" onClick={() => setShowDropdown(false)}>×</span>
+                      </div>
+                      {search && (
+                        <div className="card-option manual-add" onClick={() => { setCardName(search); setShowDropdown(false); setSearch(""); }}>
+                          <span className="add-icon">➕</span>
+                          <div className="card-title">Add "{search}"</div>
+                        </div>
+                      )}
+                      {filteredCards.map((card: any, index: number) => (
+                        <div key={index} className="card-option" onClick={() => { setCardName(card.cardName); setCardType(card.cardType.toLowerCase()); setNetwork(card.network); setSearch(card.cardName); setShowDropdown(false); }}>
+                          <div>{card.cardName}</div>
+                          <div className="card-sub">{card.bankName} • {card.cardType}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="ac-field">
+                <label className="ac-label">Card Network</label>
+                <div className="ac-network-grid">
+                  {["VISA", "MASTERCARD", "RUPAY", "AMEX"].map(n => (
+                    <button key={n} className={network === n ? "ac-network-btn active" : "ac-network-btn"} onClick={() => setNetwork(n)}>{n}</button>
+                  ))}
+                </div>
+              </div>
+
+              <button className={`ac-submit-btn ${loading ? 'disabled' : ''}`} onClick={handleAddCard}>
+                {loading ? <div className="ac-spinner white"></div> : "Add Card"}
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </div>
