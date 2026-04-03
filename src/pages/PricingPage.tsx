@@ -1,45 +1,69 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/PricingPage.css";
-
+import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
 
 const PricingPage: React.FC = () => {
 
   const navigate = useNavigate();
-let uid = localStorage.getItem("uid");
-console.log("uid", uid);
-const startPayment = async (amount: number, planName: string, ) => {
-  try {
+  const { uid, user } = useAuth();
+  
+  console.log("uid", uid);
+  
+  const startPayment = async (amount: number, planName: string, numMonthly: number, numYearly: number) => {
+    try {
+      if (!uid) {
+        alert("Please login to proceed.");
+        return;
+      }
 
-    const reference_id = "hisave_" + Date.now();
+      // 1. Insert Pending Subscription
+      const subRes = await HomeService.insertB2cSubscription({
+        uid: uid,
+        subscription_amt: amount,
+        num_searches_month: numMonthly,
+        num_searches_year: numYearly
+      });
 
-    const body = {
-      reference_id: reference_id,
-      uid: uid,
-      amount: amount,
-      purpose_message: "HiSave subscription",
-      expiry_time: 300,
-      
-    };
+      const subscr_id = subRes.subscr_id;
+      if (!subscr_id) {
+        alert("Could not initialize subscription. Please try again.");
+        return;
+      }
 
-    const data = await HomeService.createDecentroPaymentLink(body);
+      // 2. Create Decentro Payment Link
+      // Convention: reference_id must be the subscr_id as digits (e.g. "42")
+      const reference_id = subscr_id.toString();
 
-    console.log("Payment response:", data);
+      const body = {
+        reference_id: reference_id,
+        uid: uid,
+        amount: amount,
+        purpose_message: "HiSave AI credits",
+        expiry_time: 30, // as requested
+        customer_name: user?.name || "HiSave User",
+        customer_mobile: user?.phone_number || "9876543210",
+        customer_email: user?.email || "user@example.com"
+      };
 
-    const redirectUrl =
-  data?.redirect_url ||
-  data?.decentro_response?.data?.upi_uris?.common_uri;
+      const data = await HomeService.createDecentroPaymentLink(body);
 
-    if (redirectUrl) {
-      localStorage.setItem("payment_reference", reference_id);
-      localStorage.setItem("last_plan_name", planName);
-      localStorage.setItem("last_plan_amount", amount.toString());
+      console.log("Payment response:", data);
 
-      window.location.href = redirectUrl;
-    } else {
-      alert("Could not start payment. Please try again.");
-    }
+      const redirectUrl =
+        data?.redirect_url ||
+        data?.decentro_response?.data?.upi_uris?.common_uri;
+
+      if (redirectUrl) {
+        localStorage.setItem("payment_reference", reference_id);
+        localStorage.setItem("last_plan_name", planName);
+        localStorage.setItem("last_plan_amount", amount.toString());
+
+        window.location.href = redirectUrl;
+      } else {
+        alert("Could not start payment. Please try again.");
+      }
 
   } catch (error) {
 
@@ -56,6 +80,8 @@ const startPayment = async (amount: number, planName: string, ) => {
       price: "₹129",
       amount: 129,
       duration: "per month",
+      numMonthly: 15,
+      numYearly: 0,
       features: [
         "15 AI powered card offer per month",
         "Costs just ₹8.60 per AI check",
@@ -71,6 +97,8 @@ const startPayment = async (amount: number, planName: string, ) => {
       price: "₹299",
       amount: 299,
       duration: "per quarter",
+      numMonthly: 45,
+      numYearly: 0,
       features: [
         "45 AI powered card offer per quarter",
         "Reduced cost of ₹6.64 per AI check",
@@ -85,6 +113,8 @@ const startPayment = async (amount: number, planName: string, ) => {
       price: "₹599",
       amount: 599,
       duration: "per year",
+      numMonthly: 0,
+      numYearly: 180,
       features: [
         "180 AI powered card offer per year",
         "Lowest cost at just ₹3.33 per AI check",
@@ -180,7 +210,7 @@ const startPayment = async (amount: number, planName: string, ) => {
 
             <button
               className="plan-btn"
-              onClick={() => startPayment(plan.amount, plan.name)}
+              onClick={() => startPayment(plan.amount, plan.name, plan.numMonthly, plan.numYearly)}
             >
               Choose Plan
             </button>

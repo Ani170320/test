@@ -253,8 +253,17 @@ const HomeService = {
     throw error;
 
   }
-},
-addPaymentMethod: async (params: Record<string, unknown> = {}) => {
+  },
+  insertB2cSubscription: async (params: Record<string, unknown> = {}) => {
+    try {
+      const response = await apiClient.post('insertB2cSubscription', params);
+      return response.data;
+    } catch (error) {
+      console.error('Error inserting b2c subscription:', error);
+      throw error;
+    }
+  },
+  addPaymentMethod: async (params: Record<string, unknown> = {}) => {
   try {
     const response = await apiClient.post('/addPaymentMethod', params); 
     console.log('add payment method resp', response.data);

@@ -37,17 +37,29 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                 ]);
 
                 if (paymentRes.status === 'fulfilled') {
-                    const data = Array.isArray(paymentRes.value) ? paymentRes.value : (paymentRes.value.history || paymentRes.value.transactions || []);
+                    const data = Array.isArray(paymentRes.value) ? paymentRes.value : 
+                        (paymentRes.value.payment_history || paymentRes.value.history || paymentRes.value.transactions || []);
                     setHistoryData(data);
+
+                    // Update user context if summary is present
+                    const summary = paymentRes.value.summary;
+                    if (summary && setUser) {
+                        setUser((prev: any) => ({
+                            ...prev,
+                            ai_credits_used: summary.used ?? prev?.ai_credits_used,
+                            ai_credits_allowance: summary.allowance ?? prev?.ai_credits_allowance,
+                            ai_credits_remaining: summary.remaining ?? prev?.ai_credits_remaining
+                        }));
+                    }
                 }
-            } catch (error) {
+            } catch (error) {   
                 console.error("Prefetch error:", error);
             } finally {
                 setHistoryLoading(false);
             }
         };
         prefetchHistory();
-    }, [uid, user]);
+    }, [uid, user?.phone_number, user?.phone]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
