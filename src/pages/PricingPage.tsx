@@ -8,9 +8,9 @@ const PricingPage: React.FC = () => {
 
   const navigate = useNavigate();
   const { uid, user } = useAuth();
-  
+
   console.log("uid", uid);
-  
+
   const startPayment = async (amount: number, planName: string, numMonthly: number, numYearly: number) => {
     try {
       if (!uid) {
@@ -67,17 +67,17 @@ const PricingPage: React.FC = () => {
         alert("Could not start payment. Please try again.");
       }
 
-  } catch (error) {
+    } catch (error) {
 
-    console.error("Payment error:", error);
-    alert("Payment failed to start.");
+      console.error("Payment error:", error);
+      alert("Payment failed to start.");
 
-  }
-};
+    }
+  };
 
   const plans = [
-    { 
-      
+    {
+
       name: "Monthly Plan (Starter)",
       price: "₹129",
       amount: 129,
@@ -140,11 +140,11 @@ const PricingPage: React.FC = () => {
       </button>
 
       <div className="pricing-header">
-        
-        <img 
-          src="/assets/hisave_logo.png" 
-          alt="HiSAVE" 
-          className="pricing-logo" 
+
+        <img
+          src="/assets/hisave_logo.png"
+          alt="HiSAVE"
+          className="pricing-logo"
           onClick={() => navigate("/")}
         />
 

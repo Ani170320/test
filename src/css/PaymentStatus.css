@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --status-bg-success: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-  --status-bg-error: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-  --status-bg-warning: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  --status-bg-pending: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --status-bg-success: #ffffff;
+  --status-bg-error: #ffffff;
+  --status-bg-warning: #ffffff;
+  --status-bg-pending: #ffffff;
   
   --brand-blue: #2563eb;
   --success-green: #10b981;
@@ -38,8 +38,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+  background: #ffffff;
   z-index: 0;
 }
 
@@ -69,10 +68,10 @@
 }
 
 .status-card-container {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #f1f5f9;
   border-radius: 28px;
   padding: 48px 40px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
