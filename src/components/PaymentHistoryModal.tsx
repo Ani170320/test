@@ -45,7 +45,10 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
         return [...initialHistory, freeTrialTxn];
     };
 
-    const history = getFinalHistory();
+    const history = getFinalHistory().filter(txn => 
+        txn.status.toUpperCase() !== 'PROCESSING' && 
+        txn.status.toUpperCase() !== 'PENDING'
+    );
     const isLoading = isDataLoading;
 
     const getStatusClass = (status: string) => {
