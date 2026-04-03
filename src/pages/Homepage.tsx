@@ -440,11 +440,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
                 <h1 className="ai-heading">
-                  Just Ask <span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI. <br /> We’ll Find the Best Deals.
+                  Just Ask <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI. <br /> We’ll Find the Best Deals.
                 </h1>
 
                 <p className="ai-subtext">
-                  Tell <span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI what you need — from flights to food — and get the best offers instantly.
+                  Tell <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI what you need — from flights to food — and get the best offers instantly.
                 </p>
 
                 <div className="ai-stats">
@@ -457,7 +457,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   className="ai-main-btn"
                   onClick={onAiClick}
                 >
-                  Ask <span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI →
+                  Ask <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI →
                 </button>
               </div>
 

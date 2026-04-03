@@ -23,7 +23,7 @@ const ChatInput: React.FC = () => {
       <div className="ai-chat-searchbar-container">
         <input
           className="ai-chat-searchbar"
-          placeholder="Ask HiSave anything..."
+          placeholder="Ask HiSAVE anything..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}

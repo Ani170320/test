@@ -101,7 +101,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
             <div className='lap-tab header-section'> 
                                 
                 <div className="logo-section">
-                    <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
+                    <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                 </div>
                 <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
                     <span className="my-cards-icon">💳</span> My Cards
@@ -125,11 +125,11 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ HiSave AI Button */}
-                    <div className="ai-logo-wrapper" onClick={goToAi} title="HiSave AI">
+                    <div className="ai-logo-wrapper" onClick={goToAi} title="HiSAVE AI">
                         <div className="ai-btn">
                             <HiSaveAILogo />
                         </div>
-                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI</span>
+                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
                     </div>
 
                     <div className="getapp-section d-flex align-items-center" onClick={getApp}>
@@ -165,17 +165,17 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
             <div className='mob mob-header-section'> 
                 
                 <div className="logo-section">
-                   <img src="/assets/hisave_logo.png" alt="HiSave" className="header-logo" onClick={goToHome}/>
+                   <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                 </div>
 
                 <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
 
                     {/* ✅ AI Button Mobile */}
-                    <div className="ai-logo-wrapper" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSave AI">
+                    <div className="ai-logo-wrapper" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSAVE AI">
                         <div className="ai-btn">
                             <HiSaveAILogo />
                         </div>
-                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI</span>
+                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
                     </div>
 
                     <div className="login-wrapper">

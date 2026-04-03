@@ -187,19 +187,19 @@
   text-transform: capitalize;
 }
 
-.history-badge.success {
-  background: #dcfce7;
-  color: #166534;
+.history-badge.txn-success {
+  background: #dcfce7 !important;
+  color: #166534 !important;
 }
 
-.history-badge.error {
-  background: #fee2e2;
-  color: #991b1b;
+.history-badge.txn-error {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
 }
 
-.history-badge.processing {
-  background: #fef9c3;
-  color: #854d0e;
+.history-badge.txn-processing {
+  background: #fef9c3 !important;
+  color: #854d0e !important;
 }
 
 /* EMPTY STATE */

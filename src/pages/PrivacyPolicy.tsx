@@ -21,12 +21,12 @@ const PrivacyPolicy: React.FC = () => {
 
         <section className="privacy-section">
           <p>
-            MWIN FINTECH PRIVATE LIMITED (“We”, “Our”, “HiSave” or “Us”) own
-            and/or operate the website and mobile application <span className="brand-orange">Hi</span><span className="brand-blue">Save</span>.
+            MWIN FINTECH PRIVATE LIMITED (“We”, “Our”, “HiSAVE” or “Us”) own
+            and/or operate the website and mobile application <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span>.
           </p>
 
           <p>
-            For the purpose of providing the Services, HiSave collects and uses
+            For the purpose of providing the Services, HiSAVE collects and uses
             certain information of users of the website and application.
             This Privacy Policy explains how we collect, use, share and protect
             personal information of visitors and users of our services.
@@ -57,11 +57,11 @@ const PrivacyPolicy: React.FC = () => {
 
           <p>
             <strong>User</strong> refers to individuals or entities who use the
-            HiSave platform or services.
+            HiSAVE platform or services.
           </p>
 
           <p>
-            <strong>Services</strong> refer to the HiSave mobile application,
+            <strong>Services</strong> refer to the HiSAVE mobile application,
             website and communication channels such as SMS, email, WhatsApp,
             phone calls and notifications.
           </p>
@@ -94,11 +94,11 @@ const PrivacyPolicy: React.FC = () => {
 
           <p>
             This Privacy Policy together with the Terms & Conditions forms a
-            legally binding agreement between the User and HiSave.
+            legally binding agreement between the User and HiSAVE.
           </p>
 
           <p>
-            HiSave reserves the right to modify or update this policy from time
+            HiSAVE reserves the right to modify or update this policy from time
             to time. Users are encouraged to review the policy periodically to
             stay informed about updates.
           </p>
@@ -109,7 +109,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>4. Collection and Handling of Personal Information</h2>
 
           <p>
-            HiSave ensures privacy and security of personal information. Data
+            HiSAVE ensures privacy and security of personal information. Data
             provided through the application may include:
           </p>
 
@@ -124,7 +124,7 @@ const PrivacyPolicy: React.FC = () => {
 
           <p>
             Payment details are handled by payment gateways or merchants and
-            HiSave does not store card numbers or CVV details.
+            HiSAVE does not store card numbers or CVV details.
           </p>
         </section>
 
@@ -138,7 +138,7 @@ const PrivacyPolicy: React.FC = () => {
           </p>
 
           <p>
-            HiSave may track user behaviour such as browsing activity, IP
+            HiSAVE may track user behaviour such as browsing activity, IP
             address, and device details to improve services and user
             experience.
           </p>
@@ -169,7 +169,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>7. Confidentiality and Security</h2>
 
           <p>
-            HiSave uses industry standard security practices to protect user
+            HiSAVE uses industry standard security practices to protect user
             data against unauthorized access or misuse.
           </p>
 
@@ -196,7 +196,7 @@ const PrivacyPolicy: React.FC = () => {
 
           <p>
             Users may request access, correction or deletion of their personal
-            data by contacting HiSave support.
+            data by contacting HiSAVE support.
           </p>
         </section>
 
@@ -215,7 +215,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>11. Consent</h2>
 
           <p>
-            By using the HiSave platform you consent to this Privacy Policy and
+            By using the HiSAVE platform you consent to this Privacy Policy and
             the Terms & Conditions.
           </p>
         </section>
@@ -235,7 +235,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>13. Anti-Spam</h2>
 
           <p>
-            HiSave does not support spam and will never sell or rent your
+            HiSAVE does not support spam and will never sell or rent your
             personal information to third parties.
           </p>
         </section>
@@ -245,7 +245,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>14. Amendments</h2>
 
           <p>
-            HiSave may update this Privacy Policy at any time. Continued use of
+            HiSAVE may update this Privacy Policy at any time. Continued use of
             the platform after updates indicates acceptance of the new terms.
           </p>
         </section>

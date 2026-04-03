@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { FaCheckCircle, FaTimesCircle, FaExclamationCircle, FaReceipt } from 'react-icons/fa';
+import { FaReceipt } from 'react-icons/fa';
 import { ColorRing } from 'react-loader-spinner';
 import '../css/PaymentHistory.css';
 
@@ -50,11 +50,11 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
 
     const getStatusClass = (status: string) => {
         switch (status.toUpperCase()) {
-            case 'SUCCESS': return 'success';
+            case 'SUCCESS': return 'txn-success';
             case 'FAILED':
-            case 'FAILURE': return 'error';
+            case 'FAILURE': return 'txn-error';
             case 'PROCESSING':
-            case 'PENDING': return 'processing';
+            case 'PENDING': return 'txn-processing';
             default: return '';
         }
     };
@@ -113,7 +113,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                     <span 
                                         className={`history-badge ${
                                             txn.isFreeTrial 
-                                                ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'error' : 'success')
+                                                ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'txn-error' : 'txn-success')
                                                 : getStatusClass(txn.status)
                                         }`}
                                     >

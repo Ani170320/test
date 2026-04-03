@@ -1,5 +1,4 @@
 // src/components/footer.tsx
-import React from 'react';
 import { Link } from "react-router-dom";
 import '../css/footer.css';
 
@@ -11,7 +10,7 @@ const Footer = () => {
             {/* Left Column */}
             <div className="footer-col">
                 <div className='footer-logo'>
-                    <img src="/assets/hisave_logo.png" alt="HiSave Logo" />
+                    <img src="/assets/hisave_logo.png" alt="HiSAVE Logo" />
                 </div>
 
                 <div className='lap-view mt-2'>

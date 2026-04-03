@@ -45,7 +45,7 @@ const PaymentStatus: React.FC = () => {
 
         if (data.payment_status === "SUCCESS") {
           if (isMounted) {
-            setStatus("Success! Welcome to HiSave Premium 🎉");
+            setStatus("Success! Welcome to HiSAVE Premium 🎉");
             setStatusType("success");
             
             // Refresh user context to update credits/plan globally
@@ -132,7 +132,7 @@ const PaymentStatus: React.FC = () => {
         <div className="status-brand">
           <img 
             src="/assets/hisave_logo.png" 
-            alt="HiSave" 
+            alt="HiSAVE" 
             className="status-nav-logo" 
             onClick={() => navigate("/")}
           />
@@ -209,7 +209,7 @@ const PaymentStatus: React.FC = () => {
         </div>
 
         <footer className="status-footer-minimal">
-          <p>© 2026 HiSave. All Rights Reserved. Secure Payments via Decentro.</p>
+          <p>© 2026 HiSAVE. All Rights Reserved. Secure Payments via Decentro.</p>
         </footer>
       </div>
     </div>

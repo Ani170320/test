@@ -5,7 +5,7 @@ const PageTitleSetter = () => {
   const location = useLocation();
 
   useEffect(() => {
-    let title = 'HiSave';
+    let title = 'HiSAVE';
 
     if (location.pathname === '/') {
         title = 'Home';

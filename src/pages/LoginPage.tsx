@@ -129,7 +129,7 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                     <div className="login-logo-container">
                         <img 
                             src="/assets/hisave_logo.png" 
-                            alt="HiSave" 
+                            alt="HiSAVE" 
                             className="login-logo-top" 
                         />
                     </div>

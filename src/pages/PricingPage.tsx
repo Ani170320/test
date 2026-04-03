@@ -33,18 +33,20 @@ const PricingPage: React.FC = () => {
       }
 
       // 2. Create Decentro Payment Link
-      // Convention: reference_id must be the subscr_id as digits (e.g. "42")
-      const reference_id = subscr_id.toString();
+      // Convention: reference_id must be at least 5 chars for Decentro.
+
+      const reference_id = `HS_${subscr_id}_${Date.now()}`.substring(0, 25);
 
       const body = {
-        reference_id: reference_id,
-        uid: uid,
         amount: amount,
-        purpose_message: "HiSave AI credits",
         expiry_time: 30, // as requested
-        customer_name: user?.name || "HiSave User",
+        purpose_message: "HiSAVE subscription",
+        mobileNumber: user?.phone_number || "9876543210",
+        customer_email: user?.email || "test@test.com",
         customer_mobile: user?.phone_number || "9876543210",
-        customer_email: user?.email || "user@example.com"
+        customer_name: user?.name || "HiSAVE User",
+        reference_id: reference_id,
+        uid: uid
       };
 
       const data = await HomeService.createDecentroPaymentLink(body);
@@ -141,12 +143,12 @@ const PricingPage: React.FC = () => {
         
         <img 
           src="/assets/hisave_logo.png" 
-          alt="HiSave" 
+          alt="HiSAVE" 
           className="pricing-logo" 
           onClick={() => navigate("/")}
         />
 
-        <h1 className="pricing-title"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> Premium</h1>
+        <h1 className="pricing-title"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> Premium</h1>
 
         <h2 className="pricing-subtitle">
           Unlock Exclusive Card-Based Offers from RuPay, Visa, and Mastercard in Seconds
