@@ -129,7 +129,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <div className="ai-btn">
                             <HiSaveAILogo />
                         </div>
-                        <span className="logo-text-ai">HISAVE AI</span>
+                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI</span>
                     </div>
 
                     <div className="getapp-section d-flex align-items-center" onClick={getApp}>
@@ -175,7 +175,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <div className="ai-btn">
                             <HiSaveAILogo />
                         </div>
-                        <span className="logo-text-ai">HISAVE AI</span>
+                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI</span>
                     </div>
 
                     <div className="login-wrapper">

@@ -57,7 +57,7 @@ const TermsConditions: React.FC = () => {
           <p><strong>1.2</strong> “Applicable Law(s)” means all applicable statutes, laws, ordinances,
           regulations, guidelines and directives issued by any authority or court in India.</p>
 
-          <p><strong>1.3</strong> “Application” means the mobile application “HiSAVE”.</p>
+          <p><strong>1.3</strong> “Application” means the mobile application “<span className="brand-orange">Hi</span><span className="brand-blue">Save</span>”.</p>
 
           <p><strong>1.4</strong> “Company” means Mwin Fintech Private Limited.</p>
 

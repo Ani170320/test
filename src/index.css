@@ -31,7 +31,6 @@ body {
 html, body, #root {
   margin: 0;
   padding: 0;
-  /* height: 100%; */
   width: 100%;
   overflow-x: hidden;
   background: #EEF2F8; 
@@ -43,9 +42,13 @@ html, body, #root {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: #ffffff; /* white background */
+  background: #ffffff; 
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
 }
+
+/* GLOBAL BRAND COLORS */
+.brand-orange { color: #F97316 !important; }
+.brand-blue { color: #004A7F !important; }

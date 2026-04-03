@@ -23,7 +23,7 @@ const RefundPolicy: React.FC = () => {
           <section id="overview" className="fade-section">
             <h2>Overview</h2>
             <p>
-              HiSAVE operates a digital platform that aggregates and curates 
+              HiSave operates a digital platform that aggregates and curates 
               card-linked offers, benefits, and promotional coupons from partner 
               card networks including Visa, Mastercard, and RuPay, along with 
               associated brands and merchants.
@@ -33,21 +33,21 @@ const RefundPolicy: React.FC = () => {
               and digital offer access purchased through www.gohisave.com.
             </p>
             <p>
-              By subscribing to HiSAVE services, you acknowledge and agree 
+              By subscribing to HiSave services, you acknowledge and agree 
               to the terms outlined below.
             </p>
           </section>
 
           <section id="nature" className="fade-section">
             <h2>Nature of Service</h2>
-            <p>HiSAVE provides:</p>
+            <p>HiSave provides:</p>
             <ul>
               <li>Access to curated card network offers</li>
               <li>Discovery of digital coupons and promotions</li>
               <li>Subscription-based platform services</li>
             </ul>
             <p>
-              HiSAVE does not directly sell physical goods or independently fulfil 
+              HiSave does not directly sell physical goods or independently fulfil 
               merchant offers. Redemption of offers is subject to respective merchant 
               and card network terms.
             </p>
@@ -58,7 +58,7 @@ const RefundPolicy: React.FC = () => {
 
             <h3>General Rule</h3>
             <p>
-              Subscription fees paid for access to the HiSAVE platform are 
+              Subscription fees paid for access to the HiSave platform are 
               non-refundable once access has been granted.
             </p>
 
@@ -93,7 +93,7 @@ const RefundPolicy: React.FC = () => {
               <li>Offer validity conditions</li>
             </ul>
 
-            <p>HiSAVE is not responsible for:</p>
+            <p>HiSave is not responsible for:</p>
             <ul>
               <li>Merchant refusal due to non-eligibility</li>
               <li>Expired offers</li>
@@ -138,7 +138,7 @@ const RefundPolicy: React.FC = () => {
             </ul>
 
             <p>
-              HiSAVE reserves the right to deduct applicable payment gateway 
+              HiSave reserves the right to deduct applicable payment gateway 
               or transaction charges where required by policy.
             </p>
           </section>
@@ -170,7 +170,7 @@ const RefundPolicy: React.FC = () => {
           <section id="modifications" className="fade-section">
             <h2>Policy Modifications</h2>
             <p>
-              HiSAVE may update this policy periodically. The updated version 
+              HiSave may update this policy periodically. The updated version 
               will be posted on www.gohisave.com with a revised effective date.
             </p>
             <p>

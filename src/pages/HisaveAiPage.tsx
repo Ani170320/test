@@ -174,7 +174,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
           <div className="ai-brand" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
             <HiSaveAILogo />
-            <span className="ai-brand-text">HiSAVE AI</span>
+            <span className="ai-brand-text"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> AI</span>
           </div>
 
           <div className="ai-header-right">

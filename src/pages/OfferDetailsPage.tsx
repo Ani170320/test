@@ -77,7 +77,7 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
                 'This offer is valid for a limited period and subject to availability.',
                 'Rewards or discounts are processed based on the merchant’s validation of the transaction.',
                 'The offer cannot be combined with other ongoing promotions unless specified by the merchant.',
-                'HiSAVE is a discovery platform and is not responsible for merchant-side product issues or fulfillment.'
+                'HiSave is a discovery platform and is not responsible for merchant-side product issues or fulfillment.'
             ];
         }
 

@@ -146,7 +146,7 @@ const PricingPage: React.FC = () => {
           onClick={() => navigate("/")}
         />
 
-        <h1 className="pricing-title">HiSAVE Premium</h1>
+        <h1 className="pricing-title"><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> Premium</h1>
 
         <h2 className="pricing-subtitle">
           Unlock Exclusive Card-Based Offers from RuPay, Visa, and Mastercard in Seconds
