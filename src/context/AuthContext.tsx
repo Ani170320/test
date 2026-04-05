@@ -11,19 +11,18 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [uid, setUID] = useState<string | null>(null);
+  const [uid, setUidState] = useState<string | null>(null);
   const [user, setUser] = useState<any>(null);
 
-  // Load from localStorage on app start
+  // Load from localStorage on app start using updateUID for consistency
   useEffect(() => {
     const storedUid = localStorage.getItem('uid');
-
     if (storedUid) {
-      setUID(storedUid);
+      updateUID(storedUid);
     }
   }, []);
 
-  // Fetch from backend to ensure data is fresh and not stale
+  
   useEffect(() => {
     if (uid) {
       import('../services/HomeService').then(({ default: HomeService }) => {
@@ -40,8 +39,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [uid]);
 
+  // Update UID and sync with localStorage
   const updateUID = (id: string | null) => {
-    setUID(id);
+    setUidState(id);
     if (id) {
       localStorage.setItem('uid', id);
     } else {

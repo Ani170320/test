@@ -103,6 +103,7 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
             console.log('result', result);
 
             if (result?.uid) {
+                setUserid(result.uid); // Update local state, NOT AuthContext
                 setLoading(false)
                 setShowOtpModal(true);
             } else {
