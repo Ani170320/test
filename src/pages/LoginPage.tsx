@@ -71,12 +71,7 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
             const result = await HomeService.confirmOTP(otp_payload);
 
             if (result?.uid) {
-                
-                localStorage.setItem('uid', result.uid);
-                const storedUid = localStorage.getItem('uid'); // Or sessionStorage.getItem(...)
-                if (storedUid) {
-                  setUID(storedUid);           
-                }                
+                setUID(result.uid);           
 
                 setLoading(false)
                 onClose(); // ✅ Close the modal
@@ -108,7 +103,6 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
             console.log('result', result);
 
             if (result?.uid) {
-                setUID(result?.uid)
                 setLoading(false)
                 setShowOtpModal(true);
             } else {

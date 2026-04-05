@@ -44,7 +44,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
     
     const navigate = useNavigate();
     
-    const { uid, setUID, setUser, user } = useAuth(); 
+    const { uid, user, logout } = useAuth(); 
     const { searchTerm, setSearchTerm, setShowSearchResults } = useSearch();
 
     useEffect(() => {
@@ -74,10 +74,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
     const handleLogout = () => {
         setLoading(true);
-        localStorage.removeItem('uid');
-        localStorage.removeItem('user');
-        setUID(null);
-        setUser(null);
+        logout();
         navigate('/');
         setLoading(false);
     };

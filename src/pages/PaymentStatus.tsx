@@ -21,7 +21,7 @@ const PaymentStatus: React.FC = () => {
   const [planAmount] = useState(localStorage.getItem("last_plan_amount") || "0");
   const [txnReference] = useState(localStorage.getItem("payment_reference") || "---");
   
-  const [status, setStatus] = useState("Verifying Payment...");
+  const [status, setStatus] = useState("Processing Payment...");
   const [statusType, setStatusType] = useState<"pending" | "success" | "error" | "warning">("pending");
 
     useEffect(() => {
@@ -86,7 +86,7 @@ const PaymentStatus: React.FC = () => {
             localRetries++;
             if (localRetries >= 8) { // Stop after ~32 seconds if status doesn't move from pending
                 if (isMounted) {
-                    setStatus("Status update is taking time. Please check your bank/UPI app.");
+                    setStatus("Payment is processing. Please check your bank/UPI app for details.");
                     setStatusType("warning");
                 }
                 return true; 

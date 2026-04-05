@@ -5,6 +5,7 @@ interface AuthContextType {
   setUID: (uid: string | null) => void;
   user: any;
   setUser: (user: any) => void;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -45,11 +46,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       localStorage.setItem('uid', id);
     } else {
       localStorage.removeItem('uid');
+      localStorage.removeItem('user'); // Clear user data as well
     }
   };
 
+  const logout = () => {
+    updateUID(null);
+    setUser(null);
+  };
+
   return (
-    <AuthContext.Provider value={{ uid, setUID: updateUID, user, setUser }}>
+    <AuthContext.Provider value={{ uid, setUID: updateUID, user, setUser, logout }}>
       {children}
     </AuthContext.Provider>
   );
