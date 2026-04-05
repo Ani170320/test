@@ -203,4 +203,3 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 };
 
 export default Header;
- Header;
