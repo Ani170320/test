@@ -9,7 +9,7 @@ interface SearchContextType {
 
 const SearchContext = createContext<SearchContextType | null>(null);
 
-export const SearchProvider = ({ children }: { children: ReactNode }) => {
+export const SearchProvider = ({ children }: { children: ReactNode }) => { 
   const [searchTerm, setSearchTerm] = useState('');
   const [showSearchResults, setShowSearchResults] = useState(false);
 

@@ -18,11 +18,11 @@ interface Offer {
   title:string;
 }
 
-const SearchList = ({ onBack }) => {
+const SearchList = ({ onBack }: { onBack: () => void }) => {
   const { searchTerm } = useSearch();
   const { uid, user } = useAuth();
 
-  const [offers, setOffers] = useState([]);
+  const [offers, setOffers] = useState<Offer[]>([]);
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -44,22 +44,26 @@ const SearchList = ({ onBack }) => {
   
       const { latitude, longitude } = position.coords;
   
-      const search_payload = {
+      const search_payload: any = {
         searchPhrase: searchTerm,
         banks: [],
         cardNetworks: [],
-        lat: latitude.toString(),
-        long: longitude.toString(),
+        lat: latitude,
+        long: longitude,
         user_country: "India",
-        paymentMethods: user.pmt_methods,
-        uid: uid ? uid : "Not Logged in Web User",
+        uid: uid || "Not Logged in Web User",
       };
+      
+      if (user?.pmt_methods) {
+        search_payload.paymentMethods = user.pmt_methods;
+      }
   
       const search_data = await HomeService.searchOffers(search_payload);
       setOffers(search_data);
       setLoading(false)
     } catch (error) {
       console.error('Error fetching offers or getting location:', error);
+      setError('Failed to fetch offers. Please try again.');
       setLoading(false)
     }
   };
@@ -85,12 +89,11 @@ const SearchList = ({ onBack }) => {
         </div> ) : (    
         <div className="row g-4 mt-2">
           
+      {error && <p className="text-center text-danger py-4">{error}</p>}
       {offers.length === 0 && !error && (
-        <p>No offers found for "{searchTerm}"</p>
+        <p className="text-center py-4">No offers found for "{searchTerm}"</p>
       )}
           {offers.filter((offer) => offer.source?.toLowerCase() !== 'vouchers_edenred').map((offer) => {
-            const hasCashback = offer.summary?.toLowerCase().includes('cashback');
-            const hasVouchers = offer.source?.toLowerCase().includes('vouchers_edenred');
 
             return (
               <div key={offer.offerId} className="col-12 col-md-6 col-lg-4">
