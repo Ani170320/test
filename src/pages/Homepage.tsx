@@ -90,13 +90,20 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const { user } = useAuth();
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>(() => {
-    const cached = localStorage.getItem('homepage_categories');
-    const defaults = [
+    try {
+      const cached = localStorage.getItem('homepage_categories');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {
+      console.warn("Failed to parse cached categories", e);
+    }
+    return [
       { name: 'Visa', icon: '/assets/Visa_Logo.png' },
       { name: 'Mastercard', icon: '/assets/Mastercard_Logo.png' },
       { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
     ];
-    return cached ? JSON.parse(cached) : defaults;
   });
   const [carouselImages, setCarouselImages] = useState<string[]>([]);
   const sliderRef = useRef<Slider | null>(null);
@@ -105,7 +112,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const [flashDeals, setFlashDeals] = useState<HomepageOffer[]>([]);
   let navigate = useNavigate();
 
-  const { showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
+  const { searchTerm, showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
 
   const [tick, setTick] = useState(0);
   const [timeLeft, setTimeLeft] = useState("");
@@ -117,6 +124,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     fetchCategory();
     fetchCarousel();
     fetchVouchers();
+
+    // Reset search results if navigating back to Home with an empty search term
+    if (!searchTerm.trim()) {
+      setShowSearchResults(false);
+    }
 
     const interval = setInterval(() => {
       setTick(t => t + 1);
@@ -210,8 +222,10 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         cats.unshift(...cardNetworks);
       }
 
-      setCategories(cats);
-      localStorage.setItem('homepage_categories', JSON.stringify(cats));
+      if (cats.length > 0) {
+        setCategories(cats);
+        localStorage.setItem('homepage_categories', JSON.stringify(cats));
+      }
     } catch (error) {
       console.error('Error fetching homepage categories:', error);
     }
@@ -509,7 +523,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           {/* Always show categories instantly - either skeleton or slider */}
           <div className="category-section-wrapper" onWheel={handleWheel}>
             {categories.length > 0 ? (
-              <Slider ref={sliderRef} key={categories.length} {...settings}>
+              <Slider ref={sliderRef} key={`slider-${categories.map(c => c.name).join('-')}`} {...settings}>
                 {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
                   <div key={index} className="flex-shrink-0">
                     <div className="flex flex-col items-center category-carousel">

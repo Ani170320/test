@@ -137,7 +137,9 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       .replace(/\[\d+(?::\d+)*:(https?:\/\/[^\s\]]+)\]/g, "[Redeem here]($1)")
       // 2. Standardize all other markdown links to "Redeem here" text: [Brand](URL)
       .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, "[Redeem here]($1)")
-      // 3. Remove remaining numeric/text citations that don't have URLs: [1:1:source]
+      // 3. Convert naked links in brackets: [https://...] -> [Redeem here](URL)
+      .replace(/\[(https?:\/\/[^\s\]]+)\]/g, "[Redeem here]($1)")
+      // 4. Remove remaining numeric/text citations that don't have URLs: [1:1:source]
       .replace(/\[\d+(?::\d+)*:[^\]]+\]/g, "");
   };
 
