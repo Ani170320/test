@@ -147,13 +147,13 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     const updateCountdown = () => {
       const now = new Date();
       const tomorrow = new Date(now);
-      tomorrow.setHours(24, 0, 0, 0); 
+      tomorrow.setHours(24, 0, 0, 0);
       const diff = tomorrow.getTime() - now.getTime();
-      
+
       const h = Math.floor(diff / (1000 * 60 * 60));
       const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((diff % (1000 * 60)) / 1000);
-      
+
       setTimeLeft(`${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`);
     };
     updateCountdown();
@@ -285,7 +285,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       // Pick 4 Flash Deals that stay stable for 24 hours (Deterministic Seeded Selection)
       const todayString = new Date().toISOString().split('T')[0];
       const dateSeed = parseInt(todayString.split('-').join(''));
-      
+
       // Seeded shuffle to ensure all users see same deals but they rotate daily
       const selectedDeals = [...updated]
         .sort((a, b) => {
@@ -540,7 +540,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
             ) : (
               /* Skeleton Loader for Categories */
               <div className="d-flex gap-4 overflow-hidden px-5 py-2">
-                {[1,2,3,4,5,6,7,8].map(i => (
+                {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
                   <div key={i} className="skeleton-category-circle"></div>
                 ))}
               </div>
