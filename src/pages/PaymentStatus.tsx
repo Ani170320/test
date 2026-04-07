@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { 
   FaCheckCircle, 
   FaTimesCircle, 
@@ -19,7 +19,9 @@ const PaymentStatus: React.FC = () => {
   
   const [planName] = useState(localStorage.getItem("last_plan_name") || "Premium Subscription");
   const [planAmount] = useState(localStorage.getItem("last_plan_amount") || "0");
-  const [txnReference] = useState(localStorage.getItem("payment_reference") || "---");
+  const query = new URLSearchParams(useLocation().search);
+  const urlReferenceId = query.get("reference_id");
+  const [txnReference] = useState(urlReferenceId || localStorage.getItem("payment_reference") || "---");
   
   const [status, setStatus] = useState("Processing Payment...");
   const [statusType, setStatusType] = useState<"pending" | "success" | "error" | "warning">("pending");
@@ -30,7 +32,8 @@ const PaymentStatus: React.FC = () => {
       let localRetries = 0;
 
       const checkStatus = async () => {
-        const reference_id = localStorage.getItem("payment_reference");
+        // Fallback hierarchy: 1. URL Reference, 2. localStorage, 3. Empty string
+        const reference_id = (txnReference !== "---" ? txnReference : localStorage.getItem("payment_reference")) || "";
 
         if (!reference_id) {
           if (isMounted) {
@@ -38,17 +41,6 @@ const PaymentStatus: React.FC = () => {
             setStatusType("warning");
           }
           return true; // Stop polling
-        }
-
-        // Check if the session is too old (e.g. > 15 minutes)
-        const parts = reference_id.split('_');
-        const timestamp = parseInt(parts[parts.length - 1]);
-        if (!isNaN(timestamp) && (Date.now() - timestamp > 15 * 60 * 1000)) {
-            if (isMounted) {
-                setStatus("Payment session expired or not found");
-                setStatusType("warning");
-            }
-            return true;
         }
 
         try {
