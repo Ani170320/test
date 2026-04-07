@@ -46,9 +46,9 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                     if (summary && setUser) {
                         setUser((prev: any) => ({
                             ...prev,
-                            ai_credits_used: summary.used ?? prev?.ai_credits_used,
-                            ai_credits_allowance: summary.allowance ?? prev?.ai_credits_allowance,
-                            ai_credits_remaining: summary.remaining ?? prev?.ai_credits_remaining
+                            ai_credits_used: summary.credits_used ?? summary.used ?? prev?.ai_credits_used,
+                            ai_credits_allowance: summary.credits_allowance ?? summary.allowance ?? prev?.ai_credits_allowance,
+                            ai_credits_remaining: summary.credits_remaining ?? summary.remaining ?? prev?.ai_credits_remaining
                         }));
                     }
                 }

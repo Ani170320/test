@@ -11,13 +11,17 @@ interface PaymentHistoryModalProps {
 }
 
 interface Transaction {
-    id: string;
+    id?: string;
+    subscr_id?: number;
     date?: string;
+    subscription_date?: string;
     plan_name?: string;
+    pack?: string;
     amount?: number;
+    subscription_amt?: number;
     credits?: number;
     credits_remaining?: number;
-    status: 'SUCCESS' | 'FAILED' | 'PROCESSING' | 'PENDING';
+    status: string;
     isFreeTrial?: boolean;
 }
 
@@ -100,11 +104,11 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                         </div>
                     ) : (
                         history.map((txn, index) => (
-                            <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || index}>
+                            <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || txn.subscr_id || index}>
                                 <div className="history-row">
                                     <span className="history-label">Pack:</span>
                                     <span className="history-value">
-                                        {txn.isFreeTrial ? 'Free Trial' : `₹${txn.amount || '129'} ${txn.plan_name || 'Plan'}`}
+                                        {txn.isFreeTrial ? 'Free Trial' : (txn.pack || `₹${txn.amount || txn.subscription_amt || '129'} ${txn.plan_name || 'Plan'}`)}
                                     </span>
                                 </div>
                                 <div className="history-row">

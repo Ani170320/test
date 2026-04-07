@@ -46,7 +46,8 @@ const PricingPage: React.FC = () => {
         customer_mobile: user?.phone_number || "9876543210",
         customer_name: user?.name || "HiSAVE User",
         reference_id: reference_id,
-        uid: uid
+        uid: uid,
+        redirect_url: `${window.location.origin}/payment-status`
       };
 
       const data = await HomeService.createDecentroPaymentLink(body);
