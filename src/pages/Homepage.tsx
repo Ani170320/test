@@ -370,11 +370,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     }
   };
 
-  const scrollToTrending = () => {
-    if (trendingRef.current) {
-      trendingRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+
 
 
   // Now it's safe to use these in carousel_settings
@@ -436,7 +432,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>Max</h3><p>Cashback</p></div>
                 </div>
 
-                <button className="ai-main-btn" onClick={scrollToTrending}>
+                <button className="ai-main-btn" onClick={onAiClick}>
                   Explore Offers →
                 </button>
               </div>
