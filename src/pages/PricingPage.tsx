@@ -35,7 +35,8 @@ const PricingPage: React.FC = () => {
       // 2. Create Decentro Payment Link
       // Convention: reference_id must be at least 5 chars for Decentro.
 
-      const reference_id = `HiSAVE_${subscr_id}`.substring(0, 25);
+      const timestamp = Date.now().toString().slice(-6); // Last 6 digits of timestamp
+      const reference_id = `HS_${subscr_id}_${timestamp}`.substring(0, 25);
 
       const body = {
         amount: amount,
@@ -47,7 +48,7 @@ const PricingPage: React.FC = () => {
         customer_name: user?.name || "HiSAVE User",
         reference_id: reference_id,
         uid: uid,
-        redirect_url: `${window.location.origin}/payment-status`
+        redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}`
       };
 
       const data = await HomeService.createDecentroPaymentLink(body);

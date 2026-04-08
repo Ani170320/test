@@ -71,12 +71,6 @@ const Footer = () => {
                     L25, Ridgewood Estate, DLF 4,<br />
                     Near Galleria Market, Gurgaon 122009, India
                 </p>
-
-                <p className="footer-text">
-                    YP Rd, IIT Area, Powai,<br />
-                    Mumbai, Maharashtra 400076, India
-                </p>
-
                 <div className="mt-4">
                     <h3 className="footer-headtext">Contact Number</h3>
                     <p className="footer-text contact-number">+91 95999 98998</p>

@@ -18,8 +18,8 @@ FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY default.conf /etc/nginx/conf.d/default.conf
 
-# Expose default Nginx port
-EXPOSE 80
+# Expose port 3000 to match App Runner configuration
+EXPOSE 3000
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]

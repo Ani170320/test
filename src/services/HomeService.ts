@@ -2,12 +2,12 @@ import axios, { AxiosInstance } from 'axios';
 
 
 const apiClient: AxiosInstance = axios.create({
-   // baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
-    //baseURL: 'http://localhost:5000/',
+   //baseURL: 'https://jmiazr2sjf.ap-south-1.awsapprunner.com/',
+    baseURL: 'http://localhost:5000/',
    // baseURL: 'https://avi4zzwxh5.ap-south-1.awsapprunner.com/',
     //baseURL: 'https://a1f8-113-199-229-235.ngrok-free.app/',
       //baseURL: 'https://e2r6ag63u9.ap-south-1.awsapprunner.com',
-     baseURL: 'https://d496-2403-3800-120e-d624-69b3-6ec8-6474-2737.ngrok-free.app',
+     //baseURL: 'https://d496-2403-3800-120e-d624-69b3-6ec8-6474-2737.ngrok-free.app',
 
 
    

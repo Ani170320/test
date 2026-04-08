@@ -26,96 +26,76 @@ const PaymentStatus: React.FC = () => {
   const [status, setStatus] = useState("Processing Payment...");
   const [statusType, setStatusType] = useState<"pending" | "success" | "error" | "warning">("pending");
 
-    useEffect(() => {
-      let interval: ReturnType<typeof setInterval>;
-      let isMounted = true;
-      let localRetries = 0;
+  useEffect(() => {
+    if (!txnReference || txnReference === "---") return;
 
-      const checkStatus = async () => {
-        // Fallback hierarchy: 1. URL Reference, 2. localStorage, 3. Empty string
-        const reference_id = (txnReference !== "---" ? txnReference : localStorage.getItem("payment_reference")) || "";
+    let isMounted = true;
+    let count = 0;
+    const MAX_RETRIES = 20; // Pool for about 60 seconds (20 * 3s)
 
-        if (!reference_id) {
+    const pollStatus = async () => {
+      try {
+        console.log(`Polling check #${count + 1} for ID:`, txnReference);
+        const response = await HomeService.getDecentroTxnStatus(txnReference);
+        const currentStatus = (response.payment_status || "").toUpperCase();
+
+        if (currentStatus === "SUCCESS") {
           if (isMounted) {
-            setStatus("Payment session not found");
+            setStatus("Success! Welcome to HiSAVE Premium 🎉");
+            setStatusType("success");
+            
+            if (uid) {
+              await HomeService.getUser({ uid })
+                .then(u => { if (u && isMounted) setUser(u); })
+                .catch(e => console.error("User refresh failed", e));
+            }
+            return true; // Stop
+          }
+        } else if (currentStatus === "FAILED" || currentStatus === "FAILURE") {
+          if (isMounted) {
+            setStatus("Payment Unsuccessful ❌");
+            setStatusType("error");
+          }
+          return true; // Stop
+        } else if (currentStatus === "EXPIRED") {
+          if (isMounted) {
+            setStatus("Payment Session Expired");
             setStatusType("warning");
           }
-          return true; // Stop polling
+          return true; // Stop
         }
-
-        try {
-          const data = await HomeService.getDecentroTxnStatus(reference_id);
-          console.log("Payment status poll result:", data);
-
-          if (data.payment_status === "SUCCESS") {
-            if (isMounted) {
-              setStatus("Success! Welcome to HiSAVE Premium 🎉");
-              setStatusType("success");
-              
-              if (uid) {
-                HomeService.getUser({ uid })
-                  .then(updatedUser => {
-                    if (updatedUser && isMounted) setUser(updatedUser);
-                  })
-                  .catch(err => console.error("Failed to refresh user data", err));
-              }
-            }
-            return true; // Stop polling
-          } else if (data.payment_status === "FAILED" || data.payment_status === "FAILURE") {
-            if (isMounted) {
-              setStatus("Payment Unsuccessful ❌");
-              setStatusType("error");
-            }
-            return true; // Stop polling
-          } else if (data.payment_status === "EXPIRED") {
-            if (isMounted) {
-              setStatus("Payment Session Expired");
-              setStatusType("warning");
-            }
-            return true; // Stop polling
-          } else {
-            // Still pending or unknown status
-            localRetries++;
-            if (localRetries >= 8) { // Stop after ~32 seconds if status doesn't move from pending
-                if (isMounted) {
-                    setStatus("Payment is processing. Please check your bank/UPI app for details.");
-                    setStatusType("warning");
-                }
-                return true; 
-            }
-            return false; // Keep polling
-          }
-        } catch (error) {
-          console.error("Error checking status:", error);
-          localRetries++;
-          if (localRetries >= 5) {
-            if (isMounted) {
-              setStatus("Could not verify session. Please check your network or try again.");
-              setStatusType("warning");
-            }
-            return true; // Stop polling after network errors
-          }
-          return false; 
-        }
-      };
-
-    const startPolling = async () => {
-      const finished = await checkStatus();
-      if (!finished && isMounted) {
-        interval = setInterval(async () => {
-          const done = await checkStatus();
-          if (done && interval) clearInterval(interval);
-        }, 4000);
+      } catch (error) {
+        console.error("Polling error:", error);
       }
+      
+      count++;
+      if (count >= MAX_RETRIES) {
+        if (isMounted) {
+          setStatus("Still processing. Please check your bank app.");
+          setStatusType("warning");
+        }
+        return true; // Stop
+      }
+      
+      return false; // Continue
     };
 
-    startPolling();
+    // First check immediately
+    pollStatus();
+
+    // Setup stable interval
+    const intervalId = setInterval(async () => {
+      const shouldStop = await pollStatus();
+      if (shouldStop) {
+        clearInterval(intervalId);
+      }
+    }, 3000);
 
     return () => {
       isMounted = false;
-      if (interval) clearInterval(interval);
+      clearInterval(intervalId);
     };
-  }, [uid, setUser]);
+  }, [txnReference, uid, setUser]);
 
   const renderStatusIcon = () => {
     switch (statusType) {
