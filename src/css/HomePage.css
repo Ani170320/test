@@ -768,16 +768,16 @@
   }
 
   .ai-splash {
-    padding: 24px 20px 40px 20px;
+    padding: 16px 16px 20px 16px; /* More compact padding */
     height: auto;
-    margin: 0; /* Remove internal margin to let slider handle it */
+    margin: 0;
     min-height: auto;
   }
 
   .ai-container {
     flex-direction: column;
     text-align: center;
-    gap: 30px;
+    gap: 12px; /* Reduced gap */
   }
 
   .ai-text-block {
@@ -789,44 +789,86 @@
   .ai-stats {
     justify-content: center;
     width: 100%;
-    gap: 20px;
+    gap: 15px; /* Tighter stats */
+    margin-bottom: 8px;
   }
 
-  .ai-stats>div {
-    align-items: center;
+  .ai-stats span {
+    font-size: 14px !important;
+  }
+
+  .ai-stats p {
+    font-size: 9px !important;
   }
 
   .ai-main-btn {
     align-self: center;
-    padding: 12px 28px;
-    font-size: 14px;
+    padding: 10px 24px;
+    font-size: 13px;
+    margin-bottom: 15px;
   }
 
   .ai-normal-text {
     align-self: center;
-    font-size: 14px;
-    margin-top: 16px;
+    font-size: 11px;
+    margin-top: 8px;
   }
 
   .ai-heading {
-    font-size: 32px;
+    font-size: 20px; /* Smaller heading */
+    margin-bottom: 4px;
   }
 
   .ai-subtext {
-    font-size: 14px;
+    font-size: 11px;
+    margin-bottom: 12px;
   }
 
   .ai-img-col {
     width: 100%;
     justify-content: center;
+    margin-top: -10px; /* Pull image up slightly */
   }
 
   .ai-image {
-    max-width: 250px;
+    max-width: 160px; /* Smaller image */
     height: auto;
     object-position: center;
     transform: none;
     animation: none;
+  }
+
+  /* Flash Deals Rectangular for Mobile */
+  .flash-card-premium {
+    height: 140px !important; /* Explicitly short for rectangular look */
+    margin: 5px 0 !important;
+    border-radius: 12px !important;
+  }
+
+  .flash-premium-content {
+    padding: 10px 12px !important;
+    width: 60% !important;
+  }
+
+  .flash-premium-title {
+    font-size: 14px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .flash-premium-subtitle {
+     font-size: 11px !important;
+  }
+
+  .flash-premium-btn {
+      padding: 6px 12px !important;
+      font-size: 11px !important;
+      bottom: 8px !important;
+      right: 8px !important;
+  }
+
+  .flash-premium-image {
+      width: 40% !important;
+      padding: 4px !important;
   }
 }
 
