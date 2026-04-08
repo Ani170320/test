@@ -58,11 +58,11 @@
 }
 
 .cat-arrow-prev {
-  left: 10px;
+  left: -35px;
 }
 
 .cat-arrow-next {
-  right: 10px;
+  right: -35px;
 }
 
 .category {
@@ -326,7 +326,7 @@
 .hero-slider .slick-list,
 .hero-slider .slick-track,
 .hero-slider .slick-slide,
-.hero-slider .slick-slide > div {
+.hero-slider .slick-slide>div {
   background: transparent;
   height: 100%;
 }
@@ -424,7 +424,8 @@
   margin-top: 0;
   margin-bottom: 8px;
   letter-spacing: -0.02em;
-  opacity: 0; /* Hidden by default for animation */
+  opacity: 0;
+  /* Hidden by default for animation */
 }
 
 /* TEXT */
@@ -484,8 +485,10 @@
   width: max-content;
   box-shadow: 0 8px 20px rgba(255, 224, 102, 0.2);
   margin-top: 8px;
-  position: relative; /* Needed for glow animation */
-  overflow: hidden;    /* Clips the light sweep */
+  position: relative;
+  /* Needed for glow animation */
+  overflow: hidden;
+  /* Clips the light sweep */
 }
 
 .ai-main-btn:hover {
@@ -506,12 +509,10 @@
   left: -80%;
   width: 40%;
   height: 200%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.6) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 100%);
   transform: rotate(30deg);
   transition: none;
   pointer-events: none;
@@ -522,9 +523,11 @@
   0% {
     left: -80%;
   }
+
   15% {
     left: 140%;
   }
+
   100% {
     left: 140%;
   }
@@ -532,7 +535,9 @@
 
 /* Add a subtle breathing shadow for more depth */
 @keyframes buttonBreathe {
-  100% { box-shadow: 0 8px 15px rgba(255, 224, 102, 0.2); }
+  100% {
+    box-shadow: 0 8px 15px rgba(255, 224, 102, 0.2);
+  }
 }
 
 .ai-main-btn {
@@ -558,6 +563,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -610,9 +616,17 @@
 }
 
 @keyframes skeletonPulse {
-  0% { opacity: 0.4; }
-  50% { opacity: 0.7; }
-  100% { opacity: 0.4; }
+  0% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0.4;
+  }
 }
 
 .ai-normal-text:hover {
@@ -658,9 +672,17 @@
 }
 
 @keyframes floating {
-  0% { transform: scale(1.18) translateY(0px); }
-  50% { transform: scale(1.18) translateY(-15px); }
-  100% { transform: scale(1.18) translateY(0px); }
+  0% {
+    transform: scale(1.18) translateY(0px);
+  }
+
+  50% {
+    transform: scale(1.18) translateY(-15px);
+  }
+
+  100% {
+    transform: scale(1.18) translateY(0px);
+  }
 }
 
 /* Slide 1 (flight.png) & Slide 2 (3d.png) — larger image, no layout change */
@@ -1101,14 +1123,16 @@
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: brightness(1.05); /* Enhance logo clarity */
+  filter: brightness(1.05);
+  /* Enhance logo clarity */
 }
 
 .flash-premium-btn {
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background: #ffe066; /* Matching brand yellow for better visibility */
+  background: #ffe066;
+  /* Matching brand yellow for better visibility */
   color: #111;
   border: none;
   font-weight: 800;
@@ -1731,9 +1755,20 @@
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.02); opacity: 0.9; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* 🟢 CATEGORIES SECTION (Modern Scroll-Snap UI) */
@@ -1778,28 +1813,15 @@
 /* ?? CATEGORY SECTION (CENTERED & CLEAN) ?? */
 .category-section-wrapper {
   width: 100%;
-  padding: 10px 0;
-  display: flex !important;
-  justify-content: center !important;
+  padding: 10px 45px;
 }
 
 .category-section-wrapper .container {
   max-width: 1200px !important;
   margin: 0 auto !important;
-  display: flex !important;
-  justify-content: center !important;
-}
-
-.category-section-wrapper .slick-track {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
 }
 
 .category-section-wrapper .slick-slide {
-  width: auto !important;
-  display: flex !important;
-  justify-content: center !important;
   padding: 0 16px;
 }
 
@@ -1819,7 +1841,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
   border: 1px solid #f1f5f9;
 }
 
@@ -1840,4 +1862,3 @@
 .category-section-wrapper .slick-dots {
   display: none !important;
 }
-
