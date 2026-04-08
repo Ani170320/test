@@ -3,7 +3,7 @@ import type { CustomArrowProps } from 'react-slick';
 import { Oval } from 'react-loader-spinner';
 import HomeService from '../services/HomeService';
 import { useAuth } from '../context/AuthContext';
-import Slider from 'react-slick'; // Import react-slick
+import Slider from 'react-slick'; 
 import '../css/HomePage.css';
 
 import OfferList from '../components/OfferList';
@@ -29,7 +29,7 @@ interface HomepageOffer {
   offerImageLink: string;
   redemptionLink: string;
   expiryTime?: string;
-  isExpiring?: boolean; // ✅ added for smooth removal
+  isExpiring?: boolean; 
   sourceImageLink?: string;
   source?: string;
   title?: string;
@@ -454,11 +454,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 <div className="ai-top-badge">⚡ AI Powered Savings</div>
 
                 <h1 className="ai-heading">
-                  Just Ask <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI. <br /> We’ll Find the Best Deals.
+                  Just Ask HiSAVE AI. <br /> We’ll Find the Best Deals.
                 </h1>
 
                 <p className="ai-subtext">
-                  Tell <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI what you need — from flights to food — and get the best offers instantly.
+                  Tell HiSAVE AI what you need — from flights to food — and get the best offers instantly.
                 </p>
 
                 <div className="ai-stats">
@@ -471,7 +471,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   className="ai-main-btn"
                   onClick={onAiClick}
                 >
-                  Ask <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI →
+                  Ask HiSAVE AI →
                 </button>
               </div>
 
