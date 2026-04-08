@@ -1,5 +1,6 @@
-import {React, useState, useEffect} from "react";
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
+import { FaArrowLeft } from "react-icons/fa";
 import { Oval } from 'react-loader-spinner';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -58,8 +59,10 @@ const VoucherPage = () => {
         <div className="Voucher-page">
             <div className="cart-details-container">
                 {/* Back button and title */}
-                <div className="back-header" onClick={() => navigate('/')}>
-                    <img src="/assets/arrow-left.png" alt="back" className="back-arrow" />
+                <div className="back-header">
+                    <button className="back-button" style={{ marginBottom: 0 }} onClick={() => navigate('/')}>
+                        <FaArrowLeft />
+                    </button>
                     <h2 className="cart-title">My Vouchers</h2>
                 </div>
                 {voucherList.length === 0 ? (

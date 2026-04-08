@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
+import { FaArrowLeft } from "react-icons/fa";
 import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
@@ -162,7 +163,8 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
         <div className="ai-mobile-header">
           {/* ... header content ... */}
           <button
-            className="ai-back-btn"
+            className="back-button"
+            style={{ marginBottom: 0, width: '36px', height: '36px' }}
             onClick={() => {
               if (showChat) {
                 setShowChat(false);
@@ -171,7 +173,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
               }
             }}
           >
-            ←
+            <FaArrowLeft />
           </button>
 
           <div className="ai-brand" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>

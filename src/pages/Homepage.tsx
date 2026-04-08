@@ -429,7 +429,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 <div className="ai-stats">
                   <div><h3>500+</h3><p>Brands</p></div>
                   <div><h3>Real-Time</h3><p>Offers</p></div>
-                  <div><h3>Max</h3><p>Cashback</p></div>
+                  <div><h3>Max</h3><p>Savings</p></div>
                 </div>
 
                 <button className="ai-main-btn" onClick={onAiClick}>

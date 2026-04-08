@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa';
 import HomeService from '../services/HomeService';
 import { useAuth } from '../context/AuthContext';
 import '../css/OfferDetailsPage.css'; 
@@ -148,8 +149,10 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
     return (
         <div className="detailed-page-wrapper">
             <div className="card-details-container">
-                <div className="back-header" onClick={() => navigate('/')}>
-                    <img src="/assets/arrow-left.png" alt="back" className="back-arrow" />
+                <div className="back-header">
+                    <button className="back-button" style={{ marginBottom: 0 }} onClick={() => navigate('/')}>
+                        <FaArrowLeft />
+                    </button>
                     <h2 className="voucher-title">{type} Details</h2>
                 </div>
 
