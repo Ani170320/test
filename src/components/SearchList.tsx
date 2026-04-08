@@ -40,8 +40,6 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
         searchPhrase: searchTerm,
         banks: [],
         cardNetworks: [],
-        lat: 0,
-        long: 0,
         user_country: "India",
         uid: uid || "Not Logged in Web User",
       };
