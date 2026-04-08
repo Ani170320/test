@@ -15,8 +15,7 @@ const Footer = () => {
 
                 <div className='lap-view mt-2'>
                     <div className='d-flex align-items-center gap-4 mb-4'>
-                        <img src="/assets/qrcode.png" alt="QR Code" className="qr-code-img" />
-                        <p className="footer-text fw-medium">Scan to download</p>
+                        <p className="footer-text fw-medium">Download the app</p>
                     </div>
 
                     <div className="app-store-group">
@@ -40,8 +39,7 @@ const Footer = () => {
                     </div>
 
                     <div className='d-flex flex-column align-items-center mb-3 mt-4'>
-                        <img src="/assets/qrcode.png" alt="QR Code" className="qr-code-img mb-2" />
-                        <p className="footer-text fw-medium">Scan to download</p>
+                        <p className="footer-text fw-medium">Download the app</p>
                     </div>
                 </div>
 

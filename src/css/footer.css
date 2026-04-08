@@ -52,7 +52,7 @@
 
 .footer-text.contact-number {
   font-weight: 600;
-  color: #2563eb;
+  color: #1D87C9;
   font-size: 15px;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .footer-link:hover {
-  color: #2563eb;
+  color: #1D87C9;
   text-decoration: none;
   transform: translateX(6px);
 }

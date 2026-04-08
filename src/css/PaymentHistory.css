@@ -99,7 +99,7 @@
 
 .history-tab.active {
   background: #eff6ff;
-  color: #2563eb;
+  color: #1D87C9;
 }
 
 /* BODY */
@@ -131,7 +131,7 @@
 }
 
 .history-card.usage {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid #1D87C9;
 }
 
 .history-row {

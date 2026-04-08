@@ -163,15 +163,15 @@
 /* BEST PLAN */
 
 .best-plan {
-  border: 2px solid #2563eb;
+  border: 2px solid #1D87C9;
   transform: scale(1.05);
-  box-shadow: 0 25px 60px -15px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 25px 60px -15px rgba(29, 135, 201, 0.2);
   z-index: 2;
 }
 
 .best-plan:hover {
   transform: scale(1.06) translateY(-8px);
-  box-shadow: 0 32px 70px -15px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 32px 70px -15px rgba(29, 135, 201, 0.3);
 }
 
 .best-badge {
@@ -179,14 +179,14 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #2563eb;
+  background: #1D87C9;
   color: white;
   padding: 6px 18px;
   border-radius: 30px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 10px rgba(29, 135, 201, 0.3);
   text-transform: uppercase;
 }
 
@@ -211,7 +211,7 @@
 .plan-price {
   font-size: 36px;
   font-weight: 900;
-  color: #2563eb;
+  color: #1D87C9;
   letter-spacing: -0.03em;
 }
 
@@ -272,19 +272,19 @@
   padding: 14px;
   border: none;
   border-radius: 12px;
-  background: #2563eb;
+  background: #1D87C9;
   color: white;
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(29, 135, 201, 0.2);
 }
 
 .plan-btn:hover {
   background-color: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(29, 135, 201, 0.3);
 }
 
 .plan-btn:active {

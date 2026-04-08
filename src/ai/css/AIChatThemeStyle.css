@@ -1,8 +1,8 @@
 :root {
-  --theme-chat-primary-color: #2563eb;
+  --theme-chat-primary-color: #1D87C9;
   --theme-chat-screen-bgcolor: #f8fafc;
   --theme-chat-bgcolor: #ffffff;
-  --theme-chat-user-message-bgcolor: #2563eb;
+  --theme-chat-user-message-bgcolor: #1D87C9;
   --theme-chat-system-message-bgcolor: #f8fafc;
   --theme-chat-user-message-color: #ffffff;
   --theme-chat-system-message-color: #334155;

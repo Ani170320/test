@@ -167,7 +167,7 @@
 }
 
 .voucher-item-card:hover {
-    border-color: #004a7f;
+    border-color: #1D87C9;
     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
@@ -209,7 +209,7 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: #004a7f;
+    background: #1D87C9;
     color: #ffffff;
     height: 52px;
     border-radius: 12px;
@@ -313,7 +313,7 @@
 }
 
 .step-link {
-    color: #004a7f;
+    color: #1D87C9;
     text-decoration: underline;
 }
 

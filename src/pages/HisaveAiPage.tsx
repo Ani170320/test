@@ -12,7 +12,7 @@ import "../ai/css/AIChatStyle.css";
 const HiSaveAILogo = () => (
   <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="ai-logo-svg">
     <circle cx="50" cy="50" r="48" fill="white" stroke="#E2E8F0" strokeWidth="2.5" />
-    <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#F97316" textAnchor="middle">Hi</text>
+    <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#E25821" textAnchor="middle">Hi</text>
     <path d="M 72 16 Q 72 28 84 32 Q 72 36 72 48 Q 72 36 60 32 Q 72 28 72 16" fill="url(#starGrad)"/>
     <path d="M 22 70 Q 22 54 36 54 L 64 54 Q 78 54 78 70 L 78 98 L 22 98 Z" fill="white" stroke="#CBD5E1" strokeWidth="3" />
     <circle cx="38" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5"/>
@@ -21,8 +21,8 @@ const HiSaveAILogo = () => (
     <circle cx="62" cy="74" r="4" fill="black"/>
     <defs>
       <linearGradient id="starGrad" x1="60" y1="16" x2="84" y2="48">
-        <stop offset="0%" stopColor="#F97316" />
-        <stop offset="100%" stopColor="#3B82F6" />
+        <stop offset="0%" stopColor="#E25821" />
+        <stop offset="100%" stopColor="#1D87C9" />
       </linearGradient>
     </defs>
   </svg>
@@ -232,12 +232,11 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                 </div>
                 
                 <div className="ai-loss-header">
-                  <div className="loss-label">YOU ARE MISSING</div>
-                  <div className="loss-amount v2-small">Up to ₹500 cashback</div>
+                  <div className="loss-amount v2-small">You lose Rs 5000 & more per month</div>
                 </div>
 
                 <div className="ai-roi-badge v2">
-                  <span>Upgrade for just</span> <strong>₹129/mo</strong>
+                  <span>Upgrade for just</span> <strong>Rs 129/ month</strong>
                 </div>
 
                 <div className="ai-value-highlights v2">

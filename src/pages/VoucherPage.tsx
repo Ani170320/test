@@ -52,7 +52,7 @@ const VoucherPage = () => {
       {/* <Header /> */}
       {isLoading ? (
         <div className="loading-overlay">
-            <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
+            <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
         </div>
       ) : (
         <div className="Voucher-page">

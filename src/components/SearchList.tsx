@@ -33,23 +33,15 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
 
   const fetchOffers = async () => {
     try {
-      // Get current location from the browser
-      setLoading(true)
-      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, {
-          enableHighAccuracy: true,
-          timeout: 10000,
-        });
-      });
-  
-      const { latitude, longitude } = position.coords;
-  
+      setLoading(true);
+      setError('');
+
       const search_payload: any = {
         searchPhrase: searchTerm,
         banks: [],
         cardNetworks: [],
-        lat: latitude,
-        long: longitude,
+        lat: 0,
+        long: 0,
         user_country: "India",
         uid: uid || "Not Logged in Web User",
       };
@@ -60,11 +52,11 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
   
       const search_data = await HomeService.searchOffers(search_payload);
       setOffers(search_data);
-      setLoading(false)
+      setLoading(false);
     } catch (error) {
-      console.error('Error fetching offers or getting location:', error);
+      console.error('Error fetching offers:', error);
       setError('Failed to fetch offers. Please try again.');
-      setLoading(false)
+      setLoading(false);
     }
   };
   
@@ -85,7 +77,7 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
       </div>
       {isLoading ? (
         <div className="loading-overlay">
-            <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
+            <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
         </div> ) : (    
         <div className="row g-4 mt-2">
           

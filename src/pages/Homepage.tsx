@@ -645,7 +645,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           ) : (
             <div className="loading-container py-5 mt-5">
               <div className="d-flex justify-content-center">
-                <Oval visible={true} height="60" width="60" color="#004A7F" ariaLabel="oval-loading" />
+                <Oval visible={true} height="60" width="60" color="#1D87C9" ariaLabel="oval-loading" />
               </div>
             </div>
           )}

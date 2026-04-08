@@ -1094,7 +1094,7 @@
 }
 
 .flash-badge-icon {
-  background: #2563eb;
+  background: #1D87C9;
   /* Blue CK brand icon */
   color: white;
   padding: 2px 6px;
@@ -1228,7 +1228,7 @@
   position: absolute;
   top: 14px;
   left: 14px;
-  background: #2563eb;
+  background: #1D87C9;
   color: white;
   font-size: 10px;
   font-weight: 800;
@@ -1236,7 +1236,7 @@
   border-radius: 12px;
   text-transform: uppercase;
   z-index: 2;
-  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 4px rgba(29, 135, 201, 0.3);
 }
 
 .modern-badge-right {
@@ -1326,7 +1326,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 700;
-  color: #2563eb;
+  color: #1D87C9;
   margin-bottom: 12px;
 }
 

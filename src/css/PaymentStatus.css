@@ -6,7 +6,7 @@
   --status-bg-warning: #ffffff;
   --status-bg-pending: #ffffff;
   
-  --brand-blue: #2563eb;
+  --brand-blue: #1D87C9;
   --success-green: #10b981;
   --error-red: #ef4444;
   --warning-orange: #f59e0b;
@@ -283,13 +283,13 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 10px 15px -3px rgba(29, 135, 201, 0.2);
 }
 
 .primary-action-btn:hover {
   background: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 15px 20px -3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 15px 20px -3px rgba(29, 135, 201, 0.3);
 }
 
 .secondary-action-btn {

@@ -62,7 +62,7 @@
 .ac-back {
   background: none;
   border: none;
-  color: #2563eb;
+  color: #1D87C9;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -111,13 +111,13 @@
 }
 
 .ac-tab:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #1D87C9;
+  color: #1D87C9;
 }
 
 .ac-tab.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #1D87C9;
+  border-color: #1D87C9;
   color: #fff;
 }
 
@@ -129,8 +129,8 @@
 }
 
 .ac-tab:not(.active) .ac-badge {
-  background: #2563eb15;
-  color: #2563eb;
+  background: #1D87C915;
+  color: #1D87C9;
 }
 
 /* ── CARDS GRID ── */
@@ -149,7 +149,7 @@
   padding: 22px;
   position: relative;
   color: white;
-  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 8px 28px rgba(29, 135, 201, 0.2);
   transition: transform 0.2s;
   overflow: hidden;
   min-height: 180px;
@@ -254,7 +254,7 @@
   padding: 60px 40px;
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 4px 20px rgba(29, 135, 201, 0.08);
 }
 
 .ac-empty-icon {
@@ -276,7 +276,7 @@
 
 .ac-add-first-btn {
   padding: 12px 28px;
-  background: #2563eb;
+  background: #1D87C9;
   color: white;
   border: none;
   border-radius: 10px;
@@ -301,7 +301,7 @@
   background: #fff;
   border-radius: 20px;
   padding: 32px;
-  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 8px 28px rgba(29, 135, 201, 0.1);
   max-width: 560px;
 }
 
@@ -338,9 +338,9 @@
 }
 
 .ac-type-btn.active {
-  border-color: #2563eb;
+  border-color: #1D87C9;
   background: #eff6ff;
-  color: #2563eb;
+  color: #1D87C9;
   font-weight: 600;
 }
 
@@ -361,7 +361,7 @@
 
 .ac-select:focus,
 .ac-input:focus {
-  border-color: #2563eb;
+  border-color: #1D87C9;
 }
 
 .ac-network-grid {
@@ -383,7 +383,7 @@
 }
 
 .ac-network-btn:hover {
-  border-color: #2563eb;
+  border-color: #1D87C9;
 }
 
 .ac-network-btn.active {
@@ -396,7 +396,7 @@
   padding: 14px;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #1D87C9, #1d4ed8);
   color: white;
   font-size: 16px;
   font-weight: 700;
@@ -405,7 +405,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 20px rgba(29, 135, 201, 0.35);
   transition: transform 0.2s;
 }
 
@@ -431,8 +431,8 @@
 .ac-spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid rgba(37, 99, 235, 0.2);
-  border-top-color: #2563eb;
+  border: 3px solid rgba(29, 135, 201, 0.2);
+  border-top-color: #1D87C9;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

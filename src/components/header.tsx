@@ -10,7 +10,7 @@ import { useSearch } from '../context/SearchContext';
 const HiSaveAILogo = () => (
   <svg width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="ai-logo-svg">
     <circle cx="50" cy="50" r="48" fill="white" stroke="#E2E8F0" strokeWidth="2.5" />
-    <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#F97316" textAnchor="middle">Hi</text>
+    <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#E25821" textAnchor="middle">Hi</text>
     
     <path d="M 72 16 Q 72 28 84 32 Q 72 36 72 48 Q 72 36 60 32 Q 72 28 72 16" fill="url(#starGrad)"/>
     
@@ -24,8 +24,8 @@ const HiSaveAILogo = () => (
 
     <defs>
       <linearGradient id="starGrad" x1="60" y1="16" x2="84" y2="48">
-        <stop offset="0%" stopColor="#F97316" />
-        <stop offset="100%" stopColor="#3B82F6" />
+        <stop offset="0%" stopColor="#E25821" />
+        <stop offset="100%" stopColor="#1D87C9" />
       </linearGradient>
     </defs>
   </svg>
@@ -89,7 +89,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
         <div>
         {isLoading ? (
             <div className="loading-overlay">
-                <Oval visible={true} height="80" width="80" color="#3b82f6" />
+                <Oval visible={true} height="80" width="80" color="#1D87C9" />
             </div>
         ) : (
         <div>
@@ -133,7 +133,25 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <img src="/assets/android.png" alt="android" className="android-icon m-2" />
                         <span className="header-text">Get The App</span>
                         {showImage && (
-                            <img src="/assets/get-app.png" alt="Download App" className="get-app-img w-28" />
+                          <div className="get-app-dropdown">
+                            <div className="get-app-content">
+                              <div className="get-app-left">
+                                <h3 className="get-app-title">Experience the full power of HiSAVE AI</h3>
+                                <p className="get-app-subtitle">Download the app for exclusive card deals and real-time alerts.</p>
+                                <div className="get-app-links">
+                                  <a href="https://play.google.com/store/apps/details?id=com.hisave.hisaveapp" target="_blank" rel="noopener noreferrer">
+                                    <img src="/assets/playstore.png" alt="Google Play" className="app-link-img" />
+                                  </a>
+                                  <a href="https://apps.apple.com/in/app/hisave/id6448925267" target="_blank" rel="noopener noreferrer">
+                                    <img src="/assets/appstore.png" alt="App Store" className="app-link-img" />
+                                  </a>
+                                </div>
+                              </div>
+                              <div className="get-app-right">
+                                <img src="/assets/iphone_mockup.png" alt="HiSAVE App" className="phone-mockup" />
+                              </div>
+                            </div>
+                          </div>
                         )}
                     </div>
                 

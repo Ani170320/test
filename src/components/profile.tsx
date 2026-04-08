@@ -118,7 +118,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         <div className="profile-modal-overlay">
             {isLoading ? (
                 <div className="loading-overlay">
-                    <Oval visible={true} height="80" width="80" color="#3b82f6" ariaLabel="oval-loading" />
+                    <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" />
                 </div>
             ) : (
                 <div className="profile-modal expanded-dashboard shadow-lg">
