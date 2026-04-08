@@ -54,7 +54,7 @@ html, body, #root {
 
 /* GLOBAL HEADER OFFSET */
 .content-offset {
-  margin-top: 92px;
+  padding-top: 92px;
 }
 
 .content-wrapper {
@@ -63,6 +63,6 @@ html, body, #root {
 
 @media screen and (max-width: 768px) {
   .content-offset {
-    margin-top: 145px; 
+    padding-top: 145px; 
   }
 }
