@@ -64,35 +64,37 @@ const Layout = () => {
         />
       )}
 
-      <Routes>
-        <Route path="/" element={
-           <Home 
-             onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
-             onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
-           />
-        } />
-        <Route path="/voucher" element={<VoucherPage />} />
-        <Route
-          path="/offer-details/:offerId"
-          element={<CardDetails onLoginClick={() => setShowLogin(true)} />}
-        />
-         <Route
-          path="/hisave-ai/*"
-          element={
-            <HisaveAiPage
-              onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
-              onPromptAuth={() => setShowLoginPrompt(true)}
-            />
-          }
-        />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-conditions" element={<TermsConditions />} />
-        <Route path="/about-us" element={<AboutUs />} />
-        <Route path="/refund-policy" element={<RefundPolicy />} />
-        <Route path="/payment-status" element={<PaymentStatus />} />
-        <Route path="/add-card" element={<AddCardPage />} />
-      </Routes>
+      <div className={!hideLayout ? "content-offset" : ""}>
+        <Routes>
+          <Route path="/" element={
+             <Home 
+               onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
+               onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
+             />
+          } />
+          <Route path="/voucher" element={<VoucherPage />} />
+          <Route
+            path="/offer-details/:offerId"
+            element={<CardDetails onLoginClick={() => setShowLogin(true)} />}
+          />
+           <Route
+            path="/hisave-ai/*"
+            element={
+              <HisaveAiPage
+                onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
+                onPromptAuth={() => setShowLoginPrompt(true)}
+              />
+            }
+          />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-conditions" element={<TermsConditions />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/payment-status" element={<PaymentStatus />} />
+          <Route path="/add-card" element={<AddCardPage />} />
+        </Routes>
+      </div>
 
       {!hideLayout && <Footer />}
         <MyCardsPopup

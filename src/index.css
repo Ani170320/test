@@ -52,3 +52,18 @@ html, body, #root {
 /* GLOBAL BRAND COLORS */
 .brand-orange { color: #F97316 !important; }
 .brand-blue { color: #004A7F !important; }
+
+/* GLOBAL HEADER OFFSET */
+.content-offset {
+  margin-top: 92px;
+}
+
+.content-wrapper {
+  padding: 0 20px;
+}
+
+@media screen and (max-width: 768px) {
+  .content-offset {
+    margin-top: 145px; 
+  }
+}

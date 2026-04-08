@@ -3,6 +3,10 @@
 }
 
 .header-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
     width: 100%;
     height: 92px;
     justify-content: space-between;
@@ -10,6 +14,7 @@
     background: #FFFFFF;
     align-items: center;
     gap: 15px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
 .logo-section {
@@ -96,7 +101,14 @@
 /* HEADER MOBILE */
 
 .mob-header-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
     display: none;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
 .search-icon {
