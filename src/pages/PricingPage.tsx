@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 import "../css/PricingPage.css";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
@@ -35,17 +36,16 @@ const PricingPage: React.FC = () => {
       // 2. Create Decentro Payment Link
       // Convention: reference_id must be at least 5 chars for Decentro.
 
-      const timestamp = Date.now().toString().slice(-6); // Last 6 digits of timestamp
-      const reference_id = `HS_${subscr_id}_${timestamp}`.substring(0, 25);
+      const reference_id = `hisave_${subscr_id}`;
 
       const body = {
         amount: amount,
-        expiry_time: 30, // as requested
+        expiry_time: 1, // as requested (20 seconds)
         purpose_message: "HiSAVE subscription",
-        mobileNumber: user?.phone_number || "9876543210",
-        customer_email: user?.email || "test@test.com",
-        customer_mobile: user?.phone_number || "9876543210",
-        customer_name: user?.name || "HiSAVE User",
+        mobileNumber: user?.phone_number || "",
+        customer_email: user?.email || "",
+        customer_mobile: user?.phone_number || "",
+        customer_name: user?.name || "",
         reference_id: reference_id,
         uid: uid,
         redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}`
@@ -138,7 +138,7 @@ const PricingPage: React.FC = () => {
         className="back-button"
         onClick={() => navigate(-1)}
       >
-        ← Back
+        <FaArrowLeft />
       </button>
 
       <div className="pricing-header">

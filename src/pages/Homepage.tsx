@@ -36,7 +36,7 @@ interface HomepageOffer {
   summary?: string;
   [key: string]: any;
 }
-
+  
 const FlashNextArrow = (props: CustomArrowProps) => {
   const { className, onClick } = props;
   return (

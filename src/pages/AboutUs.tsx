@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "../css/Aboutus.css";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 
 const AboutUs: React.FC = () => {
   const navigate = useNavigate();
@@ -9,10 +10,10 @@ const AboutUs: React.FC = () => {
   }, []);
   return (
     <div className="about-layout">
-       <button className="back-button" onClick={() => navigate("/")}>
-        ←
-      </button>
       <div className="about-card">
+        <button className="back-button" onClick={() => navigate("/")}>
+          <FaArrowLeft />
+        </button>
 
         <section className="fade-section">
           <h1>About <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span></h1>

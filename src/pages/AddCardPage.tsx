@@ -5,7 +5,7 @@ import { useUserCards } from "../context/UserCardContext";
 
 const AddCardPage: React.FC = () => {
   const { uid } = useAuth();
-  const { cards, banks, cardList, addCard, fetchCards } = useUserCards();
+  const { cards, banks, cardList, addCard, deleteCard, fetchCards } = useUserCards();
 
   const [activeTab, setActiveTab] = useState("add");
   const [cardType, setCardType] = useState("credit");
@@ -131,6 +131,18 @@ const AddCardPage: React.FC = () => {
                             <div className="ac-card-value">{card.pmtType}</div>
                          </div>
                       </div>
+                      <button 
+                        className="ac-delete-btn" 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (window.confirm(`Are you sure you want to delete ${card.cardName}?`)) {
+                            deleteCard(card);
+                          }
+                        }}
+                        title="Delete Card"
+                      >
+                        🗑️
+                      </button>
                     </div>
                   </div>
                 ))}

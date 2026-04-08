@@ -1,7 +1,7 @@
-
 import "../css/Terms.css";
 import { useNavigate } from "react-router-dom";
 import React, { useEffect } from "react";
+import { FaArrowLeft } from "react-icons/fa";
 
 const TermsConditions: React.FC = () => {
   let navigate = useNavigate();
@@ -10,10 +10,10 @@ const TermsConditions: React.FC = () => {
 }, []);
   return (
     <div className="terms-layout">
-       <button className="back-button" onClick={() => navigate("/")}>
-        ←
-      </button>
       <div className="terms-content">
+        <button className="back-button" onClick={() => navigate("/")}>
+          <FaArrowLeft />
+        </button>
 
         <h1>Terms & Conditions</h1>
         <p><strong>Valid from 24th Dec 2024</strong></p>

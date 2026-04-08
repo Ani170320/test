@@ -22,7 +22,7 @@ body {
 
 .about-layout {
   width: 100%;
-  padding: 60px 80px;
+  padding: 120px 80px 60px;
 }
 
 /* ================= CONTENT AREA ================= */
@@ -90,7 +90,7 @@ body {
 @media (max-width: 768px) {
 
   .about-layout {
-    padding: 40px 25px;
+    padding: 100px 25px 40px;
   }
 
   .about-card h1 {
@@ -103,17 +103,17 @@ body {
 
 }
 .back-button {
-  background: white;
+  background: transparent;
   border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 0;
+  font-size: 24px;
+  color: #0f2e6e;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  margin: 40px 0 20px 40px;
+  box-shadow: none;
+  margin: 0 0 20px 0;
 }
 
 .back-button:hover {
-  background: #f3f4f6;
+  color: #1b4fd8;
 }

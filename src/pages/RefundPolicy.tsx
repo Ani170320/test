@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "../css/refund-policy.css";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 
 const RefundPolicy: React.FC = () => {
   let navigate = useNavigate();
@@ -9,11 +10,11 @@ const RefundPolicy: React.FC = () => {
   }, []);
   return (
     <div className="policy-layout">
- <button className="back-button" onClick={() => navigate("/")}>
-        ←
-      </button>
       <main className="policy-main">
         <div className="policy-card">
+          <button className="back-button" onClick={() => navigate("/")}>
+            <FaArrowLeft />
+          </button>
 
           <h1>Refund & Cancellation Policy</h1>
 

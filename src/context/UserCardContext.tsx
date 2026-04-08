@@ -135,8 +135,9 @@ export const UserCardProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       let payload = {
         uid: uid,
+        user_pmt_id: card.id, // Explicitly send the ID
         paymentMethod: {
-          pmtType: card.pmtType.replace(" card", ""),
+          pmtType: card.pmtType, // Keep the full type (e.g. "credit card")
           network: card.network,
           cardName: card.cardName,
           bankName: card.bankName,

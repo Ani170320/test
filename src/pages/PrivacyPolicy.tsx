@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "../css/Privacy.css";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 
 const PrivacyPolicy: React.FC = () => {
   let navigate = useNavigate();
@@ -10,10 +11,10 @@ const PrivacyPolicy: React.FC = () => {
   
   return (
     <div className="privacy-layout">
-       <button className="back-button" onClick={() => navigate("/")}>
-        ←
-      </button>
       <div className="privacy-content">
+        <button className="back-button" onClick={() => navigate("/")}>
+          <FaArrowLeft />
+        </button>
 
         <h1>Privacy Statement</h1>
         <p><strong>Prepared for Public Disclosure</strong></p>
