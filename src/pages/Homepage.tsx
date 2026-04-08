@@ -370,11 +370,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     }
   };
 
-  const scrollToTrending = () => {
-    if (trendingRef.current) {
-      trendingRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+
 
 
   // Now it's safe to use these in carousel_settings
@@ -436,7 +432,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>Max</h3><p>Cashback</p></div>
                 </div>
 
-                <button className="ai-main-btn" onClick={scrollToTrending}>
+                <button className="ai-main-btn" onClick={onAiClick}>
                   Explore Offers →
                 </button>
               </div>
@@ -521,9 +517,9 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       ) : (
         <>
           {/* Always show categories instantly - either skeleton or slider */}
-          <div className="category-section-wrapper" onWheel={handleWheel}>
+          <div className="category-section-wrapper">
             {categories.length > 0 ? (
-              <Slider ref={sliderRef} key={`slider-${categories.map(c => c.name).join('-')}`} {...settings}>
+              <Slider ref={sliderRef} {...settings}>
                 {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
                   <div key={index} className="flex-shrink-0">
                     <div className="flex flex-col items-center category-carousel">

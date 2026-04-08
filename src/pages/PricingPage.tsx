@@ -38,14 +38,17 @@ const PricingPage: React.FC = () => {
 
       const reference_id = `hisave_${subscr_id}`;
 
+      // Fetch fresh user data to ensure customer details are correct for Decentro
+      const freshUser = await HomeService.getUser({ uid });
+
       const body = {
         amount: amount,
-        expiry_time: 1, // as requested (20 seconds)
+        expiry_time: 3, 
         purpose_message: "HiSAVE subscription",
-        mobileNumber: user?.phone_number || "",
-        customer_email: user?.email || "",
-        customer_mobile: user?.phone_number || "",
-        customer_name: user?.name || "",
+        mobileNumber: freshUser?.phone_number || freshUser?.phone || user?.phone_number || "",
+        customer_email: freshUser?.email || user?.email || "",
+        customer_mobile: freshUser?.phone_number || freshUser?.phone || user?.phone_number || "",
+        customer_name: freshUser?.name || freshUser?.user_name || user?.name || "",
         reference_id: reference_id,
         uid: uid,
         redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}`

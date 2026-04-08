@@ -31,7 +31,7 @@ const PaymentStatus: React.FC = () => {
 
     let isMounted = true;
     let count = 0;
-    const MAX_RETRIES = 20; // Pool for about 60 seconds (20 * 3s)
+    const MAX_RETRIES = 20; 
 
     const pollStatus = async () => {
       try {

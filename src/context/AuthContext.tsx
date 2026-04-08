@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       localStorage.setItem('uid', id);
     } else {
       localStorage.removeItem('uid');
-      localStorage.removeItem('user'); // Clear user data as well
+      localStorage.removeItem('user'); 
     }
   };
 

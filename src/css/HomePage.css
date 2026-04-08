@@ -26,6 +26,9 @@
   margin-top: 8px;
   margin-bottom: 8px;
   position: relative;
+  z-index: 50; /* Ensure it stays above content during scroll */
+  min-height: 140px; /* Prevent layout collapse during re-renders */
+  overflow: hidden;
 }
 
 /* Left / Right nav arrows for category slider */
