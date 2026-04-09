@@ -762,22 +762,24 @@
   }
 
   .ai-container {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px; /* Reduced gap */
+    flex-direction: row;
+    padding: 0;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .ai-text-block {
-    width: 100%;
-    align-items: center;
-    text-align: center;
+    width: 60%;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .ai-stats {
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
-    gap: 15px; /* Tighter stats */
-    margin-bottom: 8px;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
   .ai-stats span {
@@ -802,27 +804,29 @@
   }
 
   .ai-heading {
-    font-size: 20px; /* Smaller heading */
-    margin-bottom: 4px;
+    font-size: 18px;
+    margin-bottom: 6px;
+    opacity: 1 !important;
   }
 
   .ai-subtext {
-    font-size: 11px;
-    margin-bottom: 12px;
+    font-size: 10px;
+    margin-bottom: 10px;
+    opacity: 1 !important;
   }
 
   .ai-img-col {
-    width: 100%;
+    width: 35%;
+    display: flex;
     justify-content: center;
-    margin-top: -10px; /* Pull image up slightly */
+    margin-top: 0;
+    transform: none;
   }
 
   .ai-image {
-    max-width: 160px; /* Smaller image */
+    max-width: 100%;
     height: auto;
-    object-position: center;
-    transform: none;
-    animation: none;
+    object-fit: contain;
   }
 
   /* Flash Deals Rectangular for Mobile */
@@ -1670,30 +1674,43 @@
 }
 
 /* mobile view */
-@media screen and (max-width: 425px) {
+@media screen and (max-width: 768px) {
+  .custom-card-wrapper {
+    flex-direction: row !important;
+    height: 120px !important;
+    margin-bottom: 8px;
+  }
+
   .offer-image {
-    margin: 8px;
-    border-radius: 10px;
-    width: 40%;
-    height: 151px;
+    margin: 6px !important;
+    border-radius: 8px !important;
+    width: 30% !important;
+    height: 108px !important;
+  }
+
+  .text-style {
+    width: 70% !important;
+    padding: 12px 12px 12px 4px !important;
   }
 
   .offer-title {
-    font-size: 16px;
+    font-size: 14px !important;
+    margin-bottom: 4px !important;
   }
 
   .offer-text {
-    font-size: 12px;
-    letter-spacing: -0.3px;
-    line-height: 15px;
+    font-size: 11px !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    line-height: 1.3 !important;
   }
 
   .source-image {
-    width: 40px;
-    height: 37px;
-    border-radius: 10px;
-    margin-top: 3px;
-    margin-left: 3px;
+    width: 32px !important;
+    height: 30px !important;
+    border-radius: 6px !important;
+    margin-top: 3px !important;
+    margin-left: 3px !important;
   }
 }
 

@@ -204,11 +204,15 @@
 
 @media screen and (max-width: 768px) {
     .lap-tab.header-section {
+        display: flex !important;
         flex-wrap: wrap !important;
         height: auto !important;
-        padding: 8px 12px !important;
-        gap: 8px !important;
+        padding: 10px 16px 12px !important;
+        gap: 8px 0px !important;
         justify-content: space-between !important;
+        align-items: center !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
     }
 
     .mob {
@@ -216,66 +220,118 @@
     }
 
     .lap-tab .logo-section {
-        width: auto !important;
-        height: 40px !important;
+        width: 110px !important;
+        height: 38px !important;
+        order: 1 !important;
+        flex-shrink: 0 !important;
     }
 
     .lap-tab .header-logo {
-        height: 30px !important;
+        height: 28px !important;
+        width: auto !important;
     }
 
     .lap-tab .logo-text {
-        display: none; /* Hide tagline on mobile to save space */
+        display: none;
+    }
+
+    .lap-tab .my-cards-btn {
+        order: 2 !important;
+        padding: 5px 12px !important;
+        font-size: 11px !important;
+        border-radius: 12px !important;
+        height: 32px !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-width: 1.2px !important;
+    }
+
+    .lap-tab .right-section {
+        order: 3 !important;
+        gap: 12px !important;
+        flex: unset !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
     }
 
     .lap-tab .mob-search-section-1 {
         order: 4 !important;
         width: 100% !important;
         height: 44px !important;
-        margin-top: 2px !important;
+        margin-top: 8px !important;
+        display: flex !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        padding: 0 12px !important;
     }
 
-    .lap-tab .right-section {
-        gap: 6px !important;
-        flex: unset !important;
-        width: auto !important;
+    .lap-tab .search-bar {
+        font-size: 14px !important;
     }
 
-    .lap-tab .my-cards-btn {
-        padding: 5px 8px !important;
-        font-size: 11px !important;
-        border-radius: 12px !important;
+    .lap-tab .ai-logo-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 2px !important;
     }
 
     .lap-tab .ai-btn {
-        width: 34px !important;
-        height: 34px !important;
+        width: 32px !important;
+        height: 32px !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.08) !important;
     }
 
     .lap-tab .ai-logo-svg {
-        width: 24px !important;
-        height: 24px !important;
+        width: 20px !important;
+        height: 20px !important;
     }
 
     .lap-tab .logo-text-ai {
         font-size: 8px !important;
-        margin-top: 2px !important;
+        margin-top: 0 !important;
+        font-weight: 800 !important;
+        color: #1D87C9 !important;
+    }
+
+    .lap-tab .login-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        position: relative !important;
     }
 
     .lap-tab .login-section {
-        padding: 4px 10px !important;
-        height: 30px !important;
-        display: flex;
-        align-items: center;
-        border-radius: 20px !important;
+        padding: 0 10px !important;
+        height: 32px !important;
+        display: flex !important;
+        align-items: center !important;
+        border-radius: 16px !important;
+        background: #1D87C9 !important;
+        box-shadow: 0 2px 5px rgba(29, 135, 201, 0.2) !important;
     }
 
     .lap-tab .login-text {
         font-size: 11px !important;
+        color: white !important;
+        font-weight: 700 !important;
+        text-transform: capitalize !important;
     }
 
     .lap-tab .getapp-section {
         display: none !important;
+    }
+
+    .lap-tab .header-credits-pill {
+        top: -6px !important;
+        right: -6px !important;
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+        border-radius: 8px !important;
     }
 }
 

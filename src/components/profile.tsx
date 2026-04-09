@@ -118,7 +118,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         <div className="profile-modal-overlay">
             {isLoading ? (
                 <div className="loading-overlay">
-                    <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" />
+                    <Oval visible={true} height="60" width="60" color="#1D87C9" ariaLabel="oval-loading" />
                 </div>
             ) : (
                 <div className="profile-modal expanded-dashboard shadow-lg">
@@ -131,7 +131,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
 
                     <div className="modal-body custom-scrollbar pt-2">
                         {/* 🚀 TOP: Credits Hero Column */}
-                        <div className="dashboard-top-section mb-3">
+                        <div className="dashboard-top-section mb-2">
                             {currentCredits < 5 ? (
                                 <div className="warning-alert">
                                     <span className="warning-icon">⚠️</span>
@@ -151,7 +151,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                         </div>
 
                         {/* 📋 MIDDLE: Active Plan Info */}
-                        <div className="dashboard-card plan-info mb-3">
+                        <div className="dashboard-card plan-info mb-2">
                             <span className="section-subtitle">Active Plan</span>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className="plan-name-display mt-1">{activePlanName}</h4>

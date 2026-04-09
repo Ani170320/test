@@ -311,6 +311,14 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   };
 
   const searchCategory = (categoryName: string) => {
+    if (['Visa', 'Mastercard', 'Rupay'].includes(categoryName)) {
+      if (onAiClick) {
+        onAiClick();
+      } else {
+        navigate('/hisave-ai');
+      }
+      return;
+    }
     setSearchTerm(categoryName);
     setShowSearchResults(true);
   };

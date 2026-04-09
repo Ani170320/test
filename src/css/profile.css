@@ -4,7 +4,7 @@
 
 /* --- 🚪 MODAL ANIMATIONS --- */
 @keyframes modalEntry {
-    0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+    0% { opacity: 0; transform: scale(0.92) translateY(-40px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
@@ -36,11 +36,11 @@
 }
 
 .expanded-dashboard {
-    width: 90%;
-    max-width: 850px;
-    max-height: 90vh; /* Optimized Height */
+    width: 95%;
+    max-width: 950px;
+    max-height: 95vh;
     background: #ffffff;
-    border-radius: 24px;
+    border-radius: 28px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -49,7 +49,7 @@
 }
 
 .modal-header {
-    padding: 16px 32px 8px; /* Tighter Header */
+    padding: 20px 32px 10px;
     background: #ffffff;
     display: flex;
     align-items: center;
@@ -86,7 +86,7 @@
 }
 
 .modal-body {
-    padding: 24px 32px; /* Reduced Padding */
+    padding: 20px 40px 30px;
     overflow-y: auto;
 }
 
@@ -102,10 +102,10 @@
 
 .dashboard-top-section {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .warning-alert {
@@ -153,7 +153,7 @@
     cursor: pointer;
     transition: all 0.25s ease;
     box-shadow: 0 4px 6px -1px rgba(0, 74, 127, 0.2);
-    margin: 12px 12px 0 0; /* Add margin for spacing */
+    margin-right: 15px;
 }
 
 .recharge-btn-saas:hover {
@@ -168,7 +168,7 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 20px;
-    padding: 20px; /* Tighter Cards */
+    padding: 18px 24px;
     transition: all 0.3s ease;
 }
 
@@ -178,7 +178,7 @@
 
 .plan-info:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 25px -10px rgba(29, 135, 201, 0.2);
 }
 
 .plan-name-display {
@@ -195,16 +195,16 @@
 .status-value {
     font-weight: 800;
     color: #1D87C9;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .progress-bar-container {
     width: 100%;
-    height: 8px;
+    height: 6px;
     background: #f1f5f9;
     border-radius: 10px;
     overflow: hidden;
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 .progress-fill {
@@ -219,17 +219,17 @@
 .dashboard-card.form-section-saas {
     background: #f8fafc;
     border: 1px solid #f1f5f9;
-    padding: 20px;
+    padding: 18px 24px;
 }
 
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px; /* Balanced Gap */
+    gap: 20px;
 }
 
 .form-group {
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
 }
 
 .input-label {
@@ -253,7 +253,8 @@
 .saas-input:focus {
     outline: none;
     border-color: #1D87C9;
-    box-shadow: 0 0 0 4px rgba(0, 74, 127, 0.15);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(29, 135, 201, 0.1);
 }
 
 /* 🔘 GENDER PILLS */
@@ -294,7 +295,8 @@
 .form-footer {
     display: flex;
     justify-content: flex-end;
-    margin-top: 16px !important;
+    margin-top: 12px !important;
+    padding-right: 15px;
 }
 
 .save-btn-horizontal {
