@@ -769,41 +769,137 @@ body {
 }
 
 @media (max-width: 768px) {
+  .ai-chat-container {
+    padding: 0;
+  }
+
+  .ai-chat {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+  }
+
   .ai-mobile-header {
-    height: 110px;
-    padding: 0 16px;
+    height: 85px;
+    padding: 0 12px;
+    gap: 12px;
   }
   
+  .ai-brand {
+    position: static;
+    transform: none;
+    align-items: flex-start;
+    margin-right: auto;
+  }
+  
+  .ai-brand:hover {
+    transform: none;
+  }
+
+  .ai-logo-svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .ai-brand-text {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
   .ai-header-right {
-    gap: 8px;
+    gap: 6px;
   }
-  
-  .ai-subscription-btn {
-    padding: 6px 10px;
+
+  .ai-header-buttons-row {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .ai-view-plans-btn {
+    padding: 4px 10px;
     font-size: 11px;
-    margin-right: 0;
+    border-radius: 8px;
   }
-  
+
   .ai-credit-pill {
-    font-size: 11px;
-    padding: 4px 8px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  .ai-sub-info {
+    display: none; /* Hide subtitle on mobile to save space */
+  }
+
+  .ai-header-icons {
+    gap: 10px;
+  }
+
+  .ai-header-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .back-button {
+    width: 32px !important;
+    height: 32px !important;
   }
 
   .ai-mobile-title h2 {
-    font-size: 20px;
+    font-size: 19px;
+    padding: 0 10px;
+  }
+
+  .ai-horizontal-scroll {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .ai-mobile-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex-direction: row;
+    padding: 16px;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .ai-mobile-card img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ai-card-content {
+    align-items: flex-start;
   }
 
   .ai-chat-user-text-message,
   .ai-chat-system-text-message {
-    max-width: 90%;
+    max-width: 92%;
+    font-size: 13.5px;
+    padding: 12px 16px;
   }
 
-  .ai-mobile-card {
-    min-width: 200px;
+  .ai-chat-searchbar {
+    height: 52px;
+    padding: 0 60px 0 20px;
+    font-size: 14px;
   }
 
-  .ai-chat-searchbar-container {
-    max-width: 100%;
+  .ai-chat-search-button {
+    width: 38px;
+    height: 38px;
+    right: 8px;
+  }
+
+  .ai-usage-hint {
+    font-size: 12px;
+    margin-bottom: 10px;
   }
 }
 
