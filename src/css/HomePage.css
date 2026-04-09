@@ -16,71 +16,78 @@
 
 .category-carousel {
   gap: 8.46px;
-  padding-bottom: 10px;
+  padding: 0 10px 10px 10px;
 }
 
 /* Category section: padded, with room for arrows on both sides */
+/* Category section: Centered container with rounded corners */
 .category-section-wrapper {
-  background-color: #f3f4f6;
-  padding: 20px 56px;
-  margin-top: 8px;
-  margin-bottom: 8px;
+  background-color: transparent;
+  padding: 40px 60px;
+  margin: 24px auto;
+  width: 95%;
+  max-width: 1260px;
+  border-radius: 24px;
   position: relative;
-  z-index: 50; /* Ensure it stays above content during scroll */
-  min-height: 140px; /* Prevent layout collapse during re-renders */
-  overflow: hidden;
+  z-index: 50;
 }
 
+/* Left / Right nav arrows for category slider */
 /* Left / Right nav arrows for category slider */
 .cat-arrow {
   position: absolute;
   top: 50%;
-  transform: translateY(-60%);
-  width: 36px;
-  height: 36px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 10;
-  color: #475569;
-  font-size: 18px;
-  transition: box-shadow 0.2s ease, background 0.2s ease;
+  color: #64748b;
+  font-size: 20px;
+  transition: all 0.2s ease;
   padding: 0;
-  line-height: 1;
 }
 
 .cat-arrow:hover {
-  background: #f8fafc;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   color: #1e293b;
+  transform: translateY(-50%) scale(1.05);
 }
 
 .cat-arrow-prev {
-  left: -35px;
+  left: -45px;
 }
 
 .cat-arrow-next {
-  right: -35px;
+  right: -45px;
 }
 
 .category {
-  width: 78.93px;
-  height: 78.93px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  border: 1.41px solid #ddd;
-  padding: 14.09px;
-  background-color: white;
+  border: none;
+  padding: 18px;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  /* mimic shadow-md */
   cursor: pointer;
+  transition: transform 0.2s ease;
+  margin: 0 auto;
+}
+
+.category:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .category-text {
@@ -91,16 +98,17 @@
 .category-img {
   width: 51px;
   height: 51px;
-  object-fit: 'contain';
+  object-fit: contain;
 }
 
 .cat-txt {
-  font-family: Inter;
-  font-weight: 400;
-  font-size: 16.44px;
-  line-height: 100%;
-  letter-spacing: 0%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #475569;
   text-align: center;
+  margin-top: 12px;
+  display: block;
 }
 
 .carousel-container {
@@ -233,55 +241,31 @@
   }*/
 
 
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 768px) {
+  .category-section-wrapper {
+    padding: 24px 16px;
+    width: 100%;
+    border-radius: 0;
+    margin: 16px 0;
+    box-shadow: none;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
   .category {
-    width: 66px;
-    height: 67px;
-    gap: 7.05px;
+    width: 64px;
+    height: 64px;
+    padding: 14px;
   }
 
   .category-img {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
   }
 
   .cat-txt {
-    font-family: Inter;
-    font-weight: 400;
-    font-size: 16.44px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
-  }
-}
-
-@media screen and (max-width: 436px) {
-  .category {
-    width: 56px;
-    height: 56px;
-    gap: 10px;
-    border-radius: 55px;
-    border-width: 1px;
-    padding: 10px;
-  }
-
-  .category-img {
-    width: 42px;
-    height: 42px;
-  }
-
-  .category-text {
-    width: 50px;
-    /* height: 40px; */
-  }
-
-  .cat-txt {
-    font-family: Inter;
-    font-weight: 500;
     font-size: 12px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
+    margin-top: 8px;
   }
 }
 
