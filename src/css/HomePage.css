@@ -791,16 +791,16 @@
   }
 
   .ai-main-btn {
-    align-self: center;
-    padding: 10px 24px;
+    align-self: flex-start; /* Consistent left alignment */
+    padding: 10px 20px;
     font-size: 13px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
   }
 
   .ai-normal-text {
-    align-self: center;
+    align-self: flex-start;
     font-size: 11px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .ai-heading {
@@ -832,7 +832,25 @@
   }
   
   .card-network-highlight {
-      display: none; /* Hide middle col on small mobile to save space */
+    display: flex; /* Show logos on mobile */
+    padding: 4px 12px;
+    gap: 8px;
+    margin: 8px 0;
+    border-radius: 20px;
+    transform: scale(0.95);
+    transform-origin: left;
+  }
+  
+  .network-label {
+      font-size: 10px;
+  }
+  
+  .network-item {
+      padding: 2px 6px;
+  }
+  
+  .network-item img {
+      height: 11px;
   }
 
   .ai-image {
@@ -2001,17 +2019,4 @@
   box-shadow: 0 8px 12px rgba(0,0,0,0.15);
 }
 
-/* Responsive adjustments for mobile */
-@media screen and (max-width: 768px) {
-  .card-network-highlight {
-    padding: 8px 16px;
-    gap: 10px;
-    width: auto;
-  }
-  .network-label {
-    font-size: 11px;
-  }
-  .network-item img {
-    height: 14px;
-  }
-}
+/* Redundant media query cleanup */

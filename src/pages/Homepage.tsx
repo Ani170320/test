@@ -160,13 +160,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
     ];
   });
-  const [carouselData, setCarouselData] = useState<any[]>(() => {
-    try {
-      const cached = localStorage.getItem('homepage_carousel_data');
-      if (cached) return JSON.parse(cached);
-    } catch (e) { }
-    return [];
-  });
   const sliderRef = useRef<Slider | null>(null);
   const trendingRef = useRef<HTMLDivElement | null>(null); // ✅ Ref for scrolling
 
@@ -205,7 +198,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
   useEffect(() => {
     fetchCategory();
-    fetchCarousel();
     fetchVouchers();
 
     // Reset search results if navigating back to Home with an empty search term
@@ -242,42 +234,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     updateCountdown();
   }, [tick]);
 
-  const handleBannerClick = (offer: any) => {
-    console.log('Banner clicked, offer data:', offer);
-    if (!offer) return;
-    
-    // 1. If there's an explicit redirection link (from c_link or our previous keys)
-    const websiteUrl = offer.c_link || offer.c_redirect_link || offer.redemptionLink || offer.redemption_link;
-    if (websiteUrl) {
-      console.log('Redirecting to website:', websiteUrl);
-      window.open(websiteUrl, '_blank');
-      return;
-    }
-
-    // 2. If it's an internal offer type
-    if (offer.offerId) {
-      console.log('Navigating to offer-details:', offer.offerId);
-      navigate(`/offer-details/${offer.offerId}`);
-      return;
-    }
-
-    // 3. Falling back to search/filter if c_type is 'category' or other identifiers exist
-    const brand = offer.brand || offer.title || "";
-    const merchant = offer.merchantName || offer.source || "";
-    
-    if (brand || merchant) {
-        const query = (brand && merchant && !String(brand).includes(String(merchant)))
-            ? `${merchant} ${brand}`
-            : (brand || merchant);
-        
-        console.log('Triggering internal filter for:', query);
-        setSearchTerm(query);
-        setShowSearchResults(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-    }
-    console.warn('Banner clicked but no action identified for offer:', offer);
-  };
 
   useEffect(() => {
     const now = new Date().getTime();
@@ -350,19 +306,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     }
   };
 
-  const fetchCarousel = async () => {
-    try {
-      if (carouselData.length === 0) setLoading(true);
-      const result = await HomeService.getCarousel();
-      const validOffers = (result || []).filter((offer: any) => offer?.c_image_link);
-      setCarouselData(validOffers);
-      localStorage.setItem('homepage_carousel_data', JSON.stringify(validOffers));
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      console.error('Error fetching carousel images:', error);
-    }
-  };
 
   // ✅ REFINED PERSISTENT EXPIRY LOGIC (API Compatible)
   const fetchVouchers = async () => {
@@ -473,37 +416,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     ],
   };
 
-  // Mouse scroll support
-  const handleWheel = (e: React.WheelEvent) => {
-    if (e.deltaY > 0) {
-      sliderRef.current?.slickNext(); // Scroll down
-    } else {
-      sliderRef.current?.slickPrev(); // Scroll up
-    }
-  };
 
 
 
 
-  // Now it's safe to use these in carousel_settings
-  const carousel_settings = {
-    infinite: false,
-    slidesToShow: 2,
-    slidesToScroll: 1,
-    arrows: true,
-    nextArrow: <FlashNextArrow />,
-    prevArrow: <FlashPrevArrow />,
-    dots: true,
-    speed: 500,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-        },
-      },
-    ],
-  };
+
   const heroSettings = {
     infinite: true,
     slidesToShow: 1,
@@ -659,23 +576,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
             )}
           </div>
-
-          {/* Always show carousel once loaded */}
-          {carouselData.length > 0 && (
-            <div className="carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
-              <Slider className="carousel-banner" {...carousel_settings}>
-                {carouselData.map((offer, index) => (
-                  <div key={index} className="px-2" onClick={() => handleBannerClick(offer)} style={{ cursor: 'pointer' }}>
-                    <img
-                      src={offer.c_image_link}
-                      alt={`carousel-${index}`}
-                      className="carousel-img w-full h-auto rounded-lg object-cover"
-                    />
-                  </div>
-                ))}
-              </Slider>
-            </div>
-          )}
 
           {!isLoading ? (
             <>
