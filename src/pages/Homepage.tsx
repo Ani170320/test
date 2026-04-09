@@ -3,7 +3,7 @@ import type { CustomArrowProps } from 'react-slick';
 import { Oval } from 'react-loader-spinner';
 import HomeService from '../services/HomeService';
 import { useAuth } from '../context/AuthContext';
-import Slider from 'react-slick'; 
+import Slider from 'react-slick';
 import '../css/HomePage.css';
 
 import OfferList from '../components/OfferList';
@@ -29,20 +29,30 @@ interface HomepageOffer {
   offerImageLink: string;
   redemptionLink: string;
   expiryTime?: string;
-  isExpiring?: boolean; 
+  isExpiring?: boolean;
   sourceImageLink?: string;
   source?: string;
   title?: string;
   summary?: string;
   [key: string]: any;
 }
-  
-const FlashNextArrow = (props: CustomArrowProps) => {
-  const { className, onClick } = props;
+
+const FlashNextArrow = (props: any) => {
+  const { onClick } = props;
   return (
     <div
-      className={className}
-      style={{ display: "flex", alignItems: "center", justifyContent: "center", right: "-45px", background: "none", zIndex: 10 }}
+      style={{ 
+        display: "flex", 
+        alignItems: "center", 
+        justifyContent: "center", 
+        position: "absolute",
+        top: "50%",
+        right: "-40px", 
+        transform: "translateY(-50%)",
+        background: "none", 
+        zIndex: 10, 
+        cursor: "pointer"
+      }}
       onClick={onClick}
     >
       <FiChevronRight style={{ color: '#94a3b8', fontSize: '38px', strokeWidth: '1.2px' }} />
@@ -50,12 +60,22 @@ const FlashNextArrow = (props: CustomArrowProps) => {
   );
 };
 
-const FlashPrevArrow = (props: CustomArrowProps) => {
-  const { className, onClick } = props;
+const FlashPrevArrow = (props: any) => {
+  const { onClick } = props;
   return (
     <div
-      className={className}
-      style={{ display: "flex", alignItems: "center", justifyContent: "center", left: "-45px", background: "none", zIndex: 10 }}
+      style={{ 
+        display: "flex", 
+        alignItems: "center", 
+        justifyContent: "center", 
+        position: "absolute",
+        top: "50%",
+        left: "-40px", 
+        transform: "translateY(-50%)",
+        background: "none", 
+        zIndex: 10,
+        cursor: "pointer"
+      }}
       onClick={onClick}
     >
       <FiChevronLeft style={{ color: '#94a3b8', fontSize: '38px', strokeWidth: '1.2px' }} />
@@ -90,7 +110,7 @@ const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
   if (!allOffers || allOffers.length === 0) return { deals: [], remaining: [] };
   const todayString = new Date().toISOString().split('T')[0];
   const dateSeed = parseInt(todayString.split('-').join(''));
-  
+
   const sorted = [...allOffers].sort((a, b) => {
     const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
     const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
@@ -100,9 +120,26 @@ const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
   const deals = sorted.slice(0, 4);
   const flashIds = new Set(deals.map(o => String(o.offerId)));
   const remaining = allOffers.filter(o => !flashIds.has(String(o.offerId)));
-  
+
   return { deals, remaining };
 };
+
+const CardNetworkHighlights = () => (
+  <div className="card-network-highlight">
+    <span className="network-label">Works with:</span>
+    <div className="network-icons-wrap">
+       <div className="network-item v-float">
+          <img src="/assets/Visa_Logo.png" alt="Visa" />
+       </div>
+       <div className="network-item m-float">
+          <img src="/assets/Mastercard_Logo.png" alt="Mastercard" />
+       </div>
+       <div className="network-item r-float">
+          <img src="/assets/Rupay_Logo.png" alt="Rupay" />
+       </div>
+    </div>
+  </div>
+);
 
 const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const { user } = useAuth();
@@ -123,16 +160,16 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
     ];
   });
-  const [carouselImages, setCarouselImages] = useState<string[]>(() => {
+  const [carouselData, setCarouselData] = useState<any[]>(() => {
     try {
-      const cached = localStorage.getItem('homepage_carousel_images');
+      const cached = localStorage.getItem('homepage_carousel_data');
       if (cached) return JSON.parse(cached);
-    } catch (e) {}
+    } catch (e) { }
     return [];
   });
   const sliderRef = useRef<Slider | null>(null);
   const trendingRef = useRef<HTMLDivElement | null>(null); // ✅ Ref for scrolling
-  
+
   const [offers, setOffers] = useState<HomepageOffer[]>(() => {
     try {
       const cached = localStorage.getItem('offers_with_expiry');
@@ -141,7 +178,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         const { remaining } = getSeededFlashDeals(parsed);
         return remaining;
       }
-    } catch (e) {}
+    } catch (e) { }
     return [];
   });
 
@@ -153,7 +190,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         const { deals } = getSeededFlashDeals(parsed);
         return deals;
       }
-    } catch (e) {}
+    } catch (e) { }
     return [];
   });
   let navigate = useNavigate();
@@ -204,6 +241,43 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     };
     updateCountdown();
   }, [tick]);
+
+  const handleBannerClick = (offer: any) => {
+    console.log('Banner clicked, offer data:', offer);
+    if (!offer) return;
+    
+    // 1. If there's an explicit redirection link (from c_link or our previous keys)
+    const websiteUrl = offer.c_link || offer.c_redirect_link || offer.redemptionLink || offer.redemption_link;
+    if (websiteUrl) {
+      console.log('Redirecting to website:', websiteUrl);
+      window.open(websiteUrl, '_blank');
+      return;
+    }
+
+    // 2. If it's an internal offer type
+    if (offer.offerId) {
+      console.log('Navigating to offer-details:', offer.offerId);
+      navigate(`/offer-details/${offer.offerId}`);
+      return;
+    }
+
+    // 3. Falling back to search/filter if c_type is 'category' or other identifiers exist
+    const brand = offer.brand || offer.title || "";
+    const merchant = offer.merchantName || offer.source || "";
+    
+    if (brand || merchant) {
+        const query = (brand && merchant && !String(brand).includes(String(merchant)))
+            ? `${merchant} ${brand}`
+            : (brand || merchant);
+        
+        console.log('Triggering internal filter for:', query);
+        setSearchTerm(query);
+        setShowSearchResults(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    console.warn('Banner clicked but no action identified for offer:', offer);
+  };
 
   useEffect(() => {
     const now = new Date().getTime();
@@ -278,13 +352,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
   const fetchCarousel = async () => {
     try {
-      if (carouselImages.length === 0) setLoading(true);
+      if (carouselData.length === 0) setLoading(true);
       const result = await HomeService.getCarousel();
-      const imageLinks = result
-        ?.filter((offer: any) => offer?.c_image_link) // optional: remove if all have it
-        .map((offer: any) => offer.c_image_link);
-      setCarouselImages(imageLinks);
-      localStorage.setItem('homepage_carousel_images', JSON.stringify(imageLinks));
+      const validOffers = (result || []).filter((offer: any) => offer?.c_image_link);
+      setCarouselData(validOffers);
+      localStorage.setItem('homepage_carousel_data', JSON.stringify(validOffers));
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -418,12 +490,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     infinite: false,
     slidesToShow: 2,
     slidesToScroll: 1,
-    arrows: true, // Enable default arrows
+    arrows: true,
+    nextArrow: <FlashNextArrow />,
+    prevArrow: <FlashPrevArrow />,
     dots: true,
-    // focusOnSelect: true,
     speed: 500,
-    // draggable: true,
-    // swipeToSlide: true,
     responsive: [
       {
         breakpoint: 768,
@@ -453,13 +524,13 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         <Slider className="hero-slider" {...heroSettings}>
 
           {/* 🔵 SLIDE 1 */}
-          <div className="ai-splash">
+          <div className="ai-splash ai-slide-1" onClick={onAiClick} style={{ cursor: 'pointer' }}>
             <div className="ai-container">
               <div className="ai-text-block">
                 <div className="ai-top-badge">⚡ {creditsRemaining} free searches remaining</div>
 
                 <h1 className="ai-heading">
-                  Unlock Hidden Savings <br /> on Every Payment
+                  Unlock Hidden Savings <br /> on Every Payment Offers.
                 </h1>
 
                 <p className="ai-subtext">
@@ -471,6 +542,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>Real-Time</h3><p>Offers</p></div>
                   <div><h3>Max</h3><p>Savings</p></div>
                 </div>
+
+                <CardNetworkHighlights />
 
                 <button className="ai-main-btn" onClick={onAiClick}>
                   Explore Offers →
@@ -484,7 +557,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           </div>
 
           {/* 🟡 SLIDE 2 */}
-          <div className="ai-splash">
+          <div className="ai-splash ai-slide-2" onClick={onAiClick} style={{ cursor: 'pointer' }}>
             <div className="ai-container">
               <div className="ai-text-block">
                 <div className="ai-top-badge">⚡ AI Powered Savings</div>
@@ -503,6 +576,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>Personalized</h3><p>Deals</p></div>
                 </div>
 
+                <CardNetworkHighlights />
+
                 <button
                   className="ai-main-btn"
                   onClick={onAiClick}
@@ -518,7 +593,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           </div>
 
           {/* 🟢 SLIDE 3 */}
-          <div className="ai-splash">
+          <div className="ai-splash ai-slide-3" onClick={onAiClick} style={{ cursor: 'pointer' }}>
             <div className="ai-container">
               <div className="ai-text-block">
                 <div className="ai-top-badge">🔒 100% Safe & Secure</div>
@@ -538,6 +613,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                   <div><h3>AI-Powered</h3><p>Savings</p></div>
                   <div><h3>Zero</h3><p>Risk</p></div>
                 </div>
+
+                <CardNetworkHighlights />
 
                 <button className="ai-main-btn" onClick={onShowMyCards}>Add Your Card →</button>
               </div>
@@ -584,12 +661,16 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           </div>
 
           {/* Always show carousel once loaded */}
-          {carouselImages.length > 0 && (
+          {carouselData.length > 0 && (
             <div className="carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
               <Slider className="carousel-banner" {...carousel_settings}>
-                {carouselImages.map((img, index) => (
-                  <div key={index} className="px-2">
-                    <img src={img} alt={`carousel-${index}`} className="carousel-img w-full h-auto rounded-lg object-cover" />
+                {carouselData.map((offer, index) => (
+                  <div key={index} className="px-2" onClick={() => handleBannerClick(offer)} style={{ cursor: 'pointer' }}>
+                    <img
+                      src={offer.c_image_link}
+                      alt={`carousel-${index}`}
+                      className="carousel-img w-full h-auto rounded-lg object-cover"
+                    />
                   </div>
                 ))}
               </Slider>
