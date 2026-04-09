@@ -6,7 +6,6 @@ import { FaArrowLeft } from "react-icons/fa";
 import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
-import { useUserCards } from "../context/UserCardContext";
 
 import "../ai/css/AIChatThemeStyle.css";
 import "../ai/css/AIChatStyle.css";
@@ -52,8 +51,6 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   const navigate = useNavigate();
   const { messages, loading, sendMessage, clearChat } = useAi();
   const { user, setUser, uid } = useAuth();
-  const { cards } = useUserCards();
-
   const messageEndRef = useRef<HTMLDivElement | null>(null);
 
   const [input, setInput] = useState("");
@@ -228,7 +225,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
 
         <div className="ai-chat-body">
-          {credits <= 0 && (
+          {user && credits <= 0 && (
             <div className="ai-locked-overlay">
               <div className="ai-locked-card v2">
                 <div className="lock-icon-wrapper premium-pulse">
@@ -269,17 +266,8 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
             <div className={`ai-home-content ${credits <= 0 ? 'credits-locked' : ''}`}>
               <div className="ai-mobile-title">
                 <h2>
-                  {cards.length > 0 ? (
-                    <>
-                      Top Offers Available On <br />
-                      <span>Your Cards, Top Brands</span>
-                    </>
-                  ) : (
-                    <>
-                      Add Your card <br />
-                      <span>for best savings</span>
-                    </>
-                  )}
+                  Top Offers Available On <br />
+                  <span>Your Cards, Top Brands</span>
                 </h2>
               </div>
 
@@ -325,7 +313,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                               className="add-card-link"
                               onClick={() => optionClick("Add Cards")}
                             >
-                              {cards.length === 0 ? "Add Your card for best savings" : "Add Card"}
+                              Add Card
                             </span>
                           </div>
                         </div>

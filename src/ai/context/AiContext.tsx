@@ -26,7 +26,7 @@
     const [loading, setLoading] = useState(false);
   
     const { cards } = useUserCards();
-    const { user } = useAuth();
+    const { uid } = useAuth();
   
     // helper to format cards for backend
     function formatCards(userCards: any[]) {
@@ -91,9 +91,9 @@
       // Always send payment methods if cards are available to ensure personalized responses
       let paymentMethods = (cards && cards.length > 0) ? formatCards(cards) : "[]";
 
-      // IMPORTANT: Use user mobile if logged in to track credits correctly on backend
+      // IMPORTANT: Use user UID if logged in to track credits correctly on backend
       // Backend shuts off "prelogin" (guest) users after free tier is used.
-      const identifier = user?.mobile || "prelogin";
+      const identifier = uid || "prelogin";
 
       socketRef.current.emit("chat search", {
         who: identifier,

@@ -815,3 +815,44 @@ body {
 .ai-view-plans-btn:hover, .ai-recharge-overlay-btn:hover {
     transform: scale(1.05);
 }
+
+/* ================= BIG PROMPTS ================= */
+.ai-big-prompt-banner {
+  width: 100%;
+  max-width: 600px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px dashed #1D87C9;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 10px auto 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(29, 135, 201, 0.08);
+}
+
+.ai-big-prompt-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(29, 135, 201, 0.15);
+  border-style: solid;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+}
+
+.ai-big-prompt-banner .big-text {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.ai-big-prompt-banner .sub-text {
+  font-size: 14px;
+  color: #1D87C9;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
