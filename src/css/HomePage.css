@@ -758,7 +758,7 @@
     padding: 16px 16px 20px 16px; /* More compact padding */
     height: auto;
     margin: 0;
-    min-height: auto;
+    min-height: 200px; /* Prevent collapse on mobile */
   }
 
   .ai-container {
@@ -807,12 +807,20 @@
     font-size: 18px;
     margin-bottom: 6px;
     opacity: 1 !important;
+    transform: none !important;
   }
 
   .ai-subtext {
     font-size: 10px;
     margin-bottom: 10px;
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ai-top-badge, .ai-stats, .ai-main-btn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   .ai-img-col {

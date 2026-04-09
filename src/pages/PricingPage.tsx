@@ -43,7 +43,6 @@ const PricingPage: React.FC = () => {
 
       const body = {
         amount: amount,
-        expiry_time: 3, 
         purpose_message: "HiSAVE subscription",
         mobileNumber: freshUser?.phone_number || freshUser?.phone || freshUser?.mobile || freshUser?.mobileNumber || freshUser?.mobile_number || freshUser?.phoneNumber || user?.phone_number || user?.phone || user?.mobile || user?.mobileNumber || user?.mobile_number || user?.phoneNumber || "",
         customer_email: freshUser?.email || user?.email || "",

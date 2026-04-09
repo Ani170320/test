@@ -10,7 +10,7 @@ interface Props {
 
 const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   const { uid } = useAuth();
-  const { cards, banks, cardList, addCard, deleteCard } = useUserCards();
+  const { cards, banks, cardList, fetchCards, addCard, deleteCard } = useUserCards();
 
   const [activeTab, setActiveTab] = useState<"cards" | "add">("cards");
   const [cardType, setCardType] = useState<"credit" | "debit" | "">("credit");
@@ -24,7 +24,14 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   const [showBankDropdown, setShowBankDropdown] = useState(false);
   const [showCardDropdown, setShowCardDropdown] = useState(false);
   
+  
   const dropdownRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchCards();
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {

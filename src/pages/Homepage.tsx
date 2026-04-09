@@ -86,6 +86,24 @@ interface HomeProps {
   onAiClick?: () => void;
 }
 
+const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
+  if (!allOffers || allOffers.length === 0) return { deals: [], remaining: [] };
+  const todayString = new Date().toISOString().split('T')[0];
+  const dateSeed = parseInt(todayString.split('-').join(''));
+  
+  const sorted = [...allOffers].sort((a, b) => {
+    const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
+    const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
+    return (Math.sin(valA) - Math.sin(valB));
+  });
+
+  const deals = sorted.slice(0, 4);
+  const flashIds = new Set(deals.map(o => String(o.offerId)));
+  const remaining = allOffers.filter(o => !flashIds.has(String(o.offerId)));
+  
+  return { deals, remaining };
+};
+
 const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   const { user } = useAuth();
   const [isLoading, setLoading] = useState(false);
@@ -105,11 +123,39 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
     ];
   });
-  const [carouselImages, setCarouselImages] = useState<string[]>([]);
+  const [carouselImages, setCarouselImages] = useState<string[]>(() => {
+    try {
+      const cached = localStorage.getItem('homepage_carousel_images');
+      if (cached) return JSON.parse(cached);
+    } catch (e) {}
+    return [];
+  });
   const sliderRef = useRef<Slider | null>(null);
   const trendingRef = useRef<HTMLDivElement | null>(null); // ✅ Ref for scrolling
-  const [offers, setOffers] = useState<HomepageOffer[]>([]);
-  const [flashDeals, setFlashDeals] = useState<HomepageOffer[]>([]);
+  
+  const [offers, setOffers] = useState<HomepageOffer[]>(() => {
+    try {
+      const cached = localStorage.getItem('offers_with_expiry');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        const { remaining } = getSeededFlashDeals(parsed);
+        return remaining;
+      }
+    } catch (e) {}
+    return [];
+  });
+
+  const [flashDeals, setFlashDeals] = useState<HomepageOffer[]>(() => {
+    try {
+      const cached = localStorage.getItem('offers_with_expiry');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        const { deals } = getSeededFlashDeals(parsed);
+        return deals;
+      }
+    } catch (e) {}
+    return [];
+  });
   let navigate = useNavigate();
 
   const { searchTerm, showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
@@ -134,10 +180,10 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       setTick(t => t + 1);
     }, 1000);
 
-    // Initial resize trigger
+    // Initial resize trigger - increased delay for mobile robustness
     setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
-    }, 100);
+    }, 500);
 
     return () => clearInterval(interval);
   }, []);
@@ -159,7 +205,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
     updateCountdown();
   }, [tick]);
 
-  // Monitor for expired offers to re-fetch if needed
   useEffect(() => {
     const now = new Date().getTime();
 
@@ -239,6 +284,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         ?.filter((offer: any) => offer?.c_image_link) // optional: remove if all have it
         .map((offer: any) => offer.c_image_link);
       setCarouselImages(imageLinks);
+      localStorage.setItem('homepage_carousel_images', JSON.stringify(imageLinks));
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -282,26 +328,10 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         } as HomepageOffer;
       });
 
-      // Pick 4 Flash Deals that stay stable for 24 hours (Deterministic Seeded Selection)
-      const todayString = new Date().toISOString().split('T')[0];
-      const dateSeed = parseInt(todayString.split('-').join(''));
+      const { deals, remaining } = getSeededFlashDeals(updated);
 
-      // Seeded shuffle to ensure all users see same deals but they rotate daily
-      const selectedDeals = [...updated]
-        .sort((a, b) => {
-          const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
-          const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
-          return (Math.sin(valA) - Math.sin(valB));
-        })
-        .slice(0, 4);
-
-      const flashIds = new Set(selectedDeals.map((o: HomepageOffer) => String(o.offerId)));
-
-      // Filter out Flash Deals from the main offers list to avoid duplication
-      const remainingOffers = updated.filter((o: HomepageOffer) => !flashIds.has(String(o.offerId)));
-
-      setFlashDeals(selectedDeals);
-      setOffers(remainingOffers);
+      setFlashDeals(deals);
+      setOffers(remaining);
       localStorage.setItem("offers_with_expiry", JSON.stringify(updated));
       setLoading(false);
     } catch (error) {
@@ -555,7 +585,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
           {/* Always show carousel once loaded */}
           {carouselImages.length > 0 && (
-            <div className="d-none carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
+            <div className="carousel-container px-5 py-6 bg-gray-100 mt-2 mb-2" onWheel={handleWheel}>
               <Slider className="carousel-banner" {...carousel_settings}>
                 {carouselImages.map((img, index) => (
                   <div key={index} className="px-2">

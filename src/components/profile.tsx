@@ -19,10 +19,21 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     const [historyData, setHistoryData] = useState<any[]>([]);
     const [isHistoryLoading, setHistoryLoading] = useState(true);
     
+    const formatDateForInput = (dateStr: string) => {
+        if (!dateStr) return '';
+        try {
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return '';
+            return date.toISOString().split('T')[0];
+        } catch {
+            return '';
+        }
+    };
+
     const [formData, setFormData] = useState({
         user_name: user?.user_name || '',
         gender: user?.gender || 'Male',
-        dob: user?.dob || '',
+        dob: formatDateForInput(user?.dob || ''),
         profession: user?.profession || '',
     });
 
