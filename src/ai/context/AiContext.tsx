@@ -1,6 +1,7 @@
   import React, { createContext, useContext, useEffect, useRef, useState } from "react";
   import { io, Socket } from "socket.io-client";
   import { useUserCards } from "../../context/UserCardContext";
+  import { useAuth } from "../../context/AuthContext";
 
   const API_BASE_URL = "https://jmiazr2sjf.ap-south-1.awsapprunner.com";
 
@@ -13,7 +14,7 @@
   interface AiContextType {
     messages: Message[];
     loading: boolean;
-    sendMessage: (text: string) => void; // ✅ updated
+    sendMessage: (text: string) => void;
     clearChat: () => void;
   }
 
@@ -25,6 +26,7 @@
     const [loading, setLoading] = useState(false);
   
     const { cards } = useUserCards();
+    const { user } = useAuth();
   
     // helper to format cards for backend
     function formatCards(userCards: any[]) {
@@ -74,7 +76,7 @@
       };
     }, []);
 
-    const sendMessage = (text: string) => { // ✅ updated
+    const sendMessage = (text: string) => { 
       if (!text.trim() || !socketRef.current) return;
 
       setLoading(true);
@@ -86,13 +88,15 @@
         { id: newId, user: text, bot: "" }
       ]);
 
-      // Check if prompt specifically asks for card-related info
-      const cardKeywords = ["based on my cards", "for my cards", "my cards", "using my cards", "my card", "based on user cards", "compare my cards", "based on the cards"];
-      const shouldSendCards = cardKeywords.some(keyword => text.toLowerCase().includes(keyword));
-      let paymentMethods = (cards.length > 0 && shouldSendCards) ? formatCards(cards) : "[]";
+      // Always send payment methods if cards are available to ensure personalized responses
+      let paymentMethods = (cards && cards.length > 0) ? formatCards(cards) : "[]";
+
+      // IMPORTANT: Use user mobile if logged in to track credits correctly on backend
+      // Backend shuts off "prelogin" (guest) users after free tier is used.
+      const identifier = user?.mobile || "prelogin";
 
       socketRef.current.emit("chat search", {
-        who: "prelogin",
+        who: identifier,
         data: text,
         payment_methods: paymentMethods
       });

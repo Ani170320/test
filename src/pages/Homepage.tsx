@@ -543,7 +543,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           </div>
 
         </Slider>
-      )}
+        )}
 
       {/* <Header /> */}
       {showSearchResults ? (
