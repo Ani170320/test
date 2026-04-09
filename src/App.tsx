@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SearchProvider } from './context/SearchContext';
@@ -93,6 +93,7 @@ const Layout = () => {
           <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="/payment-status" element={<PaymentStatus />} />
           <Route path="/add-card" element={<AddCardPage />} />
+          <Route path="/udyog-plus" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
 

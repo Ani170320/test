@@ -1,3 +1,3 @@
-docker build -f Dockerfile.txt -t hisave-react-webui .
+docker build -f Dockerfile.txt -t hisave-react-webui .  
 docker run -d -p 3000:80 hisave-react-webui
 
