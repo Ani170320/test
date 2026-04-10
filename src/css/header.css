@@ -266,12 +266,17 @@
 
     .lap-tab .right-section {
         order: 3 !important;
-        gap: 15px !important;
-        flex: unset !important;
+        gap: 0 !important;
+        flex: 1 1 100% !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-end !important;
+        justify-content: space-between !important;
         min-width: 0 !important;
+        padding: 6px 10px !important;
+        margin-top: 4px !important;
+        margin-bottom: 4px !important;
+        background: #f8fafc !important;
+        border-radius: 12px !important;
     }
 
     .lap-tab .mob-search-section-1 {
@@ -311,9 +316,10 @@
     }
 
     .lap-tab .logo-text-ai {
-        font-size: 8px !important;
-        margin-top: 2px !important;
-        font-weight: 700 !important;
+        font-size: 9px !important;
+        margin-top: 3px !important;
+        font-weight: 800 !important;
+        color: #475569 !important;
     }
 
     .lap-tab .getapp-section {
@@ -332,11 +338,22 @@
     }
 
     .lap-tab .getapp-section .header-text {
-        font-size: 8px !important;
-        font-weight: 700 !important;
-        color: #1D87C9 !important;
-        margin-top: 2px !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        color: #475569 !important;
+        margin-top: 3px !important;
         white-space: nowrap !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .lap-tab .lap-get-app-text {
+        display: none !important;
+    }
+
+    .lap-tab .mob-get-app-text {
+        display: inline !important;
     }
 
     .lap-tab .get-app-dropdown {
@@ -370,15 +387,24 @@
     }
 
     .lap-tab .login-text {
-        font-size: 11px !important;
+        font-size: 10px !important;
         font-weight: 700 !important;
+        max-width: 80px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        display: block !important;
     }
 
     .lap-tab .header-credits-pill {
-        top: -6px !important;
-        right: -6px !important;
-        font-size: 8px !important;
-        padding: 1px 4px !important;
+        top: -8px !important;
+        right: -2px !important;
+        font-size: 9px !important;
+        padding: 1px 6px !important;
+        background: #fbbf24 !important;
+        color: #000 !important;
+        border: 1px solid #d97706 !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
     }
 }
 

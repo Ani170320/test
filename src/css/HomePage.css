@@ -766,7 +766,7 @@
 /* 🔥 MOBILE RESPONSIVE */
 @media (max-width: 768px) {
   .hero-slider {
-    margin-top: 30px;
+    margin-top: 40px;
     margin-bottom: 24px;
     border-radius: 16px; /* Slightly smaller radius for mobile */
   }
@@ -787,16 +787,18 @@
   }
 
   .ai-text-block {
-    width: 60%;
+    width: 70%;
     align-items: flex-start;
     text-align: left;
+    z-index: 2;
   }
 
   .ai-stats {
     justify-content: flex-start;
     width: 100%;
-    gap: 12px;
+    gap: 8px;
     margin-bottom: 12px;
+    flex-wrap: wrap;
   }
 
   .ai-stats span {
@@ -840,12 +842,23 @@
     animation: none !important;
   }
 
+  /* Reset Large Transforms on Mobile */
+  .ai-image-slide1, .ai-image-slide2, .ai-image {
+    transform: none !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
   .ai-img-col {
     width: 30%;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
+    align-items: center;
     margin-top: 0;
     transform: none;
+    z-index: 1;
+    position: relative;
   }
   
   .ai-video-wrapper {
@@ -855,13 +868,14 @@
   }
   
   .card-network-highlight {
-    display: flex; /* Show logos on mobile */
-    padding: 4px 12px;
+    display: flex; 
+    padding: 6px 12px;
     gap: 8px;
-    margin: 8px 0;
+    margin: 10px 0;
     border-radius: 20px;
-    transform: scale(0.95);
-    transform-origin: left;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    width: fit-content;
   }
   
   .network-label {

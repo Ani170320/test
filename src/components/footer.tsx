@@ -70,7 +70,7 @@ const Footer = () => {
                     Near Galleria Market, Gurgaon 122009, India
                 </p>
                 <div className="mt-4">
-                    <h3 className="footer-headtext">Contact Number</h3>
+                    <h3 className="footer-headtext">Contact US</h3>
                     <p className="footer-text contact-number">+91 95999 98998</p>
                 </div>
             </div>
