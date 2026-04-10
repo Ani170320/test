@@ -468,7 +468,15 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
 
               <div className="ai-img-col">
-                <img src="/assets/flight.png" className="ai-image ai-image-slide1" />
+                <div className="ai-video-wrapper" style={{ pointerEvents: 'none' }}>
+                  <iframe
+                    src="https://www.youtube.com/embed/g4Hv_hmyCzY?autoplay=1&mute=1&loop=1&playlist=g4Hv_hmyCzY&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1"
+                    title="HiSAVE Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  ></iframe>
+                  {/* Invisible overlay to block interaction and hide YT elements on hover */}
+                  <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 10 }}></div>
+                </div>
               </div>
             </div>
           </div>
@@ -576,6 +584,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
             )}
           </div>
+
+
 
           {!isLoading ? (
             <>

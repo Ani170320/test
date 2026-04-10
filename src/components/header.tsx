@@ -131,7 +131,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
                     <div className="getapp-section d-flex align-items-center" onClick={getApp}>
                         <img src="/assets/android.png" alt="android" className="android-icon m-2" />
-                        <span className="header-text">Get The App</span>
+                        <span className="header-text"><span className="lap-get-app-text">Get The App</span><span className="mob-get-app-text">Get App</span></span>
                         {showImage && (
                           <div className="get-app-dropdown">
                             <div className="get-app-content">
@@ -191,6 +191,32 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                             <HiSaveAILogo />
                         </div>
                         <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
+                    </div>
+
+                    <div className="getapp-section d-flex align-items-center" onClick={getApp} style={{ marginRight: "12px" }}>
+                        <img src="/assets/android.png" alt="android" className="android-icon m-2" />
+                        <span className="header-text">Get App</span>
+                        {showImage && (
+                          <div className="get-app-dropdown">
+                            <div className="get-app-content">
+                              <div className="get-app-left">
+                                <h3 className="get-app-title">Experience the full power of HiSAVE AI</h3>
+                                <p className="get-app-subtitle">Download the app for exclusive card deals and real-time alerts.</p>
+                                <div className="get-app-links">
+                                  <a href="https://play.google.com/store/apps/details?id=com.hisave.hisaveapp" target="_blank" rel="noopener noreferrer">
+                                    <img src="/assets/playstore.png" alt="Google Play" className="app-link-img" />
+                                  </a>
+                                  <a href="https://apps.apple.com/in/app/hisave/id6448925267" target="_blank" rel="noopener noreferrer">
+                                    <img src="/assets/appstore.png" alt="App Store" className="app-link-img" />
+                                  </a>
+                                </div>
+                              </div>
+                              <div className="get-app-right">
+                                <img src="/assets/iphone_mockup.png" alt="HiSAVE App" className="phone-mockup" />
+                              </div>
+                            </div>
+                          </div>
+                        )}
                     </div>
 
                     <div className="login-wrapper">

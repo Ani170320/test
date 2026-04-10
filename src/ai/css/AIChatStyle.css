@@ -354,6 +354,31 @@ body {
   word-break: break-word;
 }
 
+/* 🔵 HYPERLINK STYLE (Replaces buttons) */
+.ai-chat-link {
+  color: #1D87C9 !important;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(29, 135, 201, 0.2);
+  transition: all 0.2s ease;
+  margin: 0 4px;
+  display: inline-block;
+}
+
+.ai-chat-link:hover {
+  color: #1d4ed8 !important;
+  border-bottom-color: #1d4ed8;
+  background: rgba(29, 135, 201, 0.05);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.ai-chat-link::after {
+  content: ' ↗';
+  font-size: 11px;
+  opacity: 0.7;
+}
+
 .ai-add-card-footer {
   margin-top: 12px;
   border-top: 1px solid #e2e8f0;

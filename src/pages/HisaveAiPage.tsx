@@ -59,7 +59,10 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   const [showChat, setShowChat] = useState(false);
 
   // Get credits exclusively from backend mapping to ai_credits_remaining without fake defaults
-  const credits = user?.ai_credits_remaining ?? 0;
+  // Only treat credits as 0 if the user is explicitly loaded and has no credits.
+  // We use null to indicate 'unknown/loading' state to avoid premature blocking.
+  const credits = user ? (user.ai_credits_remaining ?? 0) : null;
+  const isOutOfCredits = user && credits !== null && credits <= 0;
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -148,14 +151,35 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
   const cleanMessage = (text: string) => {
     return text
-      // 1. Convert citations with URLs to "Redeem here" links: [1:1:https://...]
-      .replace(/\[\d+(?::\d+)*:(https?:\/\/[^\s\]]+)\]/g, "[Redeem here]($1)")
-      // 2. Standardize all other markdown links to "Redeem here" text: [Brand](URL)
-      .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, "[Redeem here]($1)")
-      // 3. Convert naked links in brackets: [https://...] -> [Redeem here](URL)
-      .replace(/\[(https?:\/\/[^\s\]]+)\]/g, "[Redeem here]($1)")
-      // 4. Remove remaining numeric/text citations that don't have URLs: [1:1:source]
-      .replace(/\[\d+(?::\d+)*:[^\]]+\]/g, "");
+      // 1. Convert citations with URLs to "Redeem" links: [1:1:https://...] or [1:1†https://...]
+      // We process these FIRST so they become standard markdown links.
+      .replace(/\[\d+(?::\d+)*(?:†|:)(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
+      
+      // 2. Standardize all other markdown links to "Redeem" text: [Brand](URL)
+      .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, "[Redeem]($1)")
+      
+      // 3. Convert links in brackets: [https://...] -> [Redeem](URL)
+      .replace(/\[(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
+      
+      // 4. Naked URLs: Make them clickable but KEEP the URL as the text.
+      // This prevents the "To redeem, visit Redeem" double-link issue.
+      .replace(/(?<!\]\()(https?:\/\/[^\s\)]+)(?![^\[]*\])/g, "[$1]($1)")
+      
+      // 5. Remove remaining numeric/text citations that don't have URLs: [1:1:source] or [1:1†source]
+      .replace(/\[\d+(?::\d+)*(?:†|:)[^\]]*?\]/g, "")
+      .replace(/\[\d+†[^\]]*?\]/g, "")
+      
+      // 6. Final safety: Aggressively remove any placeholder links or malformed references to example.com
+      // This catches forms like: [Add](example.com), Add](example.com), and plain example.com links
+      .replace(/\[?Redeem\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
+      .replace(/\[?Add\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
+      .replace(/\[?[^\]]*\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
+      .replace(/https?:\/\/example\.com[^\s)]*/gi, "")
+      
+      // 7. Remove any raw HTML link tags or broken fragments that the AI might try to inject
+      .replace(/<a\s+[^>]*>/gi, "")
+      .replace(/<\/a>/gi, "")
+      .replace(/">Add\) Card/gi, ""); // Specific fix for the messy string seen in screenshots
   };
 
   const options = [
@@ -240,7 +264,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
 
         <div className="ai-chat-body">
-          {user && credits <= 0 && (
+          {isOutOfCredits && (
             <div className="ai-locked-overlay">
               <div className="ai-locked-card v2">
                 <div className="lock-icon-wrapper premium-pulse">
@@ -320,7 +344,21 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                     {msg.bot && (
                       <div className="ai-chat-system-text-message-block">
                         <div className="ai-chat-system-text-message">
-                          <ReactMarkdown rehypePlugins={[rehypeRaw]}>
+                          <ReactMarkdown 
+                            rehypePlugins={[rehypeRaw]}
+                            components={{
+                              a: ({ node, ...props }) => (
+                                <a 
+                                  {...props} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="ai-chat-link"
+                                >
+                                  {props.children}
+                                </a>
+                              )
+                            }}
+                          >
                             {cleanMessage(msg.bot)}
                           </ReactMarkdown>
                           <div className="ai-add-card-footer">
@@ -328,7 +366,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                               className="add-card-link"
                               onClick={() => optionClick("Add Cards")}
                             >
-                              {cards.length === 0 ? "Add your card for best savings" : "Add Card"}
+                              Add Card
                             </span>
                           </div>
                         </div>
@@ -354,12 +392,12 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
             <div className="ai-usage-hint">💡 1 prompt = 1 credit</div>
             <div className="ai-chat-searchbar-container">
               <input
-                className={`ai-chat-searchbar ${credits <= 0 ? 'disabled' : ''}`}
+                className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
                 value={input}
-                placeholder={credits <= 0 ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
+                placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                disabled={credits <= 0}
+                disabled={!!isOutOfCredits}
               />
 
               <button

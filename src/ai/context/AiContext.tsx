@@ -50,10 +50,13 @@
       });
 
       socketRef.current.on("chat response new line", (msg: string) => {
+        // Only remove citations that are purely numeric/source text and DON'T look like they contain a URL
+        // We let HisaveAiPage's cleanMessage do the heavy lifting for actually formatting the links.
         const cleanedMsg = msg
-          .replace(/\[\d+:\d+†.*?\]/g, "")
-          .replace(/【.*?】/g, "")
-          .replace(/\[\d+†.*?\]/g, "");
+          .replace(/【.*?】/g, "") // Remove Chinese brackets often used for citations
+          // Only remove citations if they don't seem to contain a URL (we check for http)
+          .replace(/\[\d+(?::\d+)*†[^\]]*?\](?!(?:\()?(?:https?:\/\/))/g, "") 
+          .replace(/\[\d+†[^\]]*?\](?!(?:\()?(?:https?:\/\/))/g, "");
 
         setMessages(prev => {
           if (prev.length === 0) return prev;
@@ -97,7 +100,7 @@
 
       socketRef.current.emit("chat search", {
         who: identifier,
-        data: text,
+        data: text + " (Priority: offers for my cards. Else generic. Required: [Redeem](URL) once for each. No placeholders or images.)",
         payment_methods: paymentMethods
       });
     };
