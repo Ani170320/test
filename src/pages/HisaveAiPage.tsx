@@ -134,16 +134,19 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       return;
     }
 
-    if (text === "Compare My Cards") {
-      setShowChat(true);
+    if (text === "Compare my Cards") {
       if (cards.length === 0) {
-        // Just send the message normally instead of redirecting
-        handleSend("Compare my cards");
-        return;
-      } else {
-        handleSend("Compare my cards and tell me which one I should use for different categories like flights, grocery, and electronics based on their offers.");
+        // Show custom message instead of sending to AI if no cards
+        const botMsgId = Date.now() + 1;
+        setMessages(prev => [...prev, 
+          { id: Date.now(), user: text },
+          { id: botMsgId, bot: "You haven't added any cards yet. Please add your cards first so I can compare their benefits and find the best offers for you!", status: 'done' }
+        ]);
         return;
       }
+      // If they have cards, send a more descriptive prompt to the AI
+      handleSend("Based on all of my saved cards, compare them and tell me which card is best for which offer across categories like Travel, Dining, and Shopping. Give me a detailed comparison.");
+      return;
     }
 
     handleSend(text);
