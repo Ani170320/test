@@ -42,6 +42,7 @@ const PricingPage: React.FC = () => {
       const freshUser = await HomeService.getUser({ uid });
 
       const body = {
+        expiry_time: 2,
         amount: amount,
         purpose_message: "HiSAVE subscription",
         mobileNumber: freshUser?.phone_number || freshUser?.phone || freshUser?.mobile || freshUser?.mobileNumber || freshUser?.mobile_number || freshUser?.phoneNumber || user?.phone_number || user?.phone || user?.mobile || user?.mobileNumber || user?.mobile_number || user?.phoneNumber || "",
