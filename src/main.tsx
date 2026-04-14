@@ -5,6 +5,13 @@ import App from './App.tsx'
 import 'bootstrap/dist/css/bootstrap.min.css'; 
 import 'react-datepicker/dist/react-datepicker.css';
 
+// Auto-reload the page when a new version is deployed and old chunks are missing
+window.addEventListener('error', (e) => {
+  if (e.message.includes('Loading chunk') || e.message.includes('CSS chunk')) {
+    window.location.reload();
+  }
+}, true);
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
