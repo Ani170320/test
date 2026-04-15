@@ -177,39 +177,56 @@
 }
 
 @media screen and (max-width: 768px) {
+  .footer-wrapper {
+    padding: 32px 16px 20px !important;
+  }
+
   .lap-mob-footer {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    text-align: center;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    text-align: center !important;
   }
 
   .footer-col {
-    align-items: center;
-    gap: 16px;
+    align-items: center !important;
+    gap: 8px !important;
   }
 
-  .footer-logo {
-    display: flex;
-    justify-content: center;
+  .footer-logo img {
+    height: 32px !important;
+  }
+
+  .footer-headtext {
+    margin-bottom: 2px !important;
+    font-size: 12px !important;
   }
 
   .app-store-group {
-    justify-content: center;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+
+  .app-img {
+    width: 110px !important;
   }
 
   .social-icons {
-    justify-content: center;
+    justify-content: center !important;
+    gap: 12px !important;
   }
   
   .footer-legal {
-    text-align: center;
-    width: 100%;
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    padding-top: 8px !important;
   }
 
   .footer-link:hover {
     transform: translateY(-2px);
   }
 
-  .lap-view { display: none; }
-  .mob-view { display: block; }
+  .lap-view { display: none !important; }
+  .mob-view { display: block !important; }
 }
+
