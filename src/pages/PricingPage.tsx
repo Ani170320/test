@@ -4,6 +4,8 @@ import { FaArrowLeft } from "react-icons/fa";
 import "../css/PricingPage.css";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
+import { toast } from 'react-toastify';
+
 
 const PricingPage: React.FC = () => {
 
@@ -15,9 +17,10 @@ const PricingPage: React.FC = () => {
   const startPayment = async (amount: number, planName: string, numMonthly: number, numYearly: number) => {
     try {
       if (!uid) {
-        alert("Please login to proceed.");
+        toast.error("❌ Please login to proceed.");
         return;
       }
+
 
       // 1. Insert Pending Subscription
       const subRes = await HomeService.insertB2cSubscription({
@@ -29,9 +32,10 @@ const PricingPage: React.FC = () => {
 
       const subscr_id = subRes.subscr_id;
       if (!subscr_id) {
-        alert("Could not initialize subscription. Please try again.");
+        toast.error("❌ Could not initialize subscription. Please try again.");
         return;
       }
+
 
       // 2. Create Decentro Payment Link
       // Convention: reference_id must be at least 5 chars for Decentro.
@@ -69,14 +73,13 @@ const PricingPage: React.FC = () => {
 
         window.location.href = redirectUrl;
       } else {
-        alert("Could not start payment. Please try again.");
+        toast.error("❌ Could not start payment. Please try again.");
       }
 
+
     } catch (error) {
-
       console.error("Payment error:", error);
-      alert("Payment failed to start.");
-
+      toast.error("❌ Payment failed to start.");
     }
   };
 

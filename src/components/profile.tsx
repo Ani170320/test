@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import HomeService from '../services/HomeService';
 import { Oval } from 'react-loader-spinner';
 import { FaReceipt } from 'react-icons/fa';
+import { toast } from 'react-toastify';
+
 import '../css/profile.css';
 import PaymentHistoryModal from './PaymentHistoryModal';
 
@@ -106,8 +108,9 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         } catch (error) {
             setLoading(false);
             console.error('Error submitting profile:', error);
-            alert("Failed to update profile. Please try again.");
+            toast.error("❌ Failed to update profile. Please try again.");
         }
+
     };
 
     const currentCredits = user?.ai_credits_remaining ?? 0;

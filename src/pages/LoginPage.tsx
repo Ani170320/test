@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Oval } from 'react-loader-spinner';
+import { toast } from 'react-toastify';
+
 import HomeService from '../services/HomeService'; // adjust this import
 import { useAuth } from '../context/AuthContext';
 import '../css/LoginPage.css';
@@ -36,8 +38,9 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                 setShowOtpModal(true);
             } else {
                 setLoading(false)
-                alert('Invalid mobile number or user not found.');
+                toast.error('❌ Invalid mobile number or user not found.');
             }
+
             setLoading(false)
         } catch (error) {
             setLoading(false)
@@ -108,8 +111,9 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                 setShowOtpModal(true);
             } else {
                 setLoading(false)
-                alert('Invalid mobile number or user not found.');
+                toast.error('❌ Invalid mobile number or user not found.');
             }
+
             setLoading(false)
         } catch (error) {
             setLoading(false)

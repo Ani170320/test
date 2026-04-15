@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SearchProvider } from './context/SearchContext';
 import { AiProvider } from "./ai/context/AiContext";
@@ -53,7 +57,9 @@ const Layout = () => {
 
   return (
     <>
+      <ToastContainer position="top-right" autoClose={3000} theme="colored" />
       <PageTitleSetter />
+
 
       {!hideLayout && (
         <Header

@@ -248,136 +248,186 @@
 /* ================= SAVED CARDS LIST ================= */
 
 .saved-cards-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
   margin-top: 24px;
   max-height: 480px;
   overflow-y: auto;
-  padding-right: 8px;
+  padding: 10px 12px 10px 4px; /* Breathing room for hover */
   /* Animate content entry */
   animation: fadeInScale 0.4s ease-out;
 }
 
-.saved-card-item {
-  border: 1px solid #f3f4f6;
-  border-radius: 16px;
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #fff;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  min-height: 80px;
-  /* Staggered entry */
-  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-}
 
-/* Stagger delays for first 10 items */
-.saved-card-item:nth-child(1) { animation-delay: 0.1s; }
-.saved-card-item:nth-child(2) { animation-delay: 0.15s; }
-.saved-card-item:nth-child(3) { animation-delay: 0.2s; }
-.saved-card-item:nth-child(4) { animation-delay: 0.25s; }
-.saved-card-item:nth-child(5) { animation-delay: 0.3s; }
-.saved-card-item:nth-child(6) { animation-delay: 0.35s; }
-.saved-card-item:nth-child(7) { animation-delay: 0.4s; }
-.saved-card-item:nth-child(8) { animation-delay: 0.45s; }
-.saved-card-item:nth-child(9) { animation-delay: 0.5s; }
-.saved-card-item:nth-child(10) { animation-delay: 0.55s; }
-
-.saved-card-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
-  border-color: #e5e7eb;
-}
-
-.saved-card-bank-logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin-right: 18px;
-  border-radius: 50%; /* Uniform circle shape */
-  background: #fff;
-  padding: 6px;
-  border: 1px solid #f3f4f6;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  /* Spring loading animation */
-  animation: springScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-}
-
-.saved-card-avatar-fallback {
-  width: 48px;
-  height: 48px;
-  margin-right: 18px;
-  border-radius: 50%;
-  background: #f0f7ff;
-  border: 1.5px solid #dbeafe;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  font-weight: 800;
-  color: #1D87C9;
-  box-shadow: 0 4px 10px rgba(0, 74, 127, 0.08);
-  flex-shrink: 0;
-  /* Spring loading animation to match logos */
-  animation: springScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-}
-
-.saved-card-details {
-  flex: 1;
+/* ================= HIGH-FIDELITY MOBILE CARD (BRAND SYNC) ================= */
+.saved-card-item-mobile {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  height: 160px; /* Enforcing absolute uniform height */
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: center;
+  box-shadow: 0 10px 30px -10px rgba(0, 74, 127, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.saved-card-bank-name {
+
+/* ================= METALLIC ELITE PRISM (NTH-CHILD SYNC) ================= */
+
+/* 1. Titanium Silver */
+.saved-card-item-mobile:nth-child(6n+1) {
+  background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 50%, #f8fafc 100%);
+  border-color: #94a3b8;
+}
+
+/* 2. Champagne Gold */
+.saved-card-item-mobile:nth-child(6n+2) {
+  background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 50%, #fef3c7 100%);
+  border-color: #d97706;
+}
+
+/* 3. Obsidian Black (WHITE TEXT) */
+.saved-card-item-mobile:nth-child(6n+3) {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 50%, #334155 100%);
+  border-color: #020617;
+}
+.saved-card-item-mobile:nth-child(6n+3) .quad-val { color: #ffffff; }
+.saved-card-item-mobile:nth-child(6n+3) .quad-label { color: rgba(255,255,255,0.7); }
+
+/* 4. Rose Gold (Copper Metal) */
+.saved-card-item-mobile:nth-child(6n+4) {
+  background: linear-gradient(135deg, #fff1f2 0%, #fb7185 50%, #fff1f2 100%);
+  border-color: #e11d48;
+}
+
+/* 5. Graphite Steel (WHITE TEXT) */
+.saved-card-item-mobile:nth-child(6n+5) {
+  background: linear-gradient(135deg, #475569 0%, #1e293b 50%, #475569 100%);
+  border-color: #0f172a;
+}
+.saved-card-item-mobile:nth-child(6n+5) .quad-val { color: #ffffff; }
+.saved-card-item-mobile:nth-child(6n+5) .quad-label { color: rgba(255,255,255,0.7); }
+
+/* 6. Azure Chrome */
+.saved-card-item-mobile:nth-child(6n+6) {
+  background: linear-gradient(135deg, #dbeafe 0%, #60a5fa 50%, #dbeafe 100%);
+  border-color: #2563eb;
+}
+
+
+
+
+
+.saved-card-item-mobile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 74, 127, 0.12);
+  border-color: #dbeafe;
+}
+
+.card-quad-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 24px 12px;
+}
+
+
+.quad-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quad-item.tr, .quad-item.br {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.quad-val {
   font-size: 15px;
   font-weight: 700;
   color: #111827;
+  line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
-.saved-card-name {
-  font-size: 13px;
-  color: #4b5563;
-  margin-top: 1px;
-}
 
-.saved-card-meta {
-  font-size: 11px;
-  color: #9ca3af;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 2px;
-}
-
-.saved-card-delete-btn {
-  background: #fff;
-  color: #ef4444;
-  border: 1.5px solid #fee2e2;
-  padding: 7px 14px;
-  border-radius: 10px;
-  font-size: 12px;
+.quad-label {
+  font-size: 10px;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #64748b;
+  text-transform: capitalize;
+  opacity: 0.8;
+}
+
+.quad-bank-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.quad-bank-fallback {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #f1f5f9;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1D87C9;
 }
 
-.saved-card-delete-btn:hover {
-  background: #fef2f2;
-  border-color: #fca5a5;
-  transform: scale(1.03);
+.quad-network-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 2px;
 }
 
-.saved-card-delete-btn:active {
-  transform: scale(0.97);
+
+.card-delete-anchor {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 34px;
+  height: 34px;
+  background: #ffffff;
+  border: 1px solid #fee2e2;
+  border-radius: 50%;
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  opacity: 0;
 }
+
+.saved-card-item-mobile:hover .card-delete-anchor {
+  opacity: 1;
+  top: 12px;
+  right: 12px;
+}
+
+.card-delete-anchor:hover {
+  background: #ef4444;
+  color: #ffffff;
+  transform: scale(1.1) rotate(8deg);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+}
+
 
 /* ================= FORM SECTION ================= */
 
@@ -788,3 +838,85 @@
 .mycards-modal *::-webkit-scrollbar-thumb:hover {
   background: #d1d5db;
 }
+
+/* ================= CONFIRMATION TOAST (PREMIUM) ================= */
+
+/* Localized container styling to ensure it stays "on the modal" */
+.mycards-modal .Toastify__toast-container--top-center {
+  top: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 90% !important;
+  max-width: 320px !important;
+  z-index: 10001 !important;
+}
+
+.premium-confirm-toast {
+
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 16px !important;
+  box-shadow: 0 15px 45px -5px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid #f1f5f9 !important;
+  padding: 12px 16px !important;
+}
+
+.confirm-toast-vessel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-toast-msg {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.confirm-toast-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.confirm-toast-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.confirm-toast-btn.delete {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.confirm-toast-btn.delete:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+.confirm-toast-btn.cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.confirm-toast-btn.cancel:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.grey-toast {
+  background: #475569 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+}
+
+

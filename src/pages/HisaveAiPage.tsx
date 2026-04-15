@@ -7,6 +7,8 @@ import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
 import { useUserCards } from "../context/UserCardContext";
+import { toast } from 'react-toastify';
+
 
 import "../ai/css/AIChatThemeStyle.css";
 import "../ai/css/AIChatStyle.css";
@@ -90,10 +92,11 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
     // 2. Check if credits are available
     if (credits <= 0) {
-      alert("You're out of credits. Subscribe to continue.");
+      toast.error("⚡ You're out of credits. Subscribe to continue.");
       navigate("/pricing");
       return;
     }
+
 
     // 3. Decrement credits and sync with backend
     try {
@@ -122,8 +125,9 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       setInput("");
     } catch (error) {
       console.error("Error updating credits:", error);
-      alert("Proceeding with prompt, but failed to sync credits.");
+      toast.warn("⚠️ Prediction in progress, but credit sync failed.");
       // Fallback: still send message but maybe don't decrement? 
+
       // User requirement says it should decrement.
       setShowChat(true);
       sendMessage(messageText);

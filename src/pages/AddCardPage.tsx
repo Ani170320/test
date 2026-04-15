@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "../css/AddCardPage.css";
 import { useAuth } from "../context/AuthContext";
 import { useUserCards } from "../context/UserCardContext";
+import { toast } from 'react-toastify';
+
 
 const AddCardPage: React.FC = () => {
   const { uid } = useAuth();
@@ -33,7 +35,7 @@ const AddCardPage: React.FC = () => {
 
   const handleAddCard = async () => {
     if (!uid) {
-      alert("❌ Please login to add a card");
+      toast.error("❌ Please login to add a card");
       return;
     }
 
@@ -41,9 +43,10 @@ const AddCardPage: React.FC = () => {
     const finalCard = cardName || search;
 
     if (!finalBank || !finalCard || !network) {
-      alert("Fill all fields");
+      toast.warn("⚠️ Please fill all fields");
       return;
     }
+
 
     try {
       setLoading(true);
@@ -133,12 +136,19 @@ const AddCardPage: React.FC = () => {
                       </div>
                       <button 
                         className="ac-delete-btn" 
-                        onClick={(e) => {
+                        onClick={async (e) => {
                           e.stopPropagation();
                           if (window.confirm(`Are you sure you want to delete ${card.cardName}?`)) {
-                            deleteCard(card);
+                            const success = await deleteCard(card);
+                            if (success) {
+                              toast("🗑️ Card deleted successfully", { className: 'grey-toast' });
+                            } else {
+                              toast.error("❌ Failed to delete card");
+                            }
+
                           }
                         }}
+
                         title="Delete Card"
                       >
                         🗑️

@@ -2,13 +2,29 @@ import React, { useState, useEffect, useRef } from "react";
 import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
 import { useAuth } from "../context/AuthContext";
+import { FaTrash } from "react-icons/fa";
+import { toast, ToastContainer } from 'react-toastify';
+
+
+
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const ConfirmToast = ({ onConfirm, onCancel, message }: { onConfirm: () => void, onCancel: () => void, message: string }) => (
+  <div className="confirm-toast-vessel">
+    <p className="confirm-toast-msg">{message}</p>
+    <div className="confirm-toast-actions">
+      <button className="confirm-toast-btn delete" onClick={onConfirm}>Delete</button>
+      <button className="confirm-toast-btn cancel" onClick={onCancel}>Cancel</button>
+    </div>
+  </div>
+);
+
 const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
+
   const { uid } = useAuth();
   const { cards, banks, cardList, fetchCards, addCard, deleteCard } = useUserCards();
 
@@ -75,14 +91,16 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
   const handleAddCard = async () => {
     if (!bankSearch || !cardSearch || !network) {
-      alert("Please fill all fields");
+      toast.warn("⚠️ Please fill all fields", { containerId: 'modal-toast' });
       return;
     }
+
     try {
       if (!uid) {
-        alert("❌ Please login to add a card");
+        toast.error("❌ Please login to add a card");
         return;
       }
+
       await addCard({
         uid: uid,
         paymentMethod: {
@@ -94,15 +112,17 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
           upiType: null
         }
       });
-      alert("✅ Card added successfully");
+      toast.success("✅ Card added successfully", { containerId: 'modal-toast' });
       setBankName("");
       setNetwork("");
       setBankSearch("");
       setCardSearch("");
       setActiveTab("cards");
     } catch (error) {
-      alert("❌ Failed to add card");
+      toast.error("❌ Failed to add card", { containerId: 'modal-toast' });
     }
+
+
   };
 
   return (
@@ -132,6 +152,8 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                 Add New Card
               </div>
             </div>
+            <ToastContainer containerId="modal-toast" position="top-center" autoClose={3000} theme="colored" limit={1} />
+
 
             <div className="mycards-content">
               {activeTab === "cards" && (
@@ -158,33 +180,91 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                       const avatarStyle = getAvatarStyle(card.bankName);
 
                       return (
-                        <div key={index} className="saved-card-item">
-                          {card.bankImage ? (
-                            <img src={card.bankImage} alt={card.bankName} className="saved-card-bank-logo" />
-                          ) : (
-                            <div 
-                              className="saved-card-avatar-fallback" 
-                              style={{ backgroundColor: avatarStyle.bg, color: avatarStyle.color, borderColor: avatarStyle.color + "20" }}
-                            >
-                              {card.bankName ? card.bankName.charAt(0).toUpperCase() : "?"}
-                            </div>
-                          )}
-                          <div className="saved-card-details">
-                            <div className="saved-card-bank-name">{card.bankName}</div>
-                            <div className="saved-card-name">{card.cardName}</div>
-                            <div className="saved-card-meta">{card.pmtType} • {card.network}</div>
-                          </div>
+                        <div key={index} className="saved-card-item-mobile">
+                          {/* DELETE BUTTON - Top Corner */}
                           <button
-                            className="saved-card-delete-btn"
+                            className="card-delete-anchor"
+                            title="Delete Card"
                             onClick={() => {
-                              if (window.confirm("Are you sure you want to delete this card?")) {
-                                deleteCard(card);
-                              }
+                              toast.dismiss(); // Clear any existing toasts before showing new confirm
+                              const toastId = toast(
+
+                                <ConfirmToast
+                                  message="Are you sure you want to delete this card?"
+                                  onConfirm={async () => {
+                                    toast.dismiss(toastId);
+                                    const success = await deleteCard(card);
+                                    if (success) {
+                                      toast("🗑️ Card deleted successfully", { 
+                                        containerId: 'modal-toast',
+                                        className: 'grey-toast'
+                                      });
+                                    } else {
+                                      toast.error("❌ Failed to delete card", { containerId: 'modal-toast' });
+                                    }
+
+                                  }}
+                                  onCancel={() => toast.dismiss(toastId)}
+                                />,
+                                {
+                                  position: "top-center",
+                                  autoClose: false,
+                                  closeButton: false,
+                                  className: "premium-confirm-toast",
+                                  containerId: 'modal-toast'
+                                }
+                              );
                             }}
+
+
+
                           >
-                            Delete
+                            <FaTrash />
                           </button>
+
+                          <div className="card-quad-layout">
+                            {/* TOP LEFT: Card Name */}
+                            <div className="quad-item tl">
+                              <span className="quad-val">{card.cardName}</span>
+                              <span className="quad-label">Card Name</span>
+                            </div>
+
+                            {/* TOP RIGHT: Bank Info */}
+                            <div className="quad-item tr">
+                              <div className="bank-sync-row">
+                                {card.bankImage ? (
+                                  <img src={card.bankImage} alt={card.bankName} className="quad-bank-logo" />
+                                ) : (
+                                  <div className="quad-bank-fallback">{card.bankName ? card.bankName.charAt(0) : "B"}</div>
+                                )}
+                              </div>
+                              <span className="quad-label bank-label">{card.bankName}</span>
+                            </div>
+
+                            {/* BOTTOM LEFT: Card Type */}
+                            <div className="quad-item bl">
+                              <span className="quad-val">{card.pmtType}</span>
+                              <span className="quad-label">Card Type</span>
+                            </div>
+
+                            {/* BOTTOM RIGHT: Network */}
+                            <div className="quad-item br">
+                              <div className="network-sync-row">
+                                {networks.find(n => n.name.toLowerCase() === card.network.toLowerCase()) ? (
+                                  <img 
+                                    src={networks.find(n => n.name.toLowerCase() === card.network.toLowerCase())?.img} 
+                                    alt={card.network} 
+                                    className="quad-network-logo" 
+                                  />
+                                ) : (
+                                  <span className="quad-val">{card.network}</span>
+                                )}
+                              </div>
+                              <span className="quad-label">Card Network</span>
+                            </div>
+                          </div>
                         </div>
+
                       );
                     })
                   )}
