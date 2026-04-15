@@ -91,9 +91,11 @@ body,
 
 @media screen and (max-width: 768px) {
   .content-offset {
-    padding-top: 160px; /* Mobile stack alignment */
+    padding-top: 230px; /* Enhanced triple-stack sync */
   }
 }
+
+
 
 
 /* GLOBAL BACK NAVIGATION HUB */
