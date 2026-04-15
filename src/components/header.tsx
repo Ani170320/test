@@ -45,6 +45,9 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
     const [isLoading, setLoading] = useState(false);
     const [showImage, setShowImage] = useState(false);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+    const getAppRef = useRef<HTMLButtonElement>(null);
+    const getAppMobRef = useRef<HTMLButtonElement>(null);
+
 
 
 
@@ -61,6 +64,27 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
           setShowSearchResults(false);
         }
     }, [searchTerm, setShowSearchResults]);
+
+    // Handle clicks outside Get App dropdown to close it
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (getAppRef.current && !getAppRef.current.contains(event.target as Node) &&
+                getAppMobRef.current && !getAppMobRef.current.contains(event.target as Node)) {
+                setShowImage(false);
+            }
+        };
+
+        if (showImage) {
+            document.addEventListener('mousedown', handleClickOutside);
+        } else {
+            document.removeEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showImage]);
+
 
 
           
@@ -145,9 +169,11 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
                     </div>
 
-                    <div className="getapp-section d-flex align-items-center" onClick={getApp}>
-                        <img src="/assets/android.png" alt="android" className="android-icon m-2" />
-                        <span className="header-text"><span className="lap-get-app-text">Get The App</span><span className="mob-get-app-text">Get App</span></span>
+                    <div className="get-app-wrapper">
+                        <button ref={getAppRef} className="my-cards-btn d-flex align-items-center" onClick={getApp}>
+                            <img src="/assets/android.png" alt="android" className="android-btn-icon" />
+                            <span className="header-text">Get App</span>
+                        </button>
                         {showImage && (
                           <div className="get-app-dropdown">
                             <div className="get-app-content">
@@ -170,6 +196,8 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                           </div>
                         )}
                     </div>
+
+
                 
                     <div className="login-wrapper">
                         {uid && user?.ai_credits_remaining !== undefined && (
@@ -205,11 +233,13 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
                     </div>
 
-                    <div className="getapp-section d-flex align-items-center" onClick={getApp} style={{ marginRight: "12px" }}>
-                        <img src="/assets/android.png" alt="android" className="android-icon m-2" />
-                        <span className="header-text">Get App</span>
+                    <div className="get-app-wrapper mob-btn-fix">
+                        <button ref={getAppMobRef} className="my-cards-btn d-flex align-items-center" onClick={getApp}>
+                            <img src="/assets/android.png" alt="android" className="android-btn-icon" />
+                            <span className="header-text">Get App</span>
+                        </button>
                         {showImage && (
-                          <div className="get-app-dropdown">
+                          <div className="get-app-dropdown mobile-app-fix">
                             <div className="get-app-content">
                               <div className="get-app-left">
                                 <h3 className="get-app-title">Experience the full power of HiSAVE AI</h3>
@@ -230,6 +260,8 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                           </div>
                         )}
                     </div>
+
+
 
                     <div className="login-wrapper">
                         {uid && user?.ai_credits_remaining !== undefined && (

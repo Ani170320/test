@@ -365,32 +365,9 @@
         color: #475569 !important;
     }
 
-    .lap-tab .getapp-section {
-        flex: 1 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 4px !important;
-    }
-
-    .lap-tab .android-icon {
-        width: 18px !important;
-        height: 26px !important;
-        margin: 0 !important;
-    }
-
-    .lap-tab .getapp-section .header-text {
-        font-size: 10px !important;
-        font-weight: 800 !important;
-        color: #475569 !important;
-        margin-top: 2px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-    }
-
     .lap-tab .lap-get-app-text { display: none !important; }
     .lap-tab .mob-get-app-text { display: inline !important; }
+
 
     .lap-tab .login-wrapper {
         flex: 1 !important;
@@ -427,19 +404,25 @@
 
 
 /* GET APP DROPDOWN */
+.get-app-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
 .get-app-dropdown {
     position: absolute;
-    top: 75px;
+    top: 55px; /* Aligned with button height */
     right: 0;
     width: 360px;
     background: #ffffff;
-    border-radius: 24px;
+    border-radius: 20px;
     box-shadow: 0 25px 60px rgba(0,0,0,0.18);
-    padding: 28px;
+    padding: 24px;
     border: 1px solid #f1f5f9;
     z-index: 2000;
     animation: slideDownFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
 
 @keyframes slideDownFade {
     from {
@@ -618,6 +601,36 @@
 
 .nav-btn:hover {
   background: #ffffff;
+  border-color: #1D87C9;
+  color: #1D87C9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(29, 135, 201, 0.1);
+}
+
+.get-app-btn {
+    position: relative;
+    margin-right: 12px;
+}
+
+.android-btn-icon {
+    height: 18px;
+    width: auto;
+    object-fit: contain;
+    margin-right: 8px;
+}
+
+.mob-btn-fix {
+    margin-right: 12px !important;
+}
+
+.mobile-app-fix {
+    width: 320px !important;
+    top: 50px !important;
+    right: -50px !important;
+    padding: 20px !important;
+}
+
+
   border-color: #d1d5db;
   color: #111827;
   transform: translateY(-1px);
@@ -630,7 +643,7 @@
 
 .my-cards-btn {
   background: transparent;
-  color: #1D87C9;
+  color: #1D87C9 !important; /* Forces HiSAVE Blue consistency */
   border: 1.5px solid #1D87C9;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(29, 135, 201, 0.08); /* Soft shadow */
@@ -644,13 +657,28 @@
   outline: none;
 }
 
+.my-cards-btn .header-text {
+  color: #1D87C9 !important; /* Explicitly targets internal text */
+}
+
+
+.my-cards-btn .header-text {
+  color: #1D87C9 !important; /* Explicitly targets internal text */
+  transition: color 0.25s ease;
+}
+
 .my-cards-btn:hover {
   background: #1D87C9;
-  color: #ffffff;
+  color: #ffffff !important;
   border-color: #1D87C9;
   transform: translateY(-2px); /* Lift effect */
   box-shadow: 0 8px 20px rgba(29, 135, 201, 0.18); /* Stronger lift shadow */
 }
+
+.my-cards-btn:hover .header-text {
+  color: #ffffff !important;
+}
+
 
 .my-cards-btn:active {
   transform: scale(0.96); /* Click feedback */
