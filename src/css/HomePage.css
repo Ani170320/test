@@ -2200,9 +2200,12 @@
 .network-promo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 40px;
   padding: 10px;
+  max-width: 1360px;
+  margin: 0 auto;
 }
+
 
 .network-promo-card {
   position: relative;
@@ -2210,8 +2213,10 @@
   overflow: hidden;
   cursor: pointer;
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  aspect-ratio: 1.6 / 1; /* Colossus-Elite high-fidelity ratio */
-  max-width: 600px; /* Expansive colossus footprint */
+  aspect-ratio: 1.7 / 1; /* Titan-Elite Real-Card Ratio */
+  max-width: 700px; /* Titan-Elite colossus footprint */
+
+
   margin: 0 auto;
   box-shadow: none;
   display: flex;
@@ -2242,24 +2247,70 @@
     pointer-events: none;
 }
 
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 28px;
+    z-index: 4;
+}
 
-.promo-content-minimal {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px; /* Optimized gap for internal balance */
-  transition: all 0.4s ease;
-  z-index: 3;
-  padding: 32px 30px 32px 30px; /* Recalibrated padding to lift content */
+.card-chip-vessel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-chip-icon {
+    width: 44px;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.card-wireless-signal {
+    display: flex;
+    gap: 3px;
+}
+
+.card-wireless-signal .wave {
+    width: 2px;
+    height: 14px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 4px;
+}
+
+.card-wireless-signal .wave:nth-child(2) { height: 18px; }
+.card-wireless-signal .wave:nth-child(3) { height: 22px; }
+
+.card-wireless-signal.dark-waves .wave {
+    background: rgba(15, 23, 42, 0.4);
 }
 
 
 
-.card-network-logo {
-  height: 52px; /* Precision-scaled logo for clear visibility */
+.promo-content-minimal {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  transition: all 0.4s ease;
+  z-index: 3;
+  padding: 0 28px 42px 32px; /* Increased bottom padding for Air-Sync breathing room */
+}
+
+
+
+
+
+
+ .card-network-logo {
+  height: 82px; /* Titan-Authority Brand Height */
+
+
+
   width: auto;
   max-width: 180px;
   object-fit: contain;
@@ -2280,14 +2331,17 @@
 .card-text-group {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 12px; /* Recalibrated gap for Colossus clarity */
 }
+
+
 
 .promo-content-minimal h4 {
   font-family: 'Outfit', 'Inter', sans-serif;
-  font-size: 24px; /* Refined typographic weight for clarity */
+  font-size: 32px; /* Titan-Elite typographic weight */
   font-weight: 900;
+
   color: #ffffff;
   margin: 0;
   letter-spacing: 0.02em;
@@ -2301,15 +2355,16 @@
 
 
 .explore-txt {
-    font-size: 10px; /* Elite-Minimalist scale */
+    font-size: 13px; /* Titan-Minimalist scale */
     font-weight: 800;
     color: #ffffff;
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: 0.25em; /* Increased spacing for premium clarity */
-    background: rgba(255, 255, 255, 0.12);
-    padding: 6px 14px; /* Ultra-compact footprint */
+    letter-spacing: 0.3em;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 18px;
     border-radius: 40px;
+
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: none;

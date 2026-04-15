@@ -557,8 +557,16 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               
               <div className="network-promo-card visa" onClick={() => searchCategory('Visa')}>
                 <div className="shimmer-layer"></div>
-                <div className="promo-content-minimal">
+                <div className="card-top-row">
+                  <div className="card-chip-vessel">
+                    <img src="https://img.icons8.com/plasticine/100/sim-card-chip.png" alt="Chip" className="card-chip-icon" />
+                    <div className="card-wireless-signal">
+                       <div className="wave"></div><div className="wave"></div><div className="wave"></div>
+                    </div>
+                  </div>
                   <img src="/assets/Visa_Logo.png" alt="Visa" className="card-network-logo visa-logo-fix" />
+                </div>
+                <div className="promo-content-minimal">
                   <div className="card-text-group">
                     <h4>Visa</h4>
                     <p className="explore-txt">Explore Offers →</p>
@@ -566,10 +574,19 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 </div>
               </div>
 
+
               <div className="network-promo-card rupay" onClick={() => searchCategory('Rupay')}>
                 <div className="shimmer-layer"></div>
+                <div className="card-top-row">
+                   <div className="card-chip-vessel">
+                      <img src="https://img.icons8.com/plasticine/100/sim-card-chip.png" alt="Chip" className="card-chip-icon" />
+                      <div className="card-wireless-signal dark-waves">
+                         <div className="wave"></div><div className="wave"></div><div className="wave"></div>
+                      </div>
+                   </div>
+                   <img src="/assets/Rupay_Logo.png" alt="Rupay" className="card-network-logo" />
+                </div>
                 <div className="promo-content-minimal">
-                  <img src="/assets/Rupay_Logo.png" alt="Rupay" className="card-network-logo" />
                   <div className="card-text-group">
                     <h4 className="rupay-text-fix">Rupay</h4>
                     <p className="explore-txt rupay-btn-fix">Explore Offers →</p>
@@ -577,16 +594,26 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                 </div>
               </div>
 
+
               <div className="network-promo-card mastercard" onClick={() => searchCategory('Mastercard')}>
                 <div className="shimmer-layer"></div>
+                <div className="card-top-row">
+                   <div className="card-chip-vessel">
+                      <img src="https://img.icons8.com/plasticine/100/sim-card-chip.png" alt="Chip" className="card-chip-icon" />
+                      <div className="card-wireless-signal">
+                         <div className="wave"></div><div className="wave"></div><div className="wave"></div>
+                      </div>
+                   </div>
+                   <img src="/assets/Mastercard_Logo.png" alt="Mastercard" className="card-network-logo" />
+                </div>
                 <div className="promo-content-minimal">
-                  <img src="/assets/Mastercard_Logo.png" alt="Mastercard" className="card-network-logo" />
                   <div className="card-text-group">
                     <h4>Mastercard</h4>
                     <p className="explore-txt">Explore Offers →</p>
                   </div>
                 </div>
               </div>
+
 
 
 
