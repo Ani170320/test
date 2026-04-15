@@ -279,23 +279,14 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       const result = await HomeService.getData();
       let cats = result?.homePageCategoryImages || [];
 
-      // Remove 'All' and 'BankPlus' categories
-      cats = cats.filter((c: any) => c.name !== 'All' && c.name !== 'BankPlus' && c.name !== 'Bank Plus');
-
-      // Define card network categories
-      const cardNetworks = [
-        { name: 'Visa', icon: '/assets/Visa_Logo.png' },
-        { name: 'Mastercard', icon: '/assets/Mastercard_Logo.png' },
-        { name: 'Rupay', icon: '/assets/Rupay_Logo.png' }
-      ];
-
-      // Insert after 'Hotels' or at the beginning if Hotels not found
-      const hotelIdx = cats.findIndex((c: any) => c.name === 'Hotels');
-      if (hotelIdx !== -1) {
-        cats.splice(hotelIdx + 1, 0, ...cardNetworks);
-      } else {
-        cats.unshift(...cardNetworks);
-      }
+      // Remove networks and 'All'/'BankPlus' from general categories
+      const networksToSeparate = ['Visa', 'Mastercard', 'Rupay'];
+      cats = cats.filter((c: any) => 
+        c.name !== 'All' && 
+        c.name !== 'BankPlus' && 
+        c.name !== 'Bank Plus' &&
+        !networksToSeparate.includes(c.name)
+      );
 
       if (cats.length > 0) {
         setCategories(cats);
@@ -305,6 +296,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
       console.error('Error fetching homepage categories:', error);
     }
   };
+
 
 
   // ✅ REFINED PERSISTENT EXPIRY LOGIC (API Compatible)
@@ -558,8 +550,59 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         <SearchList onBack={() => { setShowSearchResults(false); setSearchTerm('') }} />
       ) : (
         <>
+        <div className="network-offers-section container mt-4">
+            <div className="network-promo-grid">
+              
+              <div className="network-promo-card visa" onClick={() => searchCategory('Visa')}>
+                <div className="shimmer-layer"></div>
+                <div className="promo-content-minimal">
+                  <img src="/assets/Visa_Logo.png" alt="Visa" className="card-network-logo visa-logo-fix" />
+                  <div className="card-text-group">
+                    <h4>Visa</h4>
+                    <p className="explore-txt">Explore Offers →</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="network-promo-card rupay" onClick={() => searchCategory('Rupay')}>
+                <div className="shimmer-layer"></div>
+                <div className="promo-content-minimal">
+                  <img src="/assets/Rupay_Logo.png" alt="Rupay" className="card-network-logo" />
+                  <div className="card-text-group">
+                    <h4 className="rupay-text-fix">Rupay</h4>
+                    <p className="explore-txt rupay-btn-fix">Explore Offers →</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="network-promo-card mastercard" onClick={() => searchCategory('Mastercard')}>
+                <div className="shimmer-layer"></div>
+                <div className="promo-content-minimal">
+                  <img src="/assets/Mastercard_Logo.png" alt="Mastercard" className="card-network-logo" />
+                  <div className="card-text-group">
+                    <h4>Mastercard</h4>
+                    <p className="explore-txt">Explore Offers →</p>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+          </div>
+
+
           {/* Always show categories instantly - either skeleton or slider */}
-          <div className="category-section-wrapper">
+          <div className="category-section-wrapper mt-4">
+            <h3 className="section-title-premium container mb-3">Explore Categories</h3>
             {categories.length > 0 ? (
               <Slider ref={sliderRef} {...settings}>
                 {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
@@ -584,6 +627,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
             )}
           </div>
+
 
 
 

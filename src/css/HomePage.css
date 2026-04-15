@@ -2115,3 +2115,217 @@
     border-radius: 16px;
   }
 }
+
+/* --- PREMIUM SECTION TITLES --- */
+.section-title-premium-bold {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px; /* Larger and bolder */
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.section-subtitle-premium {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+/* --- PREMIUM NETWORK CARDS (HIGH-FIDELITY MESH STYLE) --- */
+.network-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 10px;
+}
+
+.network-promo-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  aspect-ratio: 1.6 / 1; 
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Background Patterns for extra depth */
+.network-promo-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.promo-content-minimal {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: all 0.4s ease;
+  z-index: 3;
+  padding: 30px;
+}
+
+.card-network-logo {
+  height: 65px; 
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.visa-logo-fix {
+    filter: brightness(0) invert(1) drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+}
+
+.card-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.promo-content-minimal h4 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.explore-txt {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 20px;
+    border-radius: 40px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* --- VIBRANT MESH GRADIENTS (BRAND REFINED) --- */
+.network-promo-card.visa {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f71 50%, #1e3a8a 100%);
+}
+
+.network-promo-card.mastercard {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0d0d0d 100%);
+}
+
+.network-promo-card.rupay {
+  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #e8edf4 100%);
+  border: 1px solid #94a3b8;
+}
+
+.rupay-text-fix {
+    color: #1e1b4b !important;
+}
+
+.rupay-btn-fix {
+    background: rgba(30, 27, 75, 0.1) !important;
+    color: #1e1b4b !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+
+
+
+
+
+
+/* High-fidelity decorative circle */
+.network-promo-card::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* --- AURORA SHIMMER ANIMATION --- */
+.network-promo-card .shimmer-layer {
+  position: absolute;
+  top: 0; left: -150%;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: auroraSweep 6s infinite ease-in-out;
+  z-index: 2;
+}
+
+@keyframes auroraSweep {
+  0% { left: -150%; opacity: 0; }
+  20% { opacity: 1; }
+  40% { left: 150%; opacity: 0; }
+  100% { left: 150%; opacity: 0; }
+}
+
+/* --- HOVER EFFECTS --- */
+.network-promo-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.3);
+}
+
+.network-promo-card:hover .card-network-logo {
+  transform: scale(1.12) rotate(-2deg);
+}
+
+.network-promo-card:hover .explore-txt {
+  background: #ffffff;
+  color: #1e3a8a;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 992px) {
+  .network-promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .network-promo-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+
+
+
+

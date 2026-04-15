@@ -7,7 +7,14 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 // Auto-reload the page when a new version is deployed and old chunks are missing
 window.addEventListener('error', (e) => {
-  if (e.message.includes('Loading chunk') || e.message.includes('CSS chunk')) {
+  const message =
+    typeof e.message === 'string'
+      ? e.message
+      : typeof e.error?.message === 'string'
+      ? e.error.message
+      : '';
+
+  if (message.includes('Loading chunk') || message.includes('CSS chunk')) {
     window.location.reload();
   }
 }, true);

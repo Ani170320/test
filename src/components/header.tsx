@@ -6,6 +6,8 @@ import '../css/header.css'
 
 import { useAuth } from '../context/AuthContext';
 import { useSearch } from '../context/SearchContext';
+import AiHeaderSearch from './AiHeaderSearch';
+
 
 const HiSaveAILogo = () => (
   <svg width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="ai-logo-svg">
@@ -97,29 +99,23 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
             {/* ================= DESKTOP HEADER ================= */}
             <div className='lap-tab header-section'> 
                                 
-                <div className="logo-section">
-                    <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
-                </div>
-                <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
-                    <span className="my-cards-icon">💳</span> My Cards
-                </button>
-                <div className="mob-search-section-1">
-                    <div className='search-img-1'>
-                        <img src="/assets/search.png" alt="Search" className="search-icon-1 w-5 h-5 mr-2" />
-                    </div>  
-                    
-                    <div>
-                        <input 
-                            type="text" 
-                            placeholder="Search" 
-                            value={searchTerm} 
-                            className="search-bar"
-                            onChange={handleInputChange}
-                        />
+                <div className="header-left-group">
+                    <div className="logo-section">
+                        <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                     </div>
+                    <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
+                        <span className="my-cards-icon">💳</span> My Cards
+                    </button>
                 </div>
+                
+                <AiHeaderSearch 
+                    onPromptAuth={() => onLoginClick()} 
+                />
 
-                <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
+
+
+                <div className="right-section d-flex align-items-center">
+
 
                     {/* ✅ HiSave AI Button */}
                     <div className="ai-logo-wrapper" onClick={goToAi} title="HiSAVE AI">
@@ -183,7 +179,8 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                    <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                 </div>
 
-                <div className="right-section d-flex flex-grow-1 justify-content-end align-items-center">
+                <div className="right-section d-flex align-items-center">
+
 
                     {/* ✅ AI Button Mobile */}
                     <div className="ai-logo-wrapper" style={{ marginRight: "12px" }} onClick={goToAi} title="HiSAVE AI">

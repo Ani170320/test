@@ -58,6 +58,8 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   const [input, setInput] = useState("");
   const [showChat, setShowChat] = useState(false);
 
+
+
   // Get credits exclusively from backend mapping to ai_credits_remaining without fake defaults
   // Only treat credits as 0 if the user is explicitly loaded and has no credits.
   // We use null to indicate 'unknown/loading' state to avoid premature blocking.
@@ -67,6 +69,14 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
+
+  useEffect(() => {
+    // We only force showChat if the user sends a message or if messages change 
+    // but the user wants to start on the home page usually.
+    // For now, let's keep it false until a new message is handled.
+  }, []);
+
+
 
   const handleSend = async (text?: string) => {
     const messageText = text ?? input;
@@ -202,24 +212,32 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       <div className="ai-chat">
 
         <div className="ai-mobile-header">
-          {/* ... header content ... */}
-          <button
-            className="back-button"
-            style={{ marginBottom: 0, width: '36px', height: '36px' }}
-            onClick={() => {
-              if (showChat) {
-                setShowChat(false);
-              } else {
-                navigate(-1);
-              }
-            }}
-          >
-            <FaArrowLeft />
-          </button>
+          <div className="ai-header-left-group">
+            <button
+              className="back-button"
+              style={{ marginBottom: 0, width: '36px', height: '36px', background: '#333', color: '#fff' }}
+              onClick={() => {
+                if (showChat) {
+                  setShowChat(false);
+                } else {
+                  navigate(-1);
+                }
+              }}
+            >
+              <FaArrowLeft />
+            </button>
 
-          <div className="ai-brand" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
-            <HiSaveAILogo />
-            <span className="ai-brand-text"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
+            <div className="ai-logo-text-group">
+               <div className="ai-logo-mini-container">
+                  <HiSaveAILogo />
+               </div>
+               <span className="ai-brand-name">
+                 <span className="brand-hi">Hi</span>
+                 <span className="brand-save">SAVE</span> 
+                 <span className="brand-ai">AI</span>
+               </span>
+            </div>
+
           </div>
 
           <div className="ai-header-right">
@@ -232,41 +250,39 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   View Plans
                 </button>
 
-                <div 
-                  className={`ai-credit-pill ${credits < 5 ? 'low-credits-badge' : ''}`}
-                  title="1 prompt = 1 credit"
-                >
-                   <span className="credit-icon">✨</span>
-                   <span className="credit-count">{credits} Credits Left</span>
+                <div className="ai-credits-status-btn">
+                   <span className="dot">●</span> {credits} Credits Left
+                </div>
+
+                <div className="ai-header-icons">
+                  <img
+                    src={trashIcon}
+                    alt="Clear"
+                    title="Clear Chat"
+                    className="ai-header-icon"
+                    onClick={() => {
+                      clearChat();
+                      setShowChat(false);
+                    }}
+                  />
+                  <img
+                    src={refreshIcon}
+                    alt="Refresh"
+                    title="Refresh data"
+                    className="ai-header-icon"
+                    onClick={() => window.location.reload()}
+                  />
                 </div>
               </div>
-              <span className="ai-sub-info">Get more credits</span>
-            </div>
-
-            <div className="ai-header-icons">
-              <img
-                src={trashIcon}
-                alt="Clear"
-                title="Clear Chat"
-                className="ai-header-icon"
-                onClick={() => {
-                  clearChat();
-                  setShowChat(false);
-                }}
-              />
-              <img
-                src={refreshIcon}
-                alt="Refresh"
-                title="Refresh data"
-                className="ai-header-icon"
-                onClick={() => window.location.reload()}
-              />
             </div>
           </div>
         </div>
 
 
+
         <div className="ai-chat-body">
+
+
           {isOutOfCredits && (
             <div className="ai-locked-overlay">
               <div className="ai-locked-card v2">
@@ -304,36 +320,81 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
           )}
 
 
-          {!showChat && (
-            <div className={`ai-home-content ${credits <= 0 ? 'credits-locked' : ''}`}>
-              <div className="ai-mobile-title">
-                <h2>
-                  Top Offers Available On <br />
-                  <span>Your Cards, Top Brands</span>
-                </h2>
+          {!showChat ? (
+            <div className={`ai-landing-hub ${credits <= 0 ? 'credits-locked' : ''}`}>
+              
+              <div className="ai-hero-mission-block">
+                <h1 className="ai-hero-mission-title">
+                  TOP OFFERS AVAILABLE ON <span className="highlight">YOUR CARDS, TOP BRANDS</span>
+                </h1>
+                <div className="ai-usage-hint-text">
+                   💡 1 prompt = 1 credit
+                </div>
               </div>
 
-              <div className="ai-horizontal-scroll">
-                {options.map((item, index) => (
-                  <div
-                    key={index}
-                    className={`ai-mobile-card ${item.label === "Add Cards" ? 'ai-card-primary' : ''}`}
-                    onClick={() => optionClick(item.label)}
-                  >
-                    <img src={item.icon} alt={item.label} />
-                    <div className="ai-card-content">
-                      <span className="ai-card-label">{item.label}</span>
-                      {item.label === "Add Cards" && (
-                        <span className="ai-card-subtext">Unlock personalized offers</span>
-                      )}
+              {/* Central Hub Container */}
+              <div className="ai-central-action-stack">
+
+
+                {/* Search Hub (Primary Position) */}
+                <div className="ai-chat-search-panel middle-position pop-entry delay-1">
+                   <div className="ai-chat-searchbar-container">
+                     <input
+                       className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
+                       value={input}
+                       placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
+                       onChange={(e) => setInput(e.target.value)}
+                       onKeyDown={handleKeyDown}
+                       disabled={!!isOutOfCredits}
+                     />
+                     <button
+                       className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
+                       onClick={() => handleSend()}
+                       disabled={!input.trim() || loading || credits <= 0}
+                     >
+                       <span className="ai-sparkle-btn-icon">✨</span>
+                     </button>
+                   </div>
+                </div>
+                
+                {/* Hero Card: Add Cards (Below Search) */}
+                <div className="ai-hero-action-box pop-entry delay-2">
+                  {options.filter(o => o.label === "Add Cards").map((item, index) => (
+                    <div
+                      key={index}
+                      className="ai-compact-hero-card"
+                      onClick={() => optionClick(item.label)}
+                    >
+                      <img src={item.icon} alt={item.label} className="hero-card-icon-mini" />
+                      <div className="ai-card-content">
+                        <span className="hero-card-label-mini">{item.label}</span>
+                        <span className="hero-card-subtext-mini">Unlock personalized offers</span>
+                      </div>
+                      <div className="hero-card-arrow-mini">→</div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                {/* Suggestions Grid */}
+                <div className="ai-suggestions-grid pop-entry delay-3">
+
+                  {options.filter(o => o.label !== "Add Cards").map((item, index) => (
+                    <div
+                      key={index}
+                      className="ai-compact-feature-box"
+                      onClick={() => optionClick(item.label)}
+                    >
+                      <img src={item.icon} alt={item.label} className="feature-mini-icon" />
+                      <span className="feature-label">{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+
               </div>
             </div>
-          )}
+          ) : (
 
-          {showChat && (
+
             <div className={`ai-chat-communication ${credits <= 0 ? 'credits-locked' : ''}`}>
               <div className="ai-chat-message-list">
                 {messages.map((msg) => (
@@ -380,38 +441,42 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
                 {loading && (
                   <div className="ai-chat-system-text-message-block">
-                    <div className="ai-chat-system-text-message">
-                      Typing...
+                    <div className="ai-typing-indicator">
+                      <div className="typing-dot"></div>
+                      <div className="typing-dot"></div>
+                      <div className="typing-dot"></div>
                     </div>
                   </div>
                 )}
 
+
                 <div ref={messageEndRef} />
               </div>
+
+              {/* Search Bar at Bottom when Chatting */}
+              <div className="ai-chat-search-panel anchored-bottom">
+                 <div className="ai-chat-searchbar-container">
+                   <input
+                     className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
+                     value={input}
+                     placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
+                     onChange={(e) => setInput(e.target.value)}
+                     onKeyDown={handleKeyDown}
+                     disabled={!!isOutOfCredits}
+                   />
+                   <button
+                     className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
+                     onClick={() => handleSend()}
+                     disabled={!input.trim() || loading || credits <= 0}
+                   >
+                     <span className="ai-sparkle-btn-icon">✨</span>
+                   </button>
+                 </div>
+              </div>
+
             </div>
           )}
 
-          <div className="ai-chat-search-panel">
-            <div className="ai-usage-hint">💡 1 prompt = 1 credit</div>
-            <div className="ai-chat-searchbar-container">
-              <input
-                className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
-                value={input}
-                placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                disabled={!!isOutOfCredits}
-              />
-
-              <button
-                className="ai-chat-search-button"
-                onClick={() => handleSend()}
-                disabled={!input.trim() || loading || credits <= 0}
-              >
-                <img src={sendIcon} alt="Send" />
-              </button>
-            </div>
-          </div>
         </div>
 
       </div>

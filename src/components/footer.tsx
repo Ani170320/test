@@ -71,7 +71,7 @@ const Footer = () => {
                 </p>
                 <div className="mt-4">
                     <h3 className="footer-headtext">Contact US</h3>
-                    <p className="footer-text contact-number">+91 95999 98998</p>
+                    <p className="footer-text contact-number">+91-95999 99898 </p>
                 </div>
             </div>
 

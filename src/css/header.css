@@ -8,21 +8,28 @@
     left: 0;
     z-index: 1000;
     width: 100%;
-    height: 92px;
+    height: 80px; /* Reduced height */
+    display: flex;
     justify-content: space-between;
-    padding: 12px 32px;
+    padding: 0 32px; /* Reduced padding to move logo left */
     background: #FFFFFF;
     align-items: center;
-    gap: 15px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
+
+.header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
 .logo-section {
-    width: 250px;
-    height: 80px; /* Increased height to accommodate text */
     display: flex;
     align-items: center;
 }
+
 
 .flex-direction-column {
     flex-direction: column !important;
@@ -155,22 +162,37 @@
 .getapp-section,
 .cart-section,
 .header-logo {
+    height: 42px; /* A bit smaller size */
     cursor: pointer;
     position: relative;
+    display: block;
 }
+
 
 .login-section {
-    width: 100%;
-    height: 37px;
-    padding: 5px 17px;
-    border-radius: 48px;
+    min-width: 100px;
+    height: 34px; /* Slightly smaller */
+    padding: 2px 16px;
+    border-radius: 50px;
     background: #1D87C9;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
 }
 
-.right-section {
-    gap: 10%;
+.login-section:hover {
+    background: #156da3;
 }
+
+
+.right-section {
+    gap: 40px; /* Increased gap to resolve congestion */
+    flex-grow: 0 !important; /* Stop it from growing too much */
+}
+
+
 
 .mob {
     display: none;
@@ -178,19 +200,19 @@
 
 /* RESPONSIVE */
 
-@media screen and (min-width: 1024px) and (max-width: 1128px) {
-    .mob-search-section-1 {
-        width: 405px;
-        height: 52px;
+@media screen and (min-width: 1024px) and (max-width: 1280px) {
+    .header-ai-search-container {
+        max-width: 500px;
+        margin: 0 15px;
     }
 }
 
 @media screen and (min-width: 735px) and (max-width: 1024px) {
-
-    .mob-search-section-1 {
-        width: 305px;
-        height: 52px;
+    .header-ai-search-container {
+        max-width: 350px;
+        margin: 0 10px;
     }
+
 
     .right-section {
         gap: 10px !important;
@@ -668,28 +690,152 @@
     object-fit: contain;
 }
 
-/* AI CREDITS INDICATOR */
+/* AI CREDITS INDICATOR - PREMIUM UPGRADE */
 .header-credits-pill {
     position: absolute;
-    top: -8px;
-    right: -8px;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    color: #0369a1;
-    padding: 1px 6px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: 800;
+    top: -14px;
+    right: -4px; 
+
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+
+    border: 1.5px solid #ffffff;
+    color: #000;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 900;
     white-space: nowrap;
     z-index: 5;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 12px rgba(255, 165, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    animation: premiumGlow 2s infinite alternate ease-in-out;
+}
+
+@keyframes premiumGlow {
+    from { box-shadow: 0 4px 12px rgba(255, 165, 0, 0.4); transform: scale(1); }
+    to { box-shadow: 0 6px 20px rgba(255, 165, 0, 0.6); transform: scale(1.05); }
+}
+
+.header-credits-pill.low {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    border-color: #fecaca;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+}
+
+
+/* AI HEADER SEARCH STYLES - COMPACT & CENTERED */
+.header-ai-search-container {
+    flex: 1; 
+    max-width: 680px; /* Reduced for a tighter, more centered look */
+    margin: 0 40px; /* Added side margins to ensure breathing room between islands */
+}
+
+
+
+
+.header-ai-searchbar-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(248, 250, 252, 0.7);
+    backdrop-filter: blur(8px); /* Glassmorphism */
+    border: 2px solid #edf2f7;
+    border-radius: 40px; /* Super pill shape */
+    padding: 5px 8px 5px 24px;
+    height: 60px; /* Taller for premium feel */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.header-ai-searchbar-wrapper:focus-within {
+    background: #ffffff;
+    border-color: #1D87C9;
+    box-shadow: 0 15px 40px -10px rgba(29, 135, 201, 0.2), 0 0 12px rgba(29, 135, 201, 0.1);
+    transform: translateY(-1px);
+}
+
+.header-ai-input {
+
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px; /* Slightly larger */
+    font-weight: 500;
+    color: #1e293b;
+}
+
+
+.header-ai-input::placeholder {
+    color: #94a3b8;
+}
+
+.header-ai-send-btn-pill {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 18px;
+}
+
+.header-ai-send-btn-pill.sc-active {
+    background: linear-gradient(135deg, #1D87C9 0%, #1d4ed8 100%);
+    color: white;
+    box-shadow: 0 0 15px rgba(29, 135, 201, 0.6), 0 0 30px rgba(29, 135, 201, 0.2);
+    transform: scale(1.1);
+    animation: sparklePulse 1.5s infinite alternate;
+}
+
+@keyframes sparklePulse {
+    0% { filter: brightness(1) drop-shadow(0 0 2px white); }
+    100% { filter: brightness(1.2) drop-shadow(0 0 8px white); }
+}
+
+.ai-sparkle-btn-icon {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.header-credits-pill.low {
-    background: #fff7ed;
-    border-color: #fb923c;
-    color: #c2410c;
+.header-ai-send-btn-pill:disabled {
+    cursor: default;
+    opacity: 0.5;
 }
+
+
+/* Ensure mobile header search also uses new component well */
+@media screen and (max-width: 768px) {
+    .header-ai-search-container {
+        max-width: 100%;
+        margin: 10px 0 0 0;
+        order: 4;
+    }
+    
+    .header-ai-searchbar-wrapper {
+        height: 50px;
+        padding: 4px 4px 4px 14px;
+    }
+    
+    .header-ai-icon-bg {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+    }
+    
+    .header-ai-send-btn-pill {
+        width: 38px;
+        height: 38px;
+    }
+}
+
