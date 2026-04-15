@@ -1,6 +1,7 @@
 /* premium footer layout */
 .footer-wrapper {
-  background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%); /* Premium Cobalt-Steel Slight-Dark depth */
+  background: linear-gradient(180deg, #e0f2fe 0%, #94a3b8 100%); /* Skyblue-Grey High-Fidelity atmosphere */
+
   color: #1a202c;
   padding: 80px 32px 60px;
   border-top: none; /* Borders removed */

@@ -3,8 +3,9 @@
 .policy-layout {
   width: 100%;
   padding: 40px 80px 60px;
-  background: white;
+  background: transparent;
 }
+
 
 /* ================= CONTENT AREA ================= */
 

@@ -6,8 +6,9 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  background-color: #dbeafe; /* More Darker Premium Light Blue */
+  background-color: #ffffff; /* Pure Crystalline White foundation */
 }
+
 
 
 
@@ -37,8 +38,11 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100vh;
-  background: #dbeafe;
+  background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+  background-attachment: fixed;
 }
+
+
 
 
 
@@ -50,8 +54,11 @@ body,
   padding: 0;
   width: 100%;
   overflow-x: hidden;
-  background: #dbeafe;
+  background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+  background-attachment: fixed;
 }
+
+
 
 
 
