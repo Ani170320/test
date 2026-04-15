@@ -213,13 +213,14 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
         <div className="ai-mobile-header">
           <div className="ai-header-left-group">
-            <div className="back-header" style={{ marginBottom: 0 }} onClick={() => {
+            <div style={{ display: 'flex', alignItems: 'center', gap: '48px', cursor: 'pointer' }} onClick={() => {
                 if (showChat) {
                   setShowChat(false);
                 } else {
                   navigate(-1);
                 }
               }}>
+
               <button className="back-button">
                 <FaArrowLeft />
               </button>

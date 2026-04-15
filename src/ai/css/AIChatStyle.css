@@ -245,8 +245,11 @@ body {
     letter-spacing: -0.5px;
     display: flex;
     align-items: center;
+    line-height: 1; /* Crystalline baseline sync */
+    padding-top: 1px; /* Precision vertical nudge */
     gap: 2px;
 }
+
 
 
 .brand-hi {
