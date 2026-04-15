@@ -249,9 +249,23 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   View Plans
                 </button>
 
-                <div className="ai-credits-status-btn">
-                   <span className="dot">●</span> {credits} Credits Left
+                <div className={`ai-credits-energy-plate ${
+                  credits === 0 ? "status-red" : 
+                  (credits !== null && credits <= 5) ? "status-yellow" : 
+                  "status-blue"
+                }`}>
+                   <div className="power-logo-container">
+                      <span className="power-bolt">⚡</span>
+                   </div>
+                   <div className="energy-text">
+                      <span className="energy-value">{credits} Credits</span>
+                   </div>
+
+
+
                 </div>
+
+
 
                 <div className="ai-header-icons">
                   <img

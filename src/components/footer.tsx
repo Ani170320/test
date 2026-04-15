@@ -77,7 +77,9 @@ const Footer = () => {
 
             {/* Right Column */}
             <div className="footer-col right-sect">
+                <h3 className="footer-headtext">Policies</h3>
                 <div className='link-group'>
+
                     <Link to="/terms-conditions" className="footer-link">T&C</Link>
                     <Link to="/about-us" className="footer-link">About us</Link>
                     <Link to="/privacy-policy" className="footer-link">Privacy policy</Link>

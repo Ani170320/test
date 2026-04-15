@@ -25,15 +25,19 @@
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px; /* High-fidelity tight spacing */
+  align-items: flex-start; /* Perfect left alignment */
 }
 
+
 .footer-logo img {
-  height: 52px;
+  height: 38px; /* Refined compact logo */
   width: auto;
   object-fit: contain;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+  display: block;
 }
+
 
 .footer-headtext {
   font-family: 'Inter', sans-serif;
@@ -100,10 +104,11 @@
 }
 
 .footer-legal {
-  margin-top: 24px;
-  padding-top: 24px;
+  margin-top: 16px; /* High-fidelity tight sync */
+  padding-top: 12px;
   border-top: 1px solid rgba(0, 0, 0, 0.08); /* Mist-Stroke separation */
 }
+
 
 
 

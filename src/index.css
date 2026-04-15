@@ -6,8 +6,10 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  background-color: #DCE4EF; /* Premium Arctic-Steel Light Blue */
+  background-color: #dbeafe; /* More Darker Premium Light Blue */
 }
+
+
 
 body {
   font-family: 'Inter', sans-serif;
@@ -35,8 +37,10 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100vh;
-  background: #DCE4EF;
+  background: #dbeafe;
 }
+
+
 
 /* src/index.css */
 html,
@@ -46,8 +50,10 @@ body,
   padding: 0;
   width: 100%;
   overflow-x: hidden;
-  background: #DCE4EF;
+  background: #dbeafe;
 }
+
+
 
 
 
@@ -75,8 +81,9 @@ body,
 
 /* GLOBAL HEADER OFFSET */
 .content-offset {
-  padding-top: 92px;
+  padding-top: 80px; /* Seamless floor alignment */
 }
+
 
 .content-wrapper {
   padding: 0 20px;
@@ -84,19 +91,22 @@ body,
 
 @media screen and (max-width: 768px) {
   .content-offset {
-    padding-top: 175px;
+    padding-top: 160px; /* Mobile stack alignment */
   }
 }
+
 
 /* GLOBAL BACK NAVIGATION HUB */
 .back-header {
   display: flex !important;
-  align-items: center !important;
-  gap: 12px;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 16px;
   cursor: pointer;
   transition: opacity 0.2s ease;
   margin-bottom: 24px;
 }
+
 
 .back-header:hover {
   opacity: 0.85;
