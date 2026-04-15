@@ -8,22 +8,27 @@
     left: 0;
     z-index: 1000;
     width: 100%;
-    height: 80px; /* Reduced height */
+    height: 80px;
     display: flex;
     justify-content: space-between;
-    padding: 0 32px; /* Reduced padding to move logo left */
-    background: #FFFFFF;
+    padding: 0 16px; /* Moved logo further left */
+    background: #f0f7ff; /* Enhanced Luminous Soft-Blue tint */
+
     align-items: center;
     box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
 
-.header-left-group {
+
+.nav-main-cluster {
     display: flex;
     align-items: center;
-    gap: 30px;
-    flex-shrink: 0;
+    gap: 64px;
+    flex-grow: 1; /* Stretch as it was before */
+    margin-right: 48px; /* Buffer before right actions */
 }
+
+
 
 .logo-section {
     display: flex;
@@ -162,11 +167,12 @@
 .getapp-section,
 .cart-section,
 .header-logo {
-    height: 42px; /* A bit smaller size */
+    height: 38px; /* Refined small size */
     cursor: pointer;
     position: relative;
     display: block;
 }
+
 
 
 .login-section {
@@ -202,8 +208,10 @@
 
 @media screen and (min-width: 1024px) and (max-width: 1280px) {
     .header-ai-search-container {
-        max-width: 500px;
-        margin: 0 15px;
+        flex-grow: 1;
+        margin: 0 32px;
+        position: relative;
+        z-index: 1001;
     }
 }
 
@@ -730,9 +738,10 @@
 /* AI HEADER SEARCH STYLES - COMPACT & CENTERED */
 .header-ai-search-container {
     flex: 1; 
-    max-width: 680px; /* Reduced for a tighter, more centered look */
-    margin: 0 40px; /* Added side margins to ensure breathing room between islands */
+    max-width: none; /* Stretching as it was before */
+    margin: 0 40px;
 }
+
 
 
 

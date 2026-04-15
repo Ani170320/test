@@ -99,18 +99,19 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
             {/* ================= DESKTOP HEADER ================= */}
             <div className='lap-tab header-section'> 
                                 
-                <div className="header-left-group">
+                <div className="nav-main-cluster">
                     <div className="logo-section">
                         <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                     </div>
                     <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
                         <span className="my-cards-icon">💳</span> My Cards
                     </button>
+                    
+                    <AiHeaderSearch 
+                        onPromptAuth={() => onLoginClick()} 
+                    />
                 </div>
-                
-                <AiHeaderSearch 
-                    onPromptAuth={() => onLoginClick()} 
-                />
+
 
 
 

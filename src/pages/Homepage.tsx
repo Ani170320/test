@@ -124,6 +124,15 @@ const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
   return { deals, remaining };
 };
 
+const networkFlashDeals = [
+  { id: 'visa-1', network: 'Visa', title: 'Visa Infinite Exclusive', deal: '50% Off Luxury Dining', desc: 'Unlock elite savings on gourmet experiences.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'PREMIUM', image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=800' },
+  { id: 'visa-2', network: 'Visa', title: 'Visa Signature Offers', deal: 'Buy 1 Get 1 on Flights', desc: 'Secure the best airfare deals for your next trip.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'TRAVEL', image: 'https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?auto=format&fit=crop&q=80&w=800' },
+  { id: 'mc-1', network: 'Mastercard', title: 'Priceless Mastercard', deal: 'Extra 40% on Fashion', desc: 'The world of high fashion, now pricelessly affordable.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'ELITE', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800' },
+  { id: 'mc-2', network: 'Mastercard', title: 'Mastercard World Elite', deal: 'Free Airport Lounges', desc: 'Travel in comfort with world-class lounge access.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'LIFESTYLE', image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=800' },
+  { id: 'rupay-1', network: 'Rupay', title: 'Rupay Select Rewards', deal: 'Flat ₹2000 Cashback', desc: 'Exclusive cashback on all your major card spends.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'CASHBACK', image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e12?auto=format&fit=crop&q=80&w=800' },
+  { id: 'rupay-2', network: 'Rupay', title: 'Rupay Platinum Deals', deal: '30% Off Grocery Splurge', desc: 'Making every daily essential a deal worth choosing.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'REWARDS', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800' }
+];
+
 const CardNetworkHighlights = () => (
   <div className="card-network-highlight">
     <span className="network-label">Works with:</span>
@@ -602,7 +611,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
 
           {/* Always show categories instantly - either skeleton or slider */}
           <div className="category-section-wrapper mt-4">
-            <h3 className="section-title-premium container mb-3">Explore Categories</h3>
+
             {categories.length > 0 ? (
               <Slider ref={sliderRef} {...settings}>
                 {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
@@ -652,46 +661,60 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                       </div>
                       <div className="flash-deals-container container pt-4">
                         <Slider className="flash-slider" {...{
-                          infinite: offers.length > 2,
+                          infinite: true,
                           slidesToShow: 2,
                           slidesToScroll: 1,
                           autoplay: true,
-                          autoplaySpeed: 3000,
-                          pauseOnHover: false,
+                          autoplaySpeed: 3500,
+                          pauseOnHover: true,
                           arrows: true,
                           dots: false,
-
                           nextArrow: <FlashNextArrow />,
                           prevArrow: <FlashPrevArrow />,
                           responsive: [
                             {
-                              breakpoint: 992,
+                              breakpoint: 1024,
+                              settings: {
+                                slidesToShow: 2,
+                              }
+                            },
+                            {
+                              breakpoint: 768,
                               settings: {
                                 slidesToShow: 1,
                               }
                             }
                           ]
                         }}>
-                          {flashDeals.map((deal: any) => (
-                            <div key={deal.offerId} className="px-3">
-                              <div className={`flash-card-premium ${deal.isExpiring ? 'expiring' : ''}`}>
-                                <div className="flash-premium-content">
-                                  <div className="flash-premium-text-block">
-                                    <h4 className="flash-premium-title">{deal.shortTitle || "Up to 50% Off"}</h4>
-                                    <p className="flash-premium-subtitle">On {deal.merchantName}</p>
-                                  </div>
-                                </div>
+                          {networkFlashDeals.map((deal) => (
+                            <div key={deal.id} className="px-3">
+                              <div 
+                                className="network-flash-card" 
+                                onClick={() => searchCategory(deal.network)}
+                                style={{
+                                  background: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('${deal.image}')`,
+                                  backgroundSize: 'cover',
+                                  backgroundPosition: 'center'
+                                }}
 
-                                <div className="flash-premium-image">
-                                  <img src={deal.offerImageLink || deal.sourceImageLink} alt={deal.merchantName} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                              >
+                                <div className="nfc-image-overlay"></div>
+                                <div className="nfc-network-badge">
+                                  <img src={deal.logo} alt={deal.network} />
                                 </div>
-
-                                <button className="flash-premium-btn" onClick={() => navigate(`/offer-details/${deal.offerId}`, { state: { offer: deal } })}>Grab Deal</button>
+                                <div className="nfc-content">
+                                  <span className="nfc-tag" style={{ color: deal.color }}>{deal.tag}</span>
+                                  <h4 className="nfc-title">{deal.title}</h4>
+                                  <p className="nfc-deal">{deal.deal}</p>
+                                  <p className="nfc-desc">{deal.desc}</p>
+                                </div>
+                                <div className="nfc-glow" style={{ backgroundColor: deal.color }}></div>
                               </div>
                             </div>
                           ))}
                         </Slider>
                       </div>
+
                     </div>
 
                     {offers.length > 0 && (
