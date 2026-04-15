@@ -919,4 +919,59 @@
   font-weight: 600 !important;
 }
 
+/* ================= MOBILE RESPONSIVE (ZERO-CONGESTION) ================= */
+
+@media (max-width: 600px) {
+  .mycards-modal, .addcard-modal {
+    width: 95% !important;
+    padding: 24px 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .mycards-tabs .tab, .addcard-tabs .tab {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .saved-cards-list {
+    grid-template-columns: 1fr !important; /* Single column to eliminate congestion */
+    gap: 16px !important;
+    max-height: 60vh !important;
+  }
+
+  .saved-card-item-mobile {
+    height: auto !important; /* Allow card to grow with content on mobile */
+    min-height: 150px !important;
+    padding: 16px !important;
+  }
+
+  .card-quad-layout {
+    gap: 16px 8px !important; /* Increased vertical gap for breathing room */
+  }
+
+  .quad-val {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    word-break: break-word; /* Prevent overflow of long bank/card names */
+  }
+
+  .quad-label {
+    font-size: 9px !important;
+  }
+
+  .quad-bank-logo {
+    height: 22px !important;
+  }
+
+  .quad-network-logo {
+    height: 16px !important;
+  }
+
+  .mycards-close-btn {
+    top: 16px !important;
+    right: 16px !important;
+  }
+}
+
+
 
