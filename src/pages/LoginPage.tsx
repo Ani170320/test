@@ -61,6 +61,14 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
         }
     };
 
+    const handleOtpKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Backspace' && !otp[index] && index > 0) {
+            const prevInput = document.getElementById(`otp-${index - 1}`);
+            if (prevInput) (prevInput as HTMLInputElement).focus();
+        }
+    };
+
+
     const handleOtpSubmit = async () => {
         setLoading(true)
         const fullOtp = otp.join('');
@@ -180,9 +188,11 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
                         <div className="otp-inputs">
                         {otp.map((digit, index) => (
                             <input key={index} id={`otp-${index}`} type="text" maxLength={1} value={digit} 
-                            onChange={(e) => handleOtpChange(index, e.target.value)} />
+                            onChange={(e) => handleOtpChange(index, e.target.value)}
+                            onKeyDown={(e) => handleOtpKeyDown(index, e)} />
                         ))}
                         </div>
+
                         {error && <p className="error-message">{error}</p>}
 
                         <button className="resend-otp" onClick={handleResendOtp}>

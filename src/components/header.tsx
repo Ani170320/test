@@ -43,6 +43,10 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick, onAiClick }) => {
     const [isLoading, setLoading] = useState(false);
     const [showImage, setShowImage] = useState(false);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+
+
     
     const navigate = useNavigate();
     
@@ -56,6 +60,27 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
           setShowSearchResults(false);
         }
     }, [searchTerm, setShowSearchResults]);
+
+    // Handle clicks outside the profile dropdown to close it
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            const profileWrapper = document.querySelector('.login-wrapper');
+            if (profileWrapper && !profileWrapper.contains(event.target as Node)) {
+                setIsProfileOpen(false);
+            }
+        };
+
+        if (isProfileOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        } else {
+            document.removeEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isProfileOpen]);
+
           
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const term = e.target.value;
@@ -74,12 +99,23 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
         }
     };
 
+    const toggleProfile = () => {
+        if (uid) {
+            setIsProfileOpen(!isProfileOpen);
+        } else {
+            onLoginClick();
+        }
+    };
+
+
     const handleLogout = () => {
         setLoading(true);
         logout();
         navigate('/');
         setLoading(false);
+        setShowLogoutConfirm(false);
     };
+
     
     const goToHome = () => {
         navigate('/')
@@ -158,18 +194,20 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                                 ⚡{user.ai_credits_remaining}
                             </div>
                         )}
-                        <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
+                        <div className="login-section" onClick={toggleProfile}>
                             <span className="header-text login-text">
                                 {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
                         {uid && (
-                            <ul className="profile-dropdown">
-                                <li onClick={onProfileClick}>{user?.user_name || "My Profile"}</li>
-                                <li onClick={handleLogout}>Logout</li>
+                            <ul className={`profile-dropdown ${isProfileOpen ? 'is-active' : ''}`}>
+                                <li onClick={() => { onProfileClick(); setIsProfileOpen(false); }}>{user?.user_name || "My Profile"}</li>
+                                <li onClick={() => { setShowLogoutConfirm(true); setIsProfileOpen(false); }}>Logout</li>
                             </ul>
                         )}
+
                     </div>
+
                 </div>
             </div>
 
@@ -223,21 +261,36 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                                 ⚡{user.ai_credits_remaining}
                             </div>
                         )}
-                        <div className="login-section" onClick={!uid ? onLoginClick : undefined}>
+                        <div className="login-section" onClick={toggleProfile}>
                             <span className="header-text login-text">
                                 {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
                         {uid && (
-                            <ul className="profile-dropdown">
-                                <li onClick={onProfileClick}>{user?.user_name || "My Profile"}</li>
-                                <li onClick={handleLogout}>Logout</li>
+                            <ul className={`profile-dropdown ${isProfileOpen ? 'is-active' : ''}`}>
+                                <li onClick={() => { onProfileClick(); setIsProfileOpen(false); }}>{user?.user_name || "My Profile"}</li>
+                                <li onClick={() => { setShowLogoutConfirm(true); setIsProfileOpen(false); }}>Logout</li>
                             </ul>
                         )}
+
                     </div>
+
                 </div>
             </div>
 
+            {/* Logout Confirmation Modal */}
+            {showLogoutConfirm && (
+                <div className="logout-confirm-overlay">
+                    <div className="logout-confirm-modal">
+                        <h3 className="animated-signout">Sign Out?</h3>
+                        <p>Are you sure you want to logout?</p>
+                        <div className="logout-confirm-actions">
+                            <button className="logout-btn-no" onClick={() => setShowLogoutConfirm(false)}>Cancel</button>
+                            <button className="logout-btn-yes" onClick={handleLogout}>Logout</button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
         )}
         </div>
