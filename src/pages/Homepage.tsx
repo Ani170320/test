@@ -357,17 +357,10 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
   };
 
   const searchCategory = (categoryName: string) => {
-    if (['Visa', 'Mastercard', 'Rupay'].includes(categoryName)) {
-      if (onAiClick) {
-        onAiClick();
-      } else {
-        navigate('/hisave-ai');
-      }
-      return;
-    }
     setSearchTerm(categoryName);
     setShowSearchResults(true);
   };
+
 
   // Carousel settings for react-slick
   const settings = {
@@ -651,8 +644,9 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                       <div className="d-flex justify-content-center mb-4">
                         <div className="flash-header-badge">
                           <div className="d-flex align-items-center gap-2">
-                            <FaRegClock className="fs-5" /> Today's Flash Deals
+                            <FaRegClock className="fs-5" /> Today's Hot Deals
                           </div>
+
                           <div className="flash-timer-divider"></div>
                           <div className="flash-timer-block">
                             Ends in: <span className="timer-countdown">{timeLeft}</span>

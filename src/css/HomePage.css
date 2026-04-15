@@ -412,6 +412,7 @@
   margin-bottom: 8px;
   letter-spacing: -0.02em;
   opacity: 0;
+  color: white !important; /* Force White for Banner */
   /* Hidden by default for animation */
 }
 
@@ -423,6 +424,7 @@
   max-width: 500px;
   margin-top: 0;
   margin-bottom: 16px;
+  color: white !important; /* Force White for Banner */
 }
 
 /* STATS */
@@ -446,6 +448,7 @@
   margin: 0;
   line-height: 1;
   letter-spacing: -0.01em;
+  color: white !important; /* Force White for Banner */
 }
 
 .ai-stats p {
@@ -456,7 +459,9 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  color: white !important; /* Force White for Banner */
 }
+
 
 /* BUTTON */
 .ai-main-btn {
@@ -464,11 +469,12 @@
   color: #111;
   padding: 14px 32px;
   border-radius: 12px;
-  font-size: 15px;
+  font-size: 14px; /* Slightly more compact */
   font-weight: 800;
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
   width: max-content;
   box-shadow: 0 8px 20px rgba(255, 224, 102, 0.2);
   margin-top: 8px;
@@ -1886,55 +1892,67 @@
   align-items: center;
   gap: 1rem;
   background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-  color: #e11d48;
+  color: #E11D48;
   padding: 10px 32px;
   border-radius: 30px;
   font-weight: 800;
   font-size: 18px;
   box-shadow: none;
-  border: 1px solid rgba(225, 29, 72, 0.1);
+  border: 1px solid rgba(225, 29, 72, 0.15);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   animation: pulse 2s infinite ease-in-out;
+  text-rendering: optimizeLegibility; /* Crystal Clear Text */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+
+
 
 .flash-timer-divider {
   opacity: 0.3;
   width: 1px;
   height: 20px;
-  background: #e11d48;
+  background: #E11D48; /* Matching Red Divider */
 }
+
+
 
 .flash-timer-block {
   font-size: 14px;
   font-weight: 700;
   display: flex;
   align-items: center;
+  color: #E11D48; /* Unified Red Timer Text */
 }
+
+
 
 .timer-countdown {
   font-family: 'Monaco', 'Consolas', monospace;
   font-size: 16px;
   margin-left: 6px;
   min-width: 80px;
+  color: #E11D48; /* Unified Red Countdown */
 }
+
+
 
 @keyframes pulse {
   0% {
     transform: scale(1);
-    opacity: 1;
   }
 
   50% {
     transform: scale(1.02);
-    opacity: 0.9;
   }
 
   100% {
     transform: scale(1);
-    opacity: 1;
   }
 }
+
 
 /* 🟢 CATEGORIES SECTION (Modern Scroll-Snap UI) */
 .categories-wrapper {
@@ -2192,12 +2210,20 @@
   overflow: hidden;
   cursor: pointer;
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  aspect-ratio: 1.6 / 1; 
+  aspect-ratio: 1.6 / 1; /* Colossus-Elite high-fidelity ratio */
+  max-width: 600px; /* Expansive colossus footprint */
+  margin: 0 auto;
   box-shadow: none;
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
+
+
+
+
+
+
 
 /* Brushed Metal Texture Mask */
 .network-promo-card::before {
@@ -2224,20 +2250,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 16px; /* Optimized gap for internal balance */
   transition: all 0.4s ease;
   z-index: 3;
-  padding: 30px;
+  padding: 32px 30px 32px 30px; /* Recalibrated padding to lift content */
 }
 
+
+
 .card-network-logo {
-  height: 65px; 
+  height: 52px; /* Precision-scaled logo for clear visibility */
   width: auto;
-  max-width: 160px;
+  max-width: 180px;
   object-fit: contain;
   filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+
+
+
+
+
 
 .visa-logo-fix {
     filter: brightness(0) invert(1) drop-shadow(0 8px 20px rgba(0,0,0,0.2));
@@ -2252,7 +2286,7 @@
 
 .promo-content-minimal h4 {
   font-family: 'Outfit', 'Inter', sans-serif;
-  font-size: 28px;
+  font-size: 24px; /* Refined typographic weight for clarity */
   font-weight: 900;
   color: #ffffff;
   margin: 0;
@@ -2260,21 +2294,30 @@
   text-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
+
+
+
+
+
+
 .explore-txt {
-    font-size: 11px;
+    font-size: 10px; /* Elite-Minimalist scale */
     font-weight: 800;
     color: #ffffff;
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.25em; /* Increased spacing for premium clarity */
     background: rgba(255, 255, 255, 0.12);
-    padding: 6px 20px;
+    padding: 6px 14px; /* Ultra-compact footprint */
     border-radius: 40px;
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: none;
     transition: all 0.3s ease;
 }
+
+
+
 
 /* --- PREMIUM METALLIC GRADIENTS --- */
 .network-promo-card.visa {

@@ -4,10 +4,13 @@ import { useSearch } from '../context/SearchContext';
 import HomeService from '../services/HomeService';
 import { Oval } from 'react-loader-spinner';
 import { useNavigate } from 'react-router-dom';
-import '../css/offerList.css'
+import '../css/offerList.css';
+import '../css/HomePage.css';
+import { FaArrowLeft } from 'react-icons/fa';
 
 
 interface Offer {
+
   sourceImageLink: string;
   offerId: string;
   offerImageLink: string;
@@ -16,6 +19,7 @@ interface Offer {
   source: string;  
   [key: string]: string;
   title:string;
+  summary?: string;
 }
 
 const SearchList = ({ onBack }: { onBack: () => void }) => {
@@ -36,13 +40,16 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
       setLoading(true);
       setError('');
 
+      const isNetwork = ['Visa', 'Mastercard', 'Rupay'].includes(searchTerm);
+      
       const search_payload: any = {
         searchPhrase: searchTerm,
         banks: [],
-        cardNetworks: [],
+        cardNetworks: isNetwork ? [searchTerm] : [],
         user_country: "India",
         uid: uid || "Not Logged in Web User",
       };
+
       
       if (user?.pmt_methods) {
         search_payload.paymentMethods = user.pmt_methods;
@@ -58,77 +65,60 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
     }
   };
   
-  const navigate = useNavigate();  // Create a navigate function
+  const navigate = useNavigate();
   
-    
-  // Function to handle the card click
   const cardDetails = (offer: Offer) => {
-    // Navigate to the OfferDetails page, passing the offer as state        
     navigate(`/offer-details/${offer.offerId}`, { state: { offer } });
   };
 
   return (
     <div className="container py-5">
-      <div className="search-back" onClick={onBack}>
-          <img src="/assets/arrow-left.png" alt="back" className="back-arrow" />
-          <h2 className="cart-title">Search Result</h2>
+      <div className="back-header" onClick={onBack}>
+          <button className="back-button">
+            <FaArrowLeft />
+          </button>
+          <h2 className="cart-title">Search Results</h2>
       </div>
+
+      
       {isLoading ? (
         <div className="loading-overlay">
-            <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
-        </div> ) : (    
+            <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" />
+        </div> 
+      ) : (    
         <div className="row g-4 mt-2">
+          {error && <p className="text-center text-danger py-4">{error}</p>}
+          {offers.length === 0 && !error && (
+            <p className="text-center py-4">No offers found for "{searchTerm}"</p>
+          )}
           
-      {error && <p className="text-center text-danger py-4">{error}</p>}
-      {offers.length === 0 && !error && (
-        <p className="text-center py-4">No offers found for "{searchTerm}"</p>
-      )}
-          {offers.filter((offer) => offer.source?.toLowerCase() !== 'vouchers_edenred').map((offer) => {
-
-            return (
-              <div key={offer.offerId} className="col-12 col-md-6 col-lg-4">
-                <div className="card h-100 shadow-sm overflow-hidden rounded-3">
-                  <div className="d-flex w-100" style={{ cursor: 'pointer' }}  onClick={() => cardDetails(offer)}>
-                    {/* Image section */}
-                    <img
-                      src={offer.offerImageLink}
-                      alt={offer.title}
-                      className="offer-image rounded-3 card-align" 
-                    />
-                    <img
-                      src={offer.sourceImageLink}
-                      alt={offer.title}
-                      className="source-image mt-2 ms-2 card-align"
-                    />
-                    {/* Right content */}
-                    <div className="p-3 d-flex flex-column justify-content-start text-style" >
-                      {/* Merchant name */}
-                      <h5 className="offer-title mb-2">{offer.merchantName}</h5>
-
-                      {/* Short title */}
-                      <p className="offer-text mb-2" style={{ maxHeight: '70px', overflow: 'hidden' }}>
-                        {offer.summary}
-                      </p>
-
-                      {/* Cashback badge */}
-                      {/* {hasVouchers && (
-                        <div className="cash-badge mt-2 align-self-start">
-                            <span className="cash-text">Up to 95% Cashback</span>
-                        </div>
-                      )}
-
-                      {hasVouchers && (
-                        <div className="voucher-badge mt-2 align-self-start">
-                          <span className="voucher-text">Voucher</span>
-                        </div>
-                      )} */}
-                      
-                    </div>
+          {offers.filter((offer) => offer.source?.toLowerCase() !== 'vouchers_edenred').map((offer) => (
+            <div key={offer.offerId} className="col-12 col-md-6 col-lg-4">
+              <div className="custom-card-wrapper" onClick={() => cardDetails(offer)}>
+                <img 
+                  className="source-image" 
+                  src={offer.sourceImageLink || "/assets/gift-card.png"} 
+                  alt="logo" 
+                  onError={(e) => { e.currentTarget.style.display='none' }} 
+                />
+                <img 
+                  className="offer-image" 
+                  src={offer.offerImageLink || offer.sourceImageLink || "/assets/gift-card.png"} 
+                  alt={offer.merchantName} 
+                  onError={(e) => { e.currentTarget.style.display='none' }} 
+                />
+                
+                <div className="text-style">
+                  <div className="offer-title" style={{ marginBottom: '8px' }}>
+                    {offer.merchantName || "Special Offer"}
+                  </div>
+                  <div className="offer-text">
+                    {offer.shortTitle || offer.title || offer.summary}
                   </div>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -136,3 +126,4 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
 };
 
 export default SearchList;
+
