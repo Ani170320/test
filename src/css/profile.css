@@ -294,14 +294,16 @@
 /* 🔘 SAVE BUTTON */
 .form-footer {
     display: flex;
-    justify-content: flex-end;
-    margin-top: 12px !important;
-    padding-right: 15px;
+    justify-content: space-between !important; /* One on left, one on right */
+    align-items: center;
+    margin-top: 18px !important; 
+    padding: 0 5px; /* Clean breathing room */
 }
 
 .save-btn-horizontal {
-    min-width: 200px;
+    min-width: 220px;
     padding: 12px 24px;
+
     background: #e2e8f0;
     color: #94a3b8;
     border: none;
@@ -367,3 +369,39 @@
         width: 100%;
     }
 }
+
+/* ================= ACCOUNT DASHBOARD LOGOUT ================= */
+
+.profile-logout-btn {
+    padding: 12px 24px;
+    background: #ffffff;
+    color: #ef4444; /* Alert Red */
+    border: 1.5px solid #fee2e2;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: 0; /* Removed for justified alignment */
+}
+
+
+.profile-logout-btn:hover {
+    background: #fff1f2;
+    border-color: #ef4444;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+}
+
+.profile-logout-btn:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 768px) {
+    .profile-logout-btn {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 12px;
+    }
+}
+

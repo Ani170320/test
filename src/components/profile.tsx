@@ -20,6 +20,10 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     const [isHistoryOpen, setHistoryOpen] = useState(false);
     const [historyData, setHistoryData] = useState<any[]>([]);
     const [isHistoryLoading, setHistoryLoading] = useState(true);
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+    const { logout } = useAuth();
+
+
     
     const formatDateForInput = (dateStr: string) => {
         if (!dateStr) return '';
@@ -112,6 +116,16 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
         }
 
     };
+
+    const handleLogout = () => {
+        setLoading(true);
+        logout();
+        navigate('/');
+        setLoading(false);
+        setShowLogoutConfirm(false);
+        onClose();
+    };
+
 
     const currentCredits = user?.ai_credits_remaining ?? 0;
     const totalCredits = user?.ai_credits_allowance ?? 0; // Default to 0, backend provides the allowance
@@ -250,9 +264,27 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                                 <button className={`save-btn-horizontal ${isFormValid() ? 'active' : ''}`} disabled={!isFormValid()} onClick={handleSubmit}>
                                     Save Profile Changes
                                 </button>
+                                <button className="profile-logout-btn" onClick={() => setShowLogoutConfirm(true)}>
+                                    Sign Out
+                                </button>
                             </div>
                         </div>
                     </div>
+
+                    {/* Logout Confirmation Modal */}
+                    {showLogoutConfirm && (
+                        <div className="logout-confirm-overlay">
+                            <div className="logout-confirm-modal">
+                                <h3 className="animated-signout">Sign Out?</h3>
+                                <p>Are you sure you want to logout?</p>
+                                <div className="logout-confirm-actions">
+                                    <button className="logout-btn-no" onClick={() => setShowLogoutConfirm(false)}>Cancel</button>
+                                    <button className="logout-btn-yes" onClick={handleLogout}>Logout</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
                 </div>
             )}
 

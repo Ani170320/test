@@ -1,5 +1,6 @@
 // src/components/Header.tsx
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+
 import { useNavigate } from 'react-router-dom';
 import { Oval } from 'react-loader-spinner';
 import '../css/header.css'
@@ -43,8 +44,8 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick, onAiClick }) => {
     const [isLoading, setLoading] = useState(false);
     const [showImage, setShowImage] = useState(false);
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+
 
 
     
@@ -61,25 +62,6 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
         }
     }, [searchTerm, setShowSearchResults]);
 
-    // Handle clicks outside the profile dropdown to close it
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            const profileWrapper = document.querySelector('.login-wrapper');
-            if (profileWrapper && !profileWrapper.contains(event.target as Node)) {
-                setIsProfileOpen(false);
-            }
-        };
-
-        if (isProfileOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        } else {
-            document.removeEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isProfileOpen]);
 
           
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -101,11 +83,12 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
     const toggleProfile = () => {
         if (uid) {
-            setIsProfileOpen(!isProfileOpen);
+            onProfileClick();
         } else {
             onLoginClick();
         }
     };
+
 
 
     const handleLogout = () => {
@@ -199,13 +182,6 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                                 {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
-                        {uid && (
-                            <ul className={`profile-dropdown ${isProfileOpen ? 'is-active' : ''}`}>
-                                <li onClick={() => { onProfileClick(); setIsProfileOpen(false); }}>{user?.user_name || "My Profile"}</li>
-                                <li onClick={() => { setShowLogoutConfirm(true); setIsProfileOpen(false); }}>Logout</li>
-                            </ul>
-                        )}
-
                     </div>
 
                 </div>
@@ -266,13 +242,6 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                                 {uid ? (user?.user_name || `My Profile`) : 'Login'}
                             </span>
                         </div>
-                        {uid && (
-                            <ul className={`profile-dropdown ${isProfileOpen ? 'is-active' : ''}`}>
-                                <li onClick={() => { onProfileClick(); setIsProfileOpen(false); }}>{user?.user_name || "My Profile"}</li>
-                                <li onClick={() => { setShowLogoutConfirm(true); setIsProfileOpen(false); }}>Logout</li>
-                            </ul>
-                        )}
-
                     </div>
 
                 </div>
