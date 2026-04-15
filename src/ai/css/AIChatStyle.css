@@ -54,10 +54,16 @@ body {
   border-bottom: 1px solid rgba(226, 232, 240, 0.4);
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.05); /* Liquid Glass */
+  background: linear-gradient(
+    to right,
+    rgba(240, 249, 255, 0.98),
+    rgba(219, 234, 254, 0.98),
+    rgba(240, 249, 255, 0.98)
+  ) !important; /* Arctic-Slate Matching Gradient */
   backdrop-filter: blur(24px) saturate(180%);
   z-index: 100;
 }
+
 
 
 

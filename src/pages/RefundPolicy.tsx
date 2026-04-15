@@ -12,11 +12,13 @@ const RefundPolicy: React.FC = () => {
     <div className="policy-layout">
       <main className="policy-main">
         <div className="policy-card">
-          <button className="back-button" onClick={() => navigate("/")}>
-            <FaArrowLeft />
-          </button>
+          <div className="back-header" onClick={() => navigate("/")}>
+            <button className="back-button">
+              <FaArrowLeft />
+            </button>
+            <h1>Refund & Cancellation Policy</h1>
+          </div>
 
-          <h1>Refund & Cancellation Policy</h1>
 
           <p><strong>Effective Date:</strong> 1st January 2026</p>
           <p><strong>Website:</strong> www.gohisave.com</p>

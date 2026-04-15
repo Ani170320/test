@@ -213,30 +213,29 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
         <div className="ai-mobile-header">
           <div className="ai-header-left-group">
-            <button
-              className="back-button"
-              style={{ marginBottom: 0, width: '36px', height: '36px', background: '#333', color: '#fff' }}
-              onClick={() => {
+            <div className="back-header" style={{ marginBottom: 0 }} onClick={() => {
                 if (showChat) {
                   setShowChat(false);
                 } else {
                   navigate(-1);
                 }
-              }}
-            >
-              <FaArrowLeft />
-            </button>
+              }}>
+              <button className="back-button">
+                <FaArrowLeft />
+              </button>
 
-            <div className="ai-logo-text-group">
-               <div className="ai-logo-mini-container">
-                  <HiSaveAILogo />
-               </div>
-               <span className="ai-brand-name">
-                 <span className="brand-hi">Hi</span>
-                 <span className="brand-save">SAVE</span> 
-                 <span className="brand-ai">AI</span>
-               </span>
+              <div className="ai-logo-text-group">
+                 <div className="ai-logo-mini-container">
+                    <HiSaveAILogo />
+                 </div>
+                 <span className="ai-brand-name">
+                   <span className="brand-hi">Hi</span>
+                   <span className="brand-save">SAVE</span> 
+                   <span className="brand-ai">AI</span>
+                 </span>
+              </div>
             </div>
+
 
           </div>
 

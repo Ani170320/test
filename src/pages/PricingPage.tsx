@@ -137,12 +137,13 @@ const PricingPage: React.FC = () => {
   return (
     <div className="pricing-container">
 
-      <button
-        className="back-button"
-        onClick={() => navigate(-1)}
-      >
-        <FaArrowLeft />
-      </button>
+      <div className="back-header" onClick={() => navigate(-1)}>
+        <button className="back-button">
+          <FaArrowLeft />
+        </button>
+        <span style={{ fontWeight: 600, color: '#1D87C9' }}>Back to Dashboard</span>
+      </div>
+
 
       <div className="pricing-header">
 

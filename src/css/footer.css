@@ -1,10 +1,11 @@
 /* premium footer layout */
 .footer-wrapper {
-  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
-  color: #1e293b;
+  background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%); /* Premium Cobalt-Steel Slight-Dark depth */
+  color: #1a202c;
   padding: 80px 32px 60px;
   border-top: none; /* Borders removed */
 }
+
 
 
 
@@ -51,9 +52,10 @@
   font-weight: 400;
   font-size: 14px;
   line-height: 1.6;
-  color: #475569; /* Slate Grey */
+  color: #0F172A; /* Midnight Navy for high contrast */
   margin: 0;
 }
+
 
 
 
@@ -66,20 +68,22 @@
 .footer-text-small {
   font-family: 'Inter', sans-serif;
   font-size: 13px;
-  color: #94a3b8;
+  color: #334155; /* Darker Slate-Mist */
   margin: 4px 0;
 }
+
 
 .footer-link {
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   font-size: 14px;
-  color: #64748b;
+  color: #1E293B; /* Deep Slate for higher visibility */
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
   display: inline-block;
   padding: 6px 0;
 }
+
 
 
 

@@ -12,11 +12,13 @@ const PrivacyPolicy: React.FC = () => {
   return (
     <div className="privacy-layout">
       <div className="privacy-content">
-        <button className="back-button" onClick={() => navigate("/")}>
-          <FaArrowLeft />
-        </button>
+        <div className="back-header" onClick={() => navigate("/")}>
+          <button className="back-button">
+            <FaArrowLeft />
+          </button>
+          <h1>Privacy Statement</h1>
+        </div>
 
-        <h1>Privacy Statement</h1>
         <p><strong>Prepared for Public Disclosure</strong></p>
         <p><strong><span className="brand-orange">Hi</span><span className="brand-blue">Save</span> Policy valid from 24th Dec 2023</strong></p>
 

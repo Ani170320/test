@@ -11,11 +11,13 @@ const TermsConditions: React.FC = () => {
   return (
     <div className="terms-layout">
       <div className="terms-content">
-        <button className="back-button" onClick={() => navigate("/")}>
-          <FaArrowLeft />
-        </button>
+        <div className="back-header" onClick={() => navigate("/")}>
+          <button className="back-button">
+            <FaArrowLeft />
+          </button>
+          <h1>Terms & Conditions</h1>
+        </div>
 
-        <h1>Terms & Conditions</h1>
         <p><strong>Valid from 24th Dec 2024</strong></p>
 
         <section className="terms-section">

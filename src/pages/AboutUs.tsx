@@ -11,13 +11,13 @@ const AboutUs: React.FC = () => {
   return (
     <div className="about-layout">
       <div className="about-card">
-        <button className="back-button" onClick={() => navigate("/")}>
-          <FaArrowLeft />
-        </button>
+        <div className="back-header" onClick={() => navigate("/")}>
+          <button className="back-button">
+            <FaArrowLeft />
+          </button>
+          <h1 style={{ margin: 0 }}>About <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span></h1>
+        </div>
 
-        <section className="fade-section">
-          <h1>About <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span></h1>
-        </section>
 
         <section className="fade-section">
           <h2>Why <span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span>?</h2>
