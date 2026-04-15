@@ -59,12 +59,13 @@ const VoucherPage = () => {
         <div className="Voucher-page">
             <div className="cart-details-container">
                 {/* Back button and title */}
-                <div className="back-header">
-                    <button className="back-button" style={{ marginBottom: 0 }} onClick={() => navigate('/')}>
+                <div className="back-header" onClick={() => navigate('/')}>
+                    <button className="back-button">
                         <FaArrowLeft />
                     </button>
                     <h2 className="cart-title">My Vouchers</h2>
                 </div>
+
                 {voucherList.length === 0 ? (
                     <div className='vouchers-empty-section mb-4 mt-4'>
                       <div className='empty-section'>

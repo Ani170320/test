@@ -1,10 +1,13 @@
 /* premium footer layout */
 .footer-wrapper {
-  background: #f8fafc;
-  color: #334155;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #1e293b;
   padding: 80px 32px 60px;
-  border-top: 1px solid #e2e8f0;
+  border-top: none; /* Borders removed */
 }
+
+
+
 
 .footer-container {
   max-width: 1200px;
@@ -33,22 +36,26 @@
 
 .footer-headtext {
   font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 15px;
-  color: #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a; /* Midnight Navy */
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   margin-bottom: 6px;
 }
+
+
 
 .footer-text {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 1.6;
-  color: #475569;
+  color: #475569; /* Slate Grey */
   margin: 0;
 }
+
+
 
 .footer-text.contact-number {
   font-weight: 600;
@@ -67,12 +74,14 @@
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   font-size: 14px;
-  color: #475569;
+  color: #64748b;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
   display: inline-block;
   padding: 6px 0;
 }
+
+
 
 .footer-link:hover {
   color: #1D87C9;
@@ -89,8 +98,11 @@
 .footer-legal {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08); /* Mist-Stroke separation */
 }
+
+
+
 
 .app-store-group {
   display: flex;

@@ -864,7 +864,7 @@
   .ai-video-wrapper {
     max-width: 100%;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
   }
   
   .card-network-highlight {
@@ -947,7 +947,7 @@
 }
 
 .trending-product-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   /* Soft floating shadow */
   transform: translateY(-4px);
 }
@@ -1098,7 +1098,7 @@
   height: 220px;
   position: relative;
   color: white;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
   margin: 10px 5px;
   /* Give room for shadow & slider spacing */
 }
@@ -1143,7 +1143,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .flash-premium-logo img {
@@ -1196,7 +1196,7 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .flash-badge-icon {
@@ -1247,14 +1247,14 @@
   cursor: pointer;
   z-index: 3;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
   font-size: 13px;
 }
 
 .flash-premium-btn:hover {
   background: #f8fafc;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .flash-slider .slick-prev {
@@ -1325,7 +1325,7 @@
 }
 
 .modern-offer-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   transform: translateY(-4px);
   border-color: #cbd5e1;
 }
@@ -1342,7 +1342,7 @@
   border-radius: 12px;
   text-transform: uppercase;
   z-index: 2;
-  box-shadow: 0 2px 4px rgba(29, 135, 201, 0.3);
+  box-shadow: none;
 }
 
 .modern-badge-right {
@@ -1356,7 +1356,7 @@
   padding: 4px 10px;
   border-radius: 12px;
   z-index: 2;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 .modern-offer-img-box {
@@ -1532,14 +1532,14 @@
   display: flex;
   height: 140px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
 .trending-hz-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .trending-hz-left {
@@ -1614,78 +1614,91 @@
 /* ===================================== */
 
 .custom-card-wrapper {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); /* Permanent Slate-Mist Greyish depth */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #e2e8f0; /* Soft permanent steel border */
   border-radius: 20px;
   display: flex;
   height: 100%;
   position: relative;
   cursor: pointer;
-  overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.15, 0, 0.05, 1);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  overflow: visible !important; 
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  box-shadow: none;
 }
 
 .custom-card-wrapper:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(29, 135, 201, 0.3);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 10px 20px -5px rgba(29, 135, 201, 0.1);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); /* Luminous Arctic-Blue hover depth */
+  border-color: #1D87C9; /* Signature Blue activation */
+  box-shadow: 0 20px 40px -10px rgba(29, 135, 201, 0.15), 0 0 20px rgba(29, 135, 201, 0.1); /* Expansive cobalt outer glow */
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 .offer-image {
-  margin: 16px;
-  border-radius: 16px;
-  width: 42%;
-  height: 154px;
-  object-fit: cover;
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08); /* Making it 'float' */
-  border: 1px solid rgba(0,0,0,0.03);
-  transition: transform 0.6s cubic-bezier(0.15, 0, 0.05, 1);
+  margin: 10px;
+  border-radius: 12px;
+  width: 35%;
+  height: 118px;
+  object-fit: contain;
+  padding: 10px;
+  background: transparent; /* Seamless floating image */
+  border: none; /* Borders removed as requested */
+  image-rendering: -webkit-optimize-contrast;
+  transition: all 0.4s ease;
 }
 
 .custom-card-wrapper:hover .offer-image {
-  transform: scale(1.04) rotate(-1deg);
+  background: transparent;
+  border: none;
 }
+
+
 
 
 .offer-title {
   font-family: 'Outfit', 'Inter', sans-serif;
   font-weight: 800;
-  font-size: 22px;
+  font-size: 16px; /* High-fidelity compact size */
   line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #0f172a;
+  letter-spacing: -0.01em;
+  color: #1e293b;
   margin-bottom: 2px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
 }
+
+
 
 .custom-card-wrapper:hover .offer-title {
   color: #1D87C9;
-  transform: translateX(4px);
 }
+
 
 
 
 .offer-text {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
   color: #475569;
   opacity: 0.85;
-  margin-top: 10px;
-  transition: opacity 0.3s ease;
+  margin-top: 8px;
 }
 
-.custom-card-wrapper:hover .offer-text {
-  opacity: 1;
-}
+
 
 
 
@@ -1821,7 +1834,7 @@
   border-radius: 12px !important;
   width: fit-content !important;
   border: 1px solid rgba(225, 29, 72, 0.1) !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
   margin-top: 4px;
 }
 
@@ -1834,7 +1847,7 @@
 
 .flash-card-premium:hover {
   transform: translateY(-5px) scale(1.03) !important;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: none !important;
   z-index: 10;
 }
 
@@ -1878,7 +1891,7 @@
   border-radius: 30px;
   font-weight: 800;
   font-size: 18px;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+  box-shadow: none;
   border: 1px solid rgba(225, 29, 72, 0.1);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1994,7 +2007,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
   border: 1px solid #f1f5f9;
 }
 
@@ -2029,7 +2042,7 @@
   border-radius: 40px;
   width: fit-content;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
   position: relative;
   z-index: 5;
 }
@@ -2063,7 +2076,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: none;
   transition: transform 0.3s ease;
 }
 
@@ -2084,7 +2097,7 @@
 
 .network-item:hover {
   transform: scale(1.1) translateY(-2px);
-  box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+  box-shadow: none;
 }
 
 /* Redundant media query cleanup */
@@ -2105,7 +2118,7 @@
   aspect-ratio: 16 / 9;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   border: 1px solid #e2e8f0;
   background: #000;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -2113,7 +2126,7 @@
 
 .video-container:hover {
   transform: translateY(-5px);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
 }
 
 .video-container iframe {
@@ -2180,7 +2193,7 @@
   cursor: pointer;
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   aspect-ratio: 1.6 / 1; 
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -2259,7 +2272,7 @@
     border-radius: 40px;
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: none;
     transition: all 0.3s ease;
 }
 
@@ -2337,9 +2350,11 @@
 
 /* --- HOVER EFFECTS --- */
 .network-promo-card:hover {
-  transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.3);
+  box-shadow: none; /* Shadow removed */
 }
+
+
+
 
 .network-promo-card:hover .card-network-logo {
   transform: scale(1.12) rotate(-2deg);
@@ -2349,7 +2364,7 @@
   background: #ffffff;
   color: #1e3a8a;
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  box-shadow: none;
 }
 
 @media (max-width: 992px) {
@@ -2378,13 +2393,14 @@
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   background: #111;
   border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 12px 36px rgba(0,0,0,0.2);
+  box-shadow: none;
 }
 
 .network-flash-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+  box-shadow: none;
 }
+
+
 
 .nfc-image-overlay {
   position: absolute;

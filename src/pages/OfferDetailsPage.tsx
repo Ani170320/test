@@ -149,12 +149,13 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
     return (
         <div className="detailed-page-wrapper">
             <div className="card-details-container">
-                <div className="back-header">
-                    <button className="back-button" style={{ marginBottom: 0 }} onClick={() => navigate('/')}>
+                <div className="back-header" onClick={() => navigate('/')}>
+                    <button className="back-button">
                         <FaArrowLeft />
                     </button>
                     <h2 className="voucher-title">{type} Details</h2>
                 </div>
+
 
                 <div className="image-container">
                     <img src={offer.offerImageLink} alt={offer.merchantName} className="card-image" />
