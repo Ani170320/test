@@ -2459,21 +2459,22 @@
   position: absolute;
   top: 24px;
   right: 24px;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 8px 14px;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 1); /* Absolute White Background */
+  padding: 12px 20px; /* Expansive Brand Padding */
+  border-radius: 16px; /* Tech-Refined Radius */
   z-index: 2;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Deep-Shadow Command */
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .nfc-network-badge img {
-  height: 20px;
+  height: 38px; /* High-Authority Brand Height */
   width: auto;
   object-fit: contain;
 }
+
 
 .nfc-content {
   position: relative;

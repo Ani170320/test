@@ -141,8 +141,8 @@ const PricingPage: React.FC = () => {
         <button className="back-button">
           <FaArrowLeft />
         </button>
-        <span style={{ fontWeight: 600, color: '#1D87C9' }}>Back to Dashboard</span>
       </div>
+
 
 
       <div className="pricing-header">
