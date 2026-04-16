@@ -188,16 +188,16 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       // Safety: Aggressively remove any placeholder links to example.com except addcard
       .replace(/\[?Redeem\]?\(https?:\/\/example\.com(?!.*addcard)[^\)]*\)/gi, "")
       .replace(/https?:\/\/example\.com(?!.*addcard)[^\s)]*/gi, "")
-      // Fix broken "Add Card" link fragments (e.g. .Add](... or Add](...)
-      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "[Add Card](https://example.com/addcard)")
-      // Specific mobile fix: Add line break before Add Card
-      .replace(/(\S)(\[Add Card\]\(https:\/\/example\.com\/addcard\))/g, "$1 <br>\n$2")
-      // Remove broken tags and fragments as seen in screenshots
+      // Aggressively remove all "Add Card" links, fragments, and addcard references
+      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "")
+      .replace(/\[Add Card\]\(https:\/\/example\.com\/addcard\)/gi, "")
+      .replace(/https?:\/\/example\.com\/addcard[^\s)]*/gi, "")
+      // Remove broken tags and fragments
       .replace(/<a\s+[^>]*>?/gi, "")
       .replace(/<\/a>/gi, "")
       .replace(/">Add\) Card/gi, "")
-      .replace(/">\[?\]?\(?\)?/gi, "") // Removes things like ">[])"
-      .replace(/<a\s+href=["']\[?\)?\]?\)?/gi, ""); // Removes fragments like "<a href="[)"
+      .replace(/">\[?\]?\(?\)?/gi, "")
+      .replace(/<a\s+href=["']\[?\)?\]?\)?/gi, "");
 
     return cleaned;
   };
@@ -531,10 +531,13 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
                 {loading && (
                   <div className="ai-chat-system-text-message-block">
-                    <div className="ai-typing-indicator">
-                      <div className="typing-dot"></div>
-                      <div className="typing-dot"></div>
-                      <div className="typing-dot"></div>
+                    <div className="ai-chat-system-text-message loading-state">
+                      <div className="fetching-text">HiSAVE AI is fetching you the best results ...</div>
+                      <div className="ai-typing-indicator mini">
+                        <div className="typing-dot"></div>
+                        <div className="typing-dot"></div>
+                        <div className="typing-dot"></div>
+                      </div>
                     </div>
                   </div>
                 )}
