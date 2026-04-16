@@ -76,6 +76,7 @@ const Layout = () => {
              <Home 
                onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
                onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
+               onPromptAuth={() => setShowLoginPrompt(true)}
              />
           } />
           <Route path="/voucher" element={<VoucherPage />} />

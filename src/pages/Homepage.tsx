@@ -104,6 +104,7 @@ const CatPrevArrow = (props: CustomArrowProps) => {
 interface HomeProps {
   onShowMyCards?: () => void;
   onAiClick?: () => void;
+  onPromptAuth?: () => void;
 }
 
 const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
@@ -150,8 +151,8 @@ const CardNetworkHighlights = () => (
   </div>
 );
 
-const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
-  const { user } = useAuth();
+const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) => {
+  const { user, uid } = useAuth();
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>(() => {
     try {
@@ -584,7 +585,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
         <div className="network-offers-section container mt-4">
             <div className="network-promo-grid">
               
-              <div className="network-promo-card visa" onClick={() => searchCategory('Visa')}>
+              <div className="network-promo-card visa" onClick={() => uid ? searchCategory('Visa') : (onPromptAuth && onPromptAuth())}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                   <div className="card-chip-vessel">
@@ -604,7 +605,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
 
 
-              <div className="network-promo-card rupay" onClick={() => searchCategory('Rupay')}>
+              <div className="network-promo-card rupay" onClick={() => uid ? searchCategory('Rupay') : (onPromptAuth && onPromptAuth())}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
@@ -624,7 +625,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
               </div>
 
 
-              <div className="network-promo-card mastercard" onClick={() => searchCategory('Mastercard')}>
+              <div className="network-promo-card mastercard" onClick={() => uid ? searchCategory('Mastercard') : (onPromptAuth && onPromptAuth())}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
