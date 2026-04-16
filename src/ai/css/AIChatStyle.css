@@ -804,10 +804,9 @@ body {
 
 .add-card-link {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #1D87C9;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   cursor: pointer;
   background: rgba(29, 135, 201, 0.05);
   padding: 6px 14px;

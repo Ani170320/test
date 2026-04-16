@@ -197,10 +197,10 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       // Safety: Aggressively remove any placeholder links to example.com except addcard
       .replace(/\[?Redeem\]?\(https?:\/\/example\.com(?!.*addcard)[^\)]*\)/gi, "")
       .replace(/https?:\/\/example\.com(?!.*addcard)[^\s)]*/gi, "")
-      // Fix broken "Add Card" link fragments (e.g. .Add](... or Add](...)
-      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "[Add Card](https://example.com/addcard)")
+      // Fix broken "Add Card" link fragments (e.g. !Add](... or Add](... missing parenthesis)
+      .replace(/([.!?])?\s*[\[]*Add[\]\s]*\(?https:\/\/example\.com\/addcard\)?/gi, "$1 [Add Card](https://example.com/addcard)")
       // Specific mobile fix: Add line break before Add Card
-      .replace(/(\S)(\[Add Card\]\(https:\/\/example\.com\/addcard\))/g, "$1 <br>\n$2")
+      .replace(/(\S)(\s*\[Add Card\]\(https:\/\/example\.com\/addcard\))/g, "$1 <br><br>\n$2")
       // Remove broken tags and fragments as seen in screenshots
       .replace(/<a\s+[^>]*>?/gi, "")
       .replace(/<\/a>/gi, "")
@@ -529,7 +529,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                               className="add-card-link"
                               onClick={() => optionClick("Add Cards")}
                             >
-                              Add Card
+                             Save your cards to unlock more personalized offers.
                             </span>
                           </div>
                         </div>
