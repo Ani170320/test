@@ -475,72 +475,101 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
             </div>
           </div>
 
-          {/* 🟡 SLIDE 2 */}
+          {/* 🟡 SLIDE 2 - How it works */}
           <div className="ai-splash ai-slide-2" onClick={onAiClick} style={{ cursor: 'pointer' }}>
-            <div className="ai-container">
-              <div className="ai-text-block">
-                <div className="ai-top-badge">⚡ AI Powered Savings</div>
+            <div className="ai-slide-centered-wrapper">
+              
+              <div className="ai-top-badge-how">⚡ How HiSAVE AI works</div>
 
-                <h1 className="ai-heading">
-                  Just Ask HiSAVE AI. <br /> We’ll Find the Best Deals.
-                </h1>
+              <h1 className="ai-heading-centered">Find the best deal in 3 simple steps</h1>
+              
+              <p className="ai-subtext-centered">
+                Tell HiSAVE AI what you want to buy — get instant, personalized cashback offers across all your cards.
+              </p>
 
-                <p className="ai-subtext">
-                  Tell HiSAVE AI what you need — from flights to food — and get the best offers instantly.
-                </p>
-
-                <div className="ai-stats">
-                  <div><h3>Max</h3><p>Cashbacks</p></div>
-                  <div><h3>Instant</h3><p>Discovery</p></div>
-                  <div><h3>Personalized</h3><p>Deals</p></div>
+              <div className="ai-steps-grid">
+                
+                <div className="ai-step-vessel">
+                  <div className="step-num-badge">1</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/clouds/100/chat.png" alt="Ask AI" className="step-icon-img" />
+                    <h3 className="step-title">Ask AI</h3>
+                    <p className="step-desc">Type what you need — flights, food, shopping, or anything</p>
+                  </div>
                 </div>
 
-                <CardNetworkHighlights />
+                <div className="ai-step-vessel">
+                  <div className="step-num-badge">2</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/clouds/100/search.png" alt="AI Scans" className="step-icon-img" />
+                    <h3 className="step-title">AI scans offers</h3>
+                    <p className="step-desc">HiSAVE instantly searches across Visa, MC & RuPay offers</p>
+                  </div>
+                </div>
 
-                <button
-                  className="ai-main-btn"
-                  onClick={onAiClick}
-                >
-                  Ask HiSAVE AI →
-                </button>
+                <div className="ai-step-vessel">
+                  <div className="step-num-badge">3</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/clouds/100/money-bag.png" alt="Save" className="step-icon-img" />
+                    <h3 className="step-title">Save instantly</h3>
+                    <p className="step-desc">Pick the best cashback deal & pay with the right card</p>
+                  </div>
+                </div>
+
               </div>
 
-              <div className="ai-img-col">
-                <img src="/assets/3d.png" className="ai-image ai-image-slide2" />
-              </div>
             </div>
           </div>
 
-          {/* 🟢 SLIDE 3 */}
+          {/* 🟢 SLIDE 3 - Add Cards */}
           <div className="ai-splash ai-slide-3" onClick={onAiClick} style={{ cursor: 'pointer' }}>
-            <div className="ai-container">
-              <div className="ai-text-block">
-                <div className="ai-top-badge">🔒 100% Safe & Secure</div>
+            <div className="ai-slide-centered-wrapper">
+              
+              <h1 className="ai-heading-centered">Add your cards in minutes</h1>
+              <p className="ai-subtext-centered" style={{ marginBottom: '25px' }}>
+                Link once — HiSAVE AI does the rest for every purchase
+              </p>
 
-                <h1 className="ai-heading">
-                  Add Your Card <br /> in Seconds
-                </h1>
-
-                <p className="ai-subtext">
-                  Securely add your card to unlock real-time offers, cashback, and rewards.
-                  <br /><br />
-                  No CVV required, and your card details are never stored.
-                </p>
-
-                <div className="ai-stats">
-                  <div><h3>Real-Time</h3><p>Offer Sync</p></div>
-                  <div><h3>AI-Powered</h3><p>Savings</p></div>
-                  <div><h3>Zero</h3><p>Risk</p></div>
+              <div className="ai-steps-grid steps-grid-4">
+                
+                <div className="ai-step-vessel light-vessel">
+                  <div className="step-num-badge purple-badge">1</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/fluency/100/smartphone.png" alt="Open" className="step-icon-img" />
+                    <h3 className="step-title dark-text-fix">Open HiSAVE</h3>
+                    <p className="step-desc dark-text-fix">Launch the app or visit gohisave.com</p>
+                  </div>
                 </div>
 
-                <CardNetworkHighlights />
+                <div className="ai-step-vessel light-vessel">
+                  <div className="step-num-badge purple-badge">2</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/fluency/100/plus.png" alt="Card" className="step-icon-img" />
+                    <h3 className="step-title dark-text-fix">Tap "My Cards"</h3>
+                    <p className="step-desc dark-text-fix">Click Add Card from the top navbar</p>
+                  </div>
+                </div>
 
-                <button className="ai-main-btn" onClick={onShowMyCards}>Add Your Card →</button>
+                <div className="ai-step-vessel light-vessel">
+                  <div className="step-num-badge purple-badge">3</div>
+                  <div className="step-content-box">
+                    <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f4b3.png" alt="Card" className="step-icon-img" />
+                    <h3 className="step-title dark-text-fix">Enter card details</h3>
+                    <p className="step-desc dark-text-fix">add bank and card network</p>
+                  </div>
+                </div>
+
+                <div className="ai-step-vessel light-vessel">
+                  <div className="step-num-badge purple-badge">4</div>
+                  <div className="step-content-box">
+                    <img src="https://img.icons8.com/fluency/100/checked-checkbox.png" alt="Save" className="step-icon-img" />
+                    <h3 className="step-title dark-text-fix">Start saving</h3>
+                    <p className="step-desc dark-text-fix">AI matches your cards to best offers automatically</p>
+                  </div>
+                </div>
+
               </div>
 
-              <div className="ai-img-col">
-                <img src="/assets/card.png" className="ai-image" />
-              </div>
             </div>
           </div>
 

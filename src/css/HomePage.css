@@ -2595,3 +2595,174 @@
 
 
 
+
+/* ? NEW CENTERED LAYOUT FOR SLIDE 2 ? */
+.ai-slide-centered-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 15px 0; /* Added top/bottom padding to avoid hitting edges */
+  height: 100%;
+  margin-top: -15px; /* Balanced shift */
+  color: white !important;
+}
+
+.ai-top-badge-how {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 4px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px; /* Tightened space */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-heading-centered {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 8px; /* Reduced from 12px */
+  line-height: 1.2;
+  color: white !important;
+}
+
+.ai-subtext-centered {
+  font-size: 15px;
+  max-width: 900px; /* Increased to fit text in one line */
+  margin: 0 auto 12px auto;
+  opacity: 0.9;
+  line-height: 1.5;
+  color: white !important;
+}
+
+.ai-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 95%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ai-step-vessel {
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 16px 14px; /* Slightly increased for better whitespace on white background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.ai-step-vessel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.step-num-badge {
+  background: #FFD700;
+  color: #111;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.step-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-icon-img {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  object-fit: contain;
+}
+
+.step-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1e1b4b !important; /* Deep Navy/Black for contrast */
+}
+
+.step-desc {
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.85;
+  margin: 0;
+  color: #1e1b4b !important; /* Deep Navy/Black for contrast */
+}
+
+@media (max-width: 1024px) {
+  .ai-heading-centered { font-size: 32px; }
+  .ai-steps-grid { gap: 15px; }
+}
+
+@media (max-width: 768px) {
+  .ai-heading-centered { font-size: 20px; margin-bottom: 8px; }
+  .ai-subtext-centered { font-size: 11px; margin-bottom: 20px; max-width: 90%; }
+  .ai-steps-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .ai-step-vessel { padding: 12px 8px; border-radius: 12px; }
+  .step-num-badge { width: 20px; height: 20px; font-size: 10px; margin-bottom: 8px; }
+  .step-icon-img { width: 24px; height: 24px; margin-bottom: 8px; }
+  .step-title { font-size: 13px; margin-bottom: 4px; }
+  .step-desc { font-size: 9px; line-height: 1.2; }
+}
+
+
+
+
+.ai-slide-3 {
+  background: linear-gradient(135deg, #5c8bff 0%, #7d8bff 50%, #9baaff 100%) !important;
+}
+
+.ai-slide-3 .ai-heading-centered, 
+.ai-slide-3 .ai-subtext-centered {
+  color: white !important;
+}
+
+
+.steps-grid-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.light-vessel {
+  background: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.dark-text-fix {
+  color: #1e1b4b !important; /* Deep Navy text for light background */
+}
+
+.purple-badge {
+  background: #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+@media (max-width: 768px) {
+  .steps-grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important; /* 2x2 on mobile */
+  }
+}
+
+.ai-centered-btn { margin-top: 24px !important; }
