@@ -73,10 +73,10 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   }, [messages, loading]);
 
   useEffect(() => {
-    // We only force showChat if the user sends a message or if messages change 
-    // but the user wants to start on the home page usually.
-    // For now, let's keep it false until a new message is handled.
-  }, []);
+    if (messages.length > 0) {
+      setShowChat(true);
+    }
+  }, [messages.length]);
 
 
 

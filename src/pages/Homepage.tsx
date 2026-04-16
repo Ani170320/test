@@ -522,7 +522,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           </div>
 
           {/* 🟢 SLIDE 3 - Add Cards */}
-          <div className="ai-splash ai-slide-3" onClick={onAiClick} style={{ cursor: 'pointer' }}>
+          <div className="ai-splash ai-slide-3" onClick={() => onShowMyCards && onShowMyCards()} style={{ cursor: 'pointer' }}>
             <div className="ai-slide-centered-wrapper">
               
               <h1 className="ai-heading-centered">Add your cards in seconds</h1>
