@@ -189,10 +189,10 @@
 
 
 .login-section {
-    min-width: 100px;
-    height: 34px; /* Slightly smaller */
-    padding: 2px 16px;
-    border-radius: 50px;
+    min-width: 120px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 20px;
     background: #1D87C9;
     cursor: pointer;
     display: flex;
@@ -649,8 +649,11 @@
   box-shadow: 0 2px 8px rgba(29, 135, 201, 0.08); /* Soft shadow */
   display: flex !important;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 20px; /* Improved padding */
+  height: 42px;
+  min-width: 120px;
+  padding: 0 20px;
   border-radius: 20px;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* Fintech smooth transition */
   cursor: pointer;

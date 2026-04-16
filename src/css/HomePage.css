@@ -2293,12 +2293,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-end;
   gap: 12px;
   transition: all 0.4s ease;
   z-index: 3;
-  padding: 0 28px 42px 32px; /* Increased bottom padding for Air-Sync breathing room */
+  padding: 0 32px 42px 32px; /* Balanced padding for centering */
 }
 
 
@@ -2331,7 +2331,8 @@
 .card-text-group {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 12px; /* Recalibrated gap for Colossus clarity */
 }
 
