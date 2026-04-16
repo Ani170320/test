@@ -307,7 +307,7 @@
   border-radius: 24px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  background: linear-gradient(135deg, #1D87C9, #2563eb); /* Matches new Blue theme */
+  background: linear-gradient(135deg, #0f172a 0%, #1d87c9 100%); /* Dark to Fading Blue */
 }
 
 .hero-slider .slick-list,
@@ -352,7 +352,7 @@
 }
 
 .ai-splash {
-  background: linear-gradient(135deg, #1D87C9 0%, #2563eb 100%) !important; /* Bold HiSAVE Blue Gradient */
+  background: linear-gradient(135deg, #0f172a 0%, #1d87c9 100%) !important; /* Dark to Fading Blue */
   color: white;
   margin: 0;
   border-radius: 24px;
@@ -2654,18 +2654,19 @@
   background: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
-  padding: 16px 14px; /* Slightly increased for better whitespace on white background */
+  padding: 18px 16px; 
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1); /* Increased opacity */
 }
 
 .ai-step-vessel:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: #ffffff !important;
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.25); /* More visible on hover */
+  border-color: #1D87C9;
 }
 
 .step-num-badge {
@@ -2731,7 +2732,7 @@
 
 
 .ai-slide-3 {
-  background: linear-gradient(135deg, #1D87C9 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1d87c9 100%) !important;
 }
 
 .ai-slide-3 .ai-heading-centered, 
@@ -2747,7 +2748,14 @@
 .light-vessel {
   background: #ffffff !important;
   border: 1px solid #e0e7ff !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.light-vessel:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.25);
+  border-color: #1D87C9 !important;
 }
 
 .dark-text-fix {
