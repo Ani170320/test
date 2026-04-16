@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaTrashAlt, FaRedo, FaRegThumbsUp, FaRegThumbsDown } from "react-icons/fa";
 import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
@@ -17,12 +17,12 @@ const HiSaveAILogo = () => (
   <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="ai-logo-svg">
     <circle cx="50" cy="50" r="48" fill="white" stroke="#E2E8F0" strokeWidth="2.5" />
     <text x="43" y="55" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="36" fill="#E25821" textAnchor="middle">Hi</text>
-    <path d="M 72 16 Q 72 28 84 32 Q 72 36 72 48 Q 72 36 60 32 Q 72 28 72 16" fill="url(#starGrad)"/>
+    <path d="M 72 16 Q 72 28 84 32 Q 72 36 72 48 Q 72 36 60 32 Q 72 28 72 16" fill="url(#starGrad)" />
     <path d="M 22 70 Q 22 54 36 54 L 64 54 Q 78 54 78 70 L 78 98 L 22 98 Z" fill="white" stroke="#CBD5E1" strokeWidth="3" />
-    <circle cx="38" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5"/>
-    <circle cx="38" cy="74" r="4" fill="black"/>
-    <circle cx="62" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5"/>
-    <circle cx="62" cy="74" r="4" fill="black"/>
+    <circle cx="38" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5" />
+    <circle cx="38" cy="74" r="4" fill="black" />
+    <circle cx="62" cy="74" r="8" fill="white" stroke="#CBD5E1" strokeWidth="2.5" />
+    <circle cx="62" cy="74" r="4" fill="black" />
     <defs>
       <linearGradient id="starGrad" x1="60" y1="16" x2="84" y2="48">
         <stop offset="0%" stopColor="#E25821" />
@@ -52,13 +52,21 @@ interface HisaveAiPageProps {
 
 const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth }) => {
   const navigate = useNavigate();
-  const { messages, loading, sendMessage, clearChat } = useAi();
+  const { messages, loading, sendMessage, clearChat, updateFeedback, deleteMessage } = useAi();
   const { user, setUser, uid } = useAuth();
   const { cards } = useUserCards();
   const messageEndRef = useRef<HTMLDivElement | null>(null);
 
   const [input, setInput] = useState("");
   const [showChat, setShowChat] = useState(false);
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPlaceholderIndex((prev) => (prev + 1) % placeholders.length);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, []);
 
 
 
@@ -73,9 +81,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   }, [messages, loading]);
 
   useEffect(() => {
-    if (messages.length > 0) {
-      setShowChat(true);
-    }
+    setShowChat(messages.length > 0);
   }, [messages.length]);
 
 
@@ -85,13 +91,12 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
     if (!messageText.trim()) return;
 
     // 1. Check if user is logged in
-    if (!uid) {
-      if (onPromptAuth) onPromptAuth();
-      return;
-    }
+    // Note: Mobile app allows prelogin/guest messages, so we only prompt if trial is exhausted
+    // or if the action specifically requires login.
+    const identifier = uid || "prelogin";
 
     // 2. Check if credits are available
-    if (credits <= 0) {
+    if (credits !== null && credits <= 0) {
       toast.error("⚡ You're out of credits. Subscribe to continue.");
       navigate("/pricing");
       return;
@@ -102,7 +107,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
     try {
       const updatedRemaining = credits - 1;
       const updatedUsed = (user?.ai_credits_used ?? 0) + 1;
-      
+
       // Prepare updated user object with new keys
       const updatedUser = {
         ...user,
@@ -115,7 +120,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
       // Update backend
       await HomeService.updateUser(updatedUser);
-      
+
       // Update global state
       setUser(updatedUser);
 
@@ -148,17 +153,17 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       return;
     }
 
-    if (text === "Compare my Cards") {
+    if (text === "Compare My Cards") {
       if (cards.length === 0) {
-        // Show custom message instead of sending to AI if no cards
-        const botMsgId = Date.now() + 1;
-        setMessages(prev => [...prev, 
-          { id: Date.now(), user: text },
-          { id: botMsgId, bot: "You haven't added any cards yet. Please add your cards first so I can compare their benefits and find the best offers for you!", status: 'done' }
-        ]);
+        if (!uid) {
+          // If guest, redirect to login
+          if (onPromptAuth) onPromptAuth();
+          return;
+        }
+        // Redirect to no-cards if logged in but no cards
+        window.location.href = `https://example.com/no-cards?uid=${uid}&qst=Compare%20My%20Cards`;
         return;
       }
-      // If they have cards, send a more descriptive prompt to the AI
       handleSend("Based on all of my saved cards, compare them and tell me which card is best for which offer across categories like Travel, Dining, and Shopping. Give me a detailed comparison.");
       return;
     }
@@ -167,37 +172,75 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   };
 
   const cleanMessage = (text: string) => {
-    return text
-      // 1. Convert citations with URLs to "Redeem" links: [1:1:https://...] or [1:1†https://...]
-      // We process these FIRST so they become standard markdown links.
+    let cleaned = text
+      .replace(/【.*?】/g, "") // Removes markers like 【1:1†source】
+      // Convert citations with URLs to "Redeem" links
       .replace(/\[\d+(?::\d+)*(?:†|:)(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
-      
-      // 2. Standardize all other markdown links to "Redeem" text: [Brand](URL)
+      // Standardize all other markdown links to "Redeem" text
       .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, "[Redeem]($1)")
-      
-      // 3. Convert links in brackets: [https://...] -> [Redeem](URL)
+      // Convert links in brackets: [https://...] -> [Redeem](URL)
       .replace(/\[(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
-      
-      // 4. Naked URLs: Make them clickable but KEEP the URL as the text.
-      // This prevents the "To redeem, visit Redeem" double-link issue.
+      // Naked URLs: Make them clickable but KEEP the URL as the text.
       .replace(/(?<!\]\()(https?:\/\/[^\s\)]+)(?![^\[]*\])/g, "[$1]($1)")
-      
-      // 5. Remove remaining numeric/text citations that don't have URLs: [1:1:source] or [1:1†source]
+      // Remove remaining numeric/text citations that don't have URLs
       .replace(/\[\d+(?::\d+)*(?:†|:)[^\]]*?\]/g, "")
       .replace(/\[\d+†[^\]]*?\]/g, "")
-      
-      // 6. Final safety: Aggressively remove any placeholder links or malformed references to example.com
-      // This catches forms like: [Add](example.com), Add](example.com), and plain example.com links
-      .replace(/\[?Redeem\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
-      .replace(/\[?Add\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
-      .replace(/\[?[^\]]*\]?\(https?:\/\/example\.com[^\)]*\)/gi, "")
-      .replace(/https?:\/\/example\.com[^\s)]*/gi, "")
-      
-      // 7. Remove any raw HTML link tags or broken fragments that the AI might try to inject
-      .replace(/<a\s+[^>]*>/gi, "")
+      // Safety: Aggressively remove any placeholder links to example.com except addcard
+      .replace(/\[?Redeem\]?\(https?:\/\/example\.com(?!.*addcard)[^\)]*\)/gi, "")
+      .replace(/https?:\/\/example\.com(?!.*addcard)[^\s)]*/gi, "")
+      // Fix broken "Add Card" link fragments (e.g. .Add](... or Add](...)
+      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "[Add Card](https://example.com/addcard)")
+      // Specific mobile fix: Add line break before Add Card
+      .replace(/(\S)(\[Add Card\]\(https:\/\/example\.com\/addcard\))/g, "$1 <br>\n$2")
+      // Remove broken tags and fragments as seen in screenshots
+      .replace(/<a\s+[^>]*>?/gi, "")
       .replace(/<\/a>/gi, "")
-      .replace(/">Add\) Card/gi, ""); // Specific fix for the messy string seen in screenshots
+      .replace(/">Add\) Card/gi, "")
+      .replace(/">\[?\]?\(?\)?/gi, "") // Removes things like ">[])"
+      .replace(/<a\s+href=["']\[?\)?\]?\)?/gi, ""); // Removes fragments like "<a href="[)"
+
+    return cleaned;
   };
+
+  const getOfferLink = (prompt: string) => {
+    const matchedKey = Object.keys(cardTextMap).find(key =>
+      prompt.toLowerCase().includes(key.toLowerCase())
+    );
+    if (matchedKey) {
+      const keyword = keywordMap[matchedKey.toLowerCase()] || "General";
+      const identifier = uid || "prelogin";
+      return `<br/><br/><a href="https://example.com/cardoffers?uid=${identifier}&qst=${keyword}" class="ai-offer-link">${cardTextMap[matchedKey]}</a>`;
+    }
+    return "";
+  };
+
+  const cardTextMap: Record<string, string> = {
+    "Latest Trends in Fashion": "<b>SAVE</b> upto 40% on Fashion and upto Rs 10,000 cashback.",
+    "Best Grocery Deals near you": "<b>SAVE</b> upto 40% on Groceries and upto Rs 10,000 cashback.",
+    "Top Deals and offer for you": "<b>SAVE</b> big on top deals with exclusive cashback offers!",
+    "Top Discounts on Electronics": "<b>SAVE</b> About Rs 40,000 on electronics 📱 and upto Rs 5000 cashback!",
+    "Exclusive Mobile Offers": "<b>SAVE</b> About Rs 35,000 on mobiles 📱 and upto Rs 6500 cashback!",
+    "Cheapest Flights available": "<b>SAVE</b> Over Rs 20,000 on flights ✈ and over Rs 3900 cashback!",
+    "Top Hotel Deals for your stay": "<b>SAVE</b> on Hotels & travel - reduce expense by 50% upto Rs 60,000 with Rs 8500 cashback.",
+  };
+
+  const keywordMap: Record<string, string> = {
+    "latest trends in fashion": "Fashion",
+    "best grocery deals near you": "Groceries",
+    "top deals and offer for you": "All",
+    "top discounts on electronics": "Electronics",
+    "exclusive mobile offers": "Mobiles",
+    "cheapest flights available": "Flights",
+    "top hotel deals for your stay": "Hotels"
+  };
+
+  const placeholders = [
+    "Takeout offers",
+    "Dining offers",
+    "Delhi flights",
+    "Top deals on Goa hotels",
+    "Lounge on SBI Cards"
+  ];
 
   const options = [
     { label: "Add Cards", icon: cardIcon },
@@ -218,26 +261,26 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
         <div className="ai-mobile-header">
           <div className="ai-header-left-group">
             <div style={{ display: 'flex', alignItems: 'center', gap: '48px', cursor: 'pointer' }} onClick={() => {
-                if (showChat) {
-                  setShowChat(false);
-                } else {
-                  navigate(-1);
-                }
-              }}>
+              if (showChat) {
+                setShowChat(false);
+              } else {
+                navigate(-1);
+              }
+            }}>
 
               <button className="back-button">
                 <FaArrowLeft />
               </button>
 
               <div className="ai-logo-text-group">
-                 <div className="ai-logo-mini-container">
-                    <HiSaveAILogo />
-                 </div>
-                 <span className="ai-brand-name">
-                   <span className="brand-hi">Hi</span>
-                   <span className="brand-save">SAVE</span> 
-                   <span className="brand-ai">AI</span>
-                 </span>
+                <div className="ai-logo-mini-container">
+                  <HiSaveAILogo />
+                </div>
+                <span className="ai-brand-name">
+                  <span className="brand-hi">Hi</span>
+                  <span className="brand-save">SAVE</span>
+                  <span className="brand-ai">AI</span>
+                </span>
               </div>
             </div>
 
@@ -254,17 +297,16 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   View Plans
                 </button>
 
-                <div className={`ai-credits-energy-plate ${
-                  credits === 0 ? "status-red" : 
-                  (credits !== null && credits <= 5) ? "status-yellow" : 
-                  "status-blue"
-                }`}>
-                   <div className="power-logo-container">
-                      <span className="power-bolt">⚡</span>
-                   </div>
-                   <div className="energy-text">
-                      <span className="energy-value">{credits} Credits</span>
-                   </div>
+                <div className={`ai-credits-energy-plate ${credits === 0 ? "status-red" :
+                    (credits !== null && credits <= 5) ? "status-yellow" :
+                      "status-blue"
+                  }`}>
+                  <div className="power-logo-container">
+                    <span className="power-bolt">⚡</span>
+                  </div>
+                  <div className="energy-text">
+                    <span className="energy-value">{credits} Credits</span>
+                  </div>
 
 
 
@@ -273,23 +315,23 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
 
                 <div className="ai-header-icons">
-                  <img
-                    src={trashIcon}
-                    alt="Clear"
+                  <span
                     title="Clear Chat"
-                    className="ai-header-icon"
+                    className="ai-header-icon-colorful trash-icon-color"
                     onClick={() => {
                       clearChat();
                       setShowChat(false);
                     }}
-                  />
-                  <img
-                    src={refreshIcon}
-                    alt="Refresh"
+                  >
+                    <FaTrashAlt />
+                  </span>
+                  <span
                     title="Refresh data"
-                    className="ai-header-icon"
+                    className="ai-header-icon-colorful refresh-icon-color"
                     onClick={() => window.location.reload()}
-                  />
+                  >
+                    <FaRedo />
+                  </span>
                 </div>
               </div>
             </div>
@@ -307,7 +349,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                 <div className="lock-icon-wrapper premium-pulse">
                   <span className="lock-icon">⚡</span>
                 </div>
-                
+
                 <div className="ai-loss-header">
                   <div className="loss-amount v2-small">You lose Rs 5000 & more per month</div>
                 </div>
@@ -317,21 +359,21 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                 </div>
 
                 <div className="ai-value-highlights v2">
-                   <div className="val-item">💎 <span>AI automatically switches to the best card</span></div>
-                   <div className="val-item">🛡️ <span>Smart personalized card offers</span></div>
+                  <div className="val-item">💎 <span>AI automatically switches to the best card</span></div>
+                  <div className="val-item">🛡️ <span>Smart personalized card offers</span></div>
                 </div>
 
                 <div className="ai-trust-pills">
-                   <span>🔒 Secure & Private</span>
-                   <span>💳 Works with all cards</span>
+                  <span>🔒 Secure & Private</span>
+                  <span>💳 Works with all cards</span>
                 </div>
 
                 <button className="ai-locked-cta primary-gradient v2-pulse" onClick={() => navigate("/pricing")}>
                   Unlock My Savings
                 </button>
-                
+
                 <button className="ai-locked-secondary v2-dim" onClick={() => navigate(-1)}>
-                   Continue with limited access
+                  Continue with limited access
                 </button>
               </div>
             </div>
@@ -340,13 +382,13 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
           {!showChat ? (
             <div className={`ai-landing-hub ${credits <= 0 ? 'credits-locked' : ''}`}>
-              
+
               <div className="ai-hero-mission-block">
                 <h1 className="ai-hero-mission-title">
                   TOP OFFERS AVAILABLE ON <span className="highlight">YOUR CARDS, TOP BRANDS</span>
                 </h1>
                 <div className="ai-usage-hint-text">
-                   💡 1 prompt = 1 credit
+                  💡 1 prompt = 1 credit
                 </div>
               </div>
 
@@ -356,25 +398,25 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
 
                 {/* Search Hub (Primary Position) */}
                 <div className="ai-chat-search-panel middle-position pop-entry delay-1">
-                   <div className="ai-chat-searchbar-container">
-                     <input
-                       className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
-                       value={input}
-                       placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
-                       onChange={(e) => setInput(e.target.value)}
-                       onKeyDown={handleKeyDown}
-                       disabled={!!isOutOfCredits}
-                     />
-                     <button
-                       className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
-                       onClick={() => handleSend()}
-                       disabled={!input.trim() || loading || credits <= 0}
-                     >
-                       <span className="ai-sparkle-btn-icon">✨</span>
-                     </button>
-                   </div>
+                  <div className="ai-chat-searchbar-container">
+                    <input
+                      className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
+                      value={input}
+                      placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : placeholders[placeholderIndex]}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      disabled={!!isOutOfCredits}
+                    />
+                    <button
+                      className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
+                      onClick={() => handleSend()}
+                      disabled={!input.trim() || loading || credits <= 0}
+                    >
+                      <span className="ai-sparkle-btn-icon">✨</span>
+                    </button>
+                  </div>
                 </div>
-                
+
                 {/* Hero Card: Add Cards (Below Search) */}
                 <div className="ai-hero-action-box pop-entry delay-2">
                   {options.filter(o => o.label === "Add Cards").map((item, index) => (
@@ -399,10 +441,10 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   {options.filter(o => o.label !== "Add Cards").map((item, index) => (
                     <div
                       key={index}
-                      className="ai-compact-feature-box"
+                      className={`ai-compact-feature-box ${item.label === "HiSAVE Exclusive" ? "exclusive-tile" : ""}`}
                       onClick={() => optionClick(item.label)}
                     >
-                      <img src={item.icon} alt={item.label} className="feature-mini-icon" />
+                      {item.icon && <img src={item.icon} alt={item.label} className="feature-mini-icon" />}
                       <span className="feature-label">{item.label}</span>
                     </div>
                   ))}
@@ -426,14 +468,14 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                     {msg.bot && (
                       <div className="ai-chat-system-text-message-block">
                         <div className="ai-chat-system-text-message">
-                          <ReactMarkdown 
+                          <ReactMarkdown
                             rehypePlugins={[rehypeRaw]}
                             components={{
                               a: ({ node, ...props }) => (
-                                <a 
-                                  {...props} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
+                                <a
+                                  {...props}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   className="ai-chat-link"
                                 >
                                   {props.children}
@@ -441,9 +483,39 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                               )
                             }}
                           >
-                            {cleanMessage(msg.bot)}
+                            {cleanMessage(msg.bot + (!loading ? getOfferLink(msg.user) : ""))}
                           </ReactMarkdown>
-                          <div className="ai-add-card-footer">
+                          <div className="ai-message-footer">
+                            <div className="message-feedback-group">
+                              <span
+                                className={`feedback-btn ${msg.feedback === 'like' ? 'active-like' : ''}`}
+                                onClick={() => updateFeedback(msg.id, msg.feedback === 'like' ? null : 'like')}
+                                title="Like"
+                              >
+                                <FaRegThumbsUp />
+                              </span>
+                              <span
+                                className={`feedback-btn ${msg.feedback === 'dislike' ? 'active-dislike' : ''}`}
+                                onClick={() => updateFeedback(msg.id, msg.feedback === 'dislike' ? null : 'dislike')}
+                                title="Dislike"
+                              >
+                                <FaRegThumbsDown />
+                              </span>
+                              <span
+                                className="feedback-btn"
+                                onClick={() => sendMessage(msg.user)}
+                                title="Retry"
+                              >
+                                <FaRedo />
+                              </span>
+                              <span
+                                className="feedback-btn"
+                                onClick={() => deleteMessage(msg.id)}
+                                title="Delete message"
+                              >
+                                <FaTrashAlt />
+                              </span>
+                            </div>
                             <span
                               className="add-card-link"
                               onClick={() => optionClick("Add Cards")}
@@ -467,30 +539,37 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   </div>
                 )}
 
+                {!uid && messages.length > 0 && !loading && (
+                  <div className="signup-container mt-4 mb-4">
+                    <button className="signup-button" onClick={() => navigate('/login')}>Signup or login</button>
+                  </div>
+                )}
 
                 <div ref={messageEndRef} />
               </div>
 
               {/* Search Bar at Bottom when Chatting */}
-              <div className="ai-chat-search-panel anchored-bottom">
-                 <div className="ai-chat-searchbar-container">
-                   <input
-                     className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
-                     value={input}
-                     placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : "Ask about offers, flights, groceries..."}
-                     onChange={(e) => setInput(e.target.value)}
-                     onKeyDown={handleKeyDown}
-                     disabled={!!isOutOfCredits}
-                   />
-                   <button
-                     className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
-                     onClick={() => handleSend()}
-                     disabled={!input.trim() || loading || credits <= 0}
-                   >
-                     <span className="ai-sparkle-btn-icon">✨</span>
-                   </button>
-                 </div>
-              </div>
+              {uid && (
+                <div className="ai-chat-search-panel anchored-bottom">
+                  <div className="ai-chat-searchbar-container">
+                    <input
+                      className={`ai-chat-searchbar ${isOutOfCredits ? 'disabled' : ''}`}
+                      value={input}
+                      placeholder={isOutOfCredits ? "You're out of credits. Subscribe to continue." : placeholders[placeholderIndex]}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      disabled={!!isOutOfCredits}
+                    />
+                    <button
+                      className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
+                      onClick={() => handleSend()}
+                      disabled={!input.trim() || loading || credits <= 0}
+                    >
+                      <span className="ai-sparkle-btn-icon">✨</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
             </div>
           )}

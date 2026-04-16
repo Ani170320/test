@@ -134,6 +134,27 @@ body {
   opacity: 1;
 }
 
+.ai-header-icon-colorful {
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-header-icon-colorful:hover {
+  transform: scale(1.15);
+}
+
+.trash-icon-color {
+  color: #E25821; /* Official HiSAVE Orange */
+}
+
+.refresh-icon-color {
+  color: #1D87C9; /* Official HiSAVE Blue */
+}
+
 .ai-header-right {
   display: flex;
   align-items: center;
@@ -683,12 +704,61 @@ body {
     40% { transform: scale(1); opacity: 1; }
 }
 
-.ai-add-card-footer {
+.ai-message-footer {
   margin-top: 16px;
   border-top: 1px solid #f1f5f9;
   padding-top: 12px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.message-feedback-group {
+  display: flex;
+  gap: 12px;
+}
+
+.feedback-btn {
+  font-size: 14px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-btn:hover {
+  color: #1D87C9;
+  transform: scale(1.2);
+}
+
+.feedback-btn.active-like {
+  color: #1D87C9 !important;
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px rgba(29, 135, 201, 0.3));
+  animation: feedbackPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feedback-btn.active-dislike {
+  color: #E25821 !important;
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px rgba(226, 88, 30, 0.3));
+  animation: feedbackTilt 0.4s ease;
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1.2); }
+}
+
+@keyframes feedbackTilt {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg) scale(1.2); }
 }
 
 .add-card-link {
@@ -1415,4 +1485,50 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+/* ================= MOBILE PARITY STYLES ================= */
+
+.signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.signup-button {
+    width: 100%;
+    border-radius: 14px;
+    border: 1.5px solid #0085E5;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+    color: #004A7F;
+    box-shadow: 0px 4px 17px 0px rgba(0, 0, 0, 0.14);
+    text-align: center;
+}
+
+.signup-button:hover {
+    background-color: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 20px 0px rgba(0, 0, 0, 0.2);
+}
+
+.ai-offer-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #1D87C9;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: inherit;
+    border-bottom: 1px dashed #1D87C9;
+}
+
+.ai-offer-link b {
+    color: #E25821;
+    font-weight: 800;
 }
