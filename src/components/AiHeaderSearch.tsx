@@ -88,7 +88,7 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <div className="ai-search-glow-star" onClick={handleSend} title="Ask AI">
+        <div className={`ai-search-glow-star ${input.trim() ? "glow-active" : ""}`} onClick={handleSend} title="Ask AI">
           ✨
         </div>
       </div>

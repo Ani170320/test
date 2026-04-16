@@ -294,9 +294,11 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    margin: 10px 0 20px; /* Reduced margin */
+    gap: 10px; /* Maintain gap visually */
+    margin: 10px 0 20px;
     text-align: center;
+    position: relative;
+    top: -30px; /* Shift upwards towards header without affecting search bar position */
 }
 
 
