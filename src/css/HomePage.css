@@ -568,7 +568,10 @@
 .hero-slider .ai-heading,
 .hero-slider .ai-subtext,
 .hero-slider .ai-stats,
-.hero-slider .ai-main-btn {
+.hero-slider .ai-main-btn,
+.hero-slider .ai-heading-centered,
+.hero-slider .ai-subtext-centered,
+.hero-slider .ai-step-vessel {
   opacity: 0;
 }
 
@@ -596,6 +599,38 @@
 .hero-slider .slick-active .ai-main-btn {
   animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: 0.5s;
+}
+
+/* Centralized headings animation */
+.hero-slider .slick-active .ai-heading-centered {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.1s;
+}
+
+.hero-slider .slick-active .ai-subtext-centered {
+  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+/* Staggered Step Pop Animation */
+.hero-slider .slick-active .ai-step-vessel {
+  animation: heroStepPop 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+.hero-slider .slick-active .ai-step-vessel:nth-child(1) { animation-delay: 0.3s; }
+.hero-slider .slick-active .ai-step-vessel:nth-child(2) { animation-delay: 0.4s; }
+.hero-slider .slick-active .ai-step-vessel:nth-child(3) { animation-delay: 0.5s; }
+.hero-slider .slick-active .ai-step-vessel:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes heroStepPop {
+  from { 
+    opacity: 0; 
+    transform: scale(0.8) translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+  }
 }
 
 /* SKELETON LOADERS */
