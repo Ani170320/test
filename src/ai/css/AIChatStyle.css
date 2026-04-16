@@ -447,18 +447,27 @@ body {
 
 .ai-compact-hero-card {
     width: 100%;
-    max-width: 380px; /* Even smaller */
+    max-width: 400px; 
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px 18px;
+    border-radius: 16px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-    border-left: 3px solid #1D87C9;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border-left: 4px solid #E25821;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-compact-hero-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(29, 135, 201, 0.1);
+    border-color: #1D87C9;
+    border-left-width: 6px;
 }
 
 .ai-compact-hero-card:hover {
@@ -475,14 +484,16 @@ body {
 }
 
 .hero-card-label-mini {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
     color: #1e293b;
+    letter-spacing: -0.2px;
 }
 
 .hero-card-subtext-mini {
-    font-size: 10px;
+    font-size: 12px;
     color: #64748b;
+    font-weight: 500;
 }
 
 .hero-card-arrow-mini {
@@ -801,24 +812,43 @@ body {
   0% { transform: rotate(0deg); }
   25% { transform: rotate(-15deg); }
   75% { transform: rotate(15deg); }
-  100% { transform: rotate(0deg) scale(1.2); }
+  100% { transform: rotate(0deg) scale(1); }
 }
 
 .add-card-link {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  color: #1D87C9;
-  letter-spacing: 0.3px;
+  color: #ffffff;
+  letter-spacing: 0.2px;
   cursor: pointer;
-  background: rgba(29, 135, 201, 0.05);
-  padding: 6px 14px;
-  border-radius: 20px;
-  transition: all 0.2s;
+  background: linear-gradient(135deg, #E25821 0%, #C2410C 100%);
+  padding: 10px 22px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 15px rgba(226, 88, 33, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(226, 88, 33, 0.1);
+  white-space: nowrap;
 }
 
 .add-card-link:hover {
-  background: #1D87C9;
-  color: white;
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #f36e3c 0%, #E25821 100%);
+  box-shadow: 0 8px 25px rgba(226, 88, 33, 0.3);
+}
+
+.add-card-link:active {
+  transform: translateY(0);
+}
+
+/* Specific card icon styling */
+.add-card-link::before {
+  content: '💳';
+  font-size: 16px;
 }
 
 .card-mini-icon {

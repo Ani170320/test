@@ -525,12 +525,12 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                                 <FaTrashAlt />
                               </span>
                             </div>
-                            <span
-                              className="add-card-link"
-                              onClick={() => optionClick("Add Cards")}
-                            >
-                             Save your cards to unlock more personalized offers.
-                            </span>
+                              <span
+                                className="add-card-link"
+                                onClick={() => optionClick("Add Cards")}
+                              >
+                               Add Card To Save Big
+                              </span>
                           </div>
                         </div>
                       </div>
