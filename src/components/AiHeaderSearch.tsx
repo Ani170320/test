@@ -57,7 +57,7 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
       setInput("");
       
       if (location.pathname !== "/hisave-ai") {
-        navigate("/hisave-ai");
+        navigate("/hisave-ai", { state: { autoOpenChat: true } });
       }
     } catch (error) {
       console.error("Error starting AI chat from header:", error);
@@ -65,7 +65,7 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
       sendMessage(input);
       setInput("");
       if (location.pathname !== "/hisave-ai") {
-        navigate("/hisave-ai");
+        navigate("/hisave-ai", { state: { autoOpenChat: true } });
       }
     }
   };
@@ -82,22 +82,15 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
       <div className="header-ai-searchbar-wrapper">
         <input
           type="text"
-
           className="header-ai-input"
           placeholder="Ask HiSAVE AI anything..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <button 
-          className={`header-ai-send-btn-pill ${input.trim() ? "sc-active" : ""}`} 
-          onClick={handleSend}
-          disabled={!input.trim()}
-          title="Ask AI"
-        >
-          <span className="ai-sparkle-btn-icon">✨</span>
-        </button>
-
+        <div className="ai-search-glow-star" onClick={handleSend} title="Ask AI">
+          ✨
+        </div>
       </div>
     </div>
   );

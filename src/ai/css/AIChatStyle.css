@@ -1571,3 +1571,54 @@ body {
     color: #E25821;
     font-weight: 800;
 }
+
+/* ================= SEARCH MODE TOGGLE ================= */
+
+.ai-search-toggle-group {
+    position: absolute;
+    left: 8px;
+    z-index: 5;
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.ai-search-type-btn {
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    background: transparent;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ai-search-type-btn.active {
+    background: #ffffff;
+    color: #1D87C9;
+    box-shadow: 0 4px 12px rgba(29, 135, 201, 0.15);
+}
+
+.ai-chat-searchbar.has-toggle {
+    padding-left: 170px; /* Space for the toggle */
+}
+
+@media (max-width: 600px) {
+    .ai-search-toggle-group {
+        left: 4px;
+        padding: 2px;
+    }
+    .ai-search-type-btn {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+    .ai-chat-searchbar.has-toggle {
+        padding-left: 120px;
+    }
+}

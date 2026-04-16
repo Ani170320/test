@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import { FaArrowLeft, FaTrashAlt, FaRedo, FaRegThumbsUp, FaRegThumbsDown } from "react-icons/fa";
@@ -52,6 +52,7 @@ interface HisaveAiPageProps {
 
 const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { messages, loading, sendMessage, clearChat, updateFeedback, deleteMessage } = useAi();
   const { user, setUser, uid } = useAuth();
   const { cards } = useUserCards();
@@ -80,9 +81,17 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  const prevMessagesLengthRef = useRef(messages.length);
+
   useEffect(() => {
-    setShowChat(messages.length > 0);
-  }, [messages.length]);
+    if ((location.state as any)?.autoOpenChat) {
+      setShowChat(true);
+      window.history.replaceState({}, document.title);
+    } else if (messages.length > prevMessagesLengthRef.current) {
+      setShowChat(true);
+    }
+    prevMessagesLengthRef.current = messages.length;
+  }, [messages.length, location.state]);
 
 
 
