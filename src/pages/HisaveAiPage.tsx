@@ -164,7 +164,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
         window.location.href = `https://example.com/no-cards?uid=${uid}&qst=Compare%20My%20Cards`;
         return;
       }
-      handleSend("Based on all of my saved cards, compare them and tell me which card is best for which offer across categories like Travel, Dining, and Shopping. Give me a detailed comparison.");
+      handleSend("Compare My Cards");
       return;
     }
 
@@ -188,16 +188,16 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
       // Safety: Aggressively remove any placeholder links to example.com except addcard
       .replace(/\[?Redeem\]?\(https?:\/\/example\.com(?!.*addcard)[^\)]*\)/gi, "")
       .replace(/https?:\/\/example\.com(?!.*addcard)[^\s)]*/gi, "")
-      // Aggressively remove all "Add Card" links, fragments, and addcard references
-      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "")
-      .replace(/\[Add Card\]\(https:\/\/example\.com\/addcard\)/gi, "")
-      .replace(/https?:\/\/example\.com\/addcard[^\s)]*/gi, "")
-      // Remove broken tags and fragments
+      // Fix broken "Add Card" link fragments (e.g. .Add](... or Add](...)
+      .replace(/[\[\.]*Add[\]\s]*\(https:\/\/example\.com\/addcard\)/gi, "[Add Card](https://example.com/addcard)")
+      // Specific mobile fix: Add line break before Add Card
+      .replace(/(\S)(\[Add Card\]\(https:\/\/example\.com\/addcard\))/g, "$1 <br>\n$2")
+      // Remove broken tags and fragments as seen in screenshots
       .replace(/<a\s+[^>]*>?/gi, "")
       .replace(/<\/a>/gi, "")
       .replace(/">Add\) Card/gi, "")
-      .replace(/">\[?\]?\(?\)?/gi, "")
-      .replace(/<a\s+href=["']\[?\)?\]?\)?/gi, "");
+      .replace(/">\[?\]?\(?\)?/gi, "") // Removes things like ">[])"
+      .replace(/<a\s+href=["']\[?\)?\]?\)?/gi, ""); // Removes fragments like "<a href="[)"
 
     return cleaned;
   };
