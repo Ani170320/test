@@ -232,6 +232,10 @@
     transform: scale(0.98);
 }
 
+.redeem-offer-txt {
+    color: #ffffff !important;
+}
+
 .redeem-offer-icon {
     width: 20px;
     height: 20px;
