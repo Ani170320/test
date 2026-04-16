@@ -68,6 +68,15 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
   const navigate = useNavigate();
   
   const cardDetails = (offer: Offer) => {
+    const isNetworkSearch = ['Visa', 'Mastercard', 'Rupay'].includes(searchTerm || '');
+    const isPaidUser = user?.is_paid === true || user?.is_paid === 'true' || user?.ai_credits_remaining > 0;
+
+    // Requirement: Network offers (Visa/Mastercard/Rupay) are restricted to paid customers
+    if (isNetworkSearch && !isPaidUser) {
+      navigate('/pricing');
+      return;
+    }
+
     navigate(`/offer-details/${offer.offerId}`, { state: { offer } });
   };
 
