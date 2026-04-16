@@ -307,7 +307,7 @@
   border-radius: 24px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  background: linear-gradient(135deg, #5f8cff, #7f8dff, #9aa8ff);
+  background: linear-gradient(135deg, #1D87C9, #2563eb); /* Matches new Blue theme */
 }
 
 .hero-slider .slick-list,
@@ -352,7 +352,7 @@
 }
 
 .ai-splash {
-  background: linear-gradient(135deg, #5c8bff 0%, #7d8bff 50%, #9baaff 100%);
+  background: linear-gradient(135deg, #1D87C9 0%, #2563eb 100%) !important; /* Bold HiSAVE Blue Gradient */
   color: white;
   margin: 0;
   border-radius: 24px;
@@ -2731,7 +2731,7 @@
 
 
 .ai-slide-3 {
-  background: linear-gradient(135deg, #5c8bff 0%, #7d8bff 50%, #9baaff 100%) !important;
+  background: linear-gradient(135deg, #1D87C9 0%, #2563eb 100%) !important;
 }
 
 .ai-slide-3 .ai-heading-centered, 
@@ -2766,3 +2766,58 @@
 }
 
 .ai-centered-btn { margin-top: 24px !important; }
+
+/* 🌟 TOP OFFERS UNIQUE STYLING 🌟 */
+.top-offer-card {
+  border: 1px solid rgba(29, 135, 201, 0.4) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%) !important;
+  box-shadow: 0 4px 20px rgba(29, 135, 201, 0.08) !important;
+  transform: translateY(0);
+}
+
+.top-offer-card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  border-color: #1D87C9 !important;
+  box-shadow: 0 20px 40px rgba(29, 135, 201, 0.15) !important;
+}
+
+.top-offer-badge {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  background: linear-gradient(45deg, #1D87C9, #3b82f6);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(29, 135, 201, 0.3);
+  animation: shine-pulse 2s infinite;
+}
+
+@keyframes shine-pulse {
+  0% { transform: scale(1); box-shadow: 0 4px 10px rgba(29, 135, 201, 0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 4px 20px rgba(29, 135, 201, 0.5); }
+  100% { transform: scale(1); box-shadow: 0 4px 10px rgba(29, 135, 201, 0.3); }
+}
+
+.top-offer-card .offer-title {
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.top-offer-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #1D87C9, transparent, #1D87C9);
+  border-radius: 22px;
+  z-index: -1;
+  opacity: 0.3;
+}
+

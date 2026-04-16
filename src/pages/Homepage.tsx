@@ -525,7 +525,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
           <div className="ai-splash ai-slide-3" onClick={onAiClick} style={{ cursor: 'pointer' }}>
             <div className="ai-slide-centered-wrapper">
               
-              <h1 className="ai-heading-centered">Add your cards in minutes</h1>
+              <h1 className="ai-heading-centered">Add your cards in seconds</h1>
               <p className="ai-subtext-centered" style={{ marginBottom: '25px' }}>
                 Link once — HiSAVE AI does the rest for every purchase
               </p>
@@ -772,6 +772,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick }) => {
                         <OfferList
                           title="TOP Offers"
                           offers={offers.slice(0, 6) as any}
+                          variant="top-offers"
                         />
                         <div ref={trendingRef} style={{ scrollMarginTop: '20px' }} className="mt-4">
                           <OfferList

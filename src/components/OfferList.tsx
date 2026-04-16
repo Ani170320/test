@@ -22,6 +22,7 @@ interface OfferListProps {
   actionNode?: React.ReactNode;
   disableContainer?: boolean;
   columns?: 3 | 4;
+  variant?: 'default' | 'top-offers';
 }
 
 const OfferList: React.FC<OfferListProps> = ({ 
@@ -30,7 +31,8 @@ const OfferList: React.FC<OfferListProps> = ({
   subtitle, 
   actionNode,
   disableContainer = false,
-  columns = 3
+  columns = 3,
+  variant = 'default'
 }) => {
   const navigate = useNavigate();
 
@@ -51,9 +53,12 @@ const OfferList: React.FC<OfferListProps> = ({
       <div className="row g-4">
         {offers.map((offer) => {
           const colClass = columns === 4 ? "col-12 col-md-6 col-lg-3" : "col-12 col-md-6 col-lg-4";
+          const isTopOffer = variant === 'top-offers';
+          
           return (
             <div key={offer.offerId} className={colClass}>
-              <div className="custom-card-wrapper" onClick={() => cardDetails(offer)}>
+              <div className={`custom-card-wrapper ${isTopOffer ? 'top-offer-card' : ''}`} onClick={() => cardDetails(offer)}>
+                {isTopOffer && <div className="top-offer-badge">✨ TOP OFFER</div>}
                 <img className="source-image" src={offer.sourceImageLink || "/assets/gift-card.png"} alt="logo" onError={(e) => { e.currentTarget.style.display='none' }} />
                 <img className="offer-image" src={offer.offerImageLink || offer.sourceImageLink || "/assets/gift-card.png"} alt={offer.merchantName} onError={(e) => { e.currentTarget.style.display='none' }} />
                 
