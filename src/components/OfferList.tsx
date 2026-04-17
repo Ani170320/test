@@ -60,7 +60,14 @@ const OfferList: React.FC<OfferListProps> = ({
               <div className={`custom-card-wrapper ${isTopOffer ? 'top-offer-card' : ''}`} onClick={() => cardDetails(offer)}>
                 {isTopOffer && <div className="top-offer-badge">✨ TOP OFFER</div>}
                 <img className="source-image" src={offer.sourceImageLink || "/assets/gift-card.png"} alt="logo" onError={(e) => { e.currentTarget.style.display='none' }} />
-                <img className="offer-image" src={offer.offerImageLink || offer.sourceImageLink || "/assets/gift-card.png"} alt={offer.merchantName} onError={(e) => { e.currentTarget.style.display='none' }} />
+                <img 
+                  className="offer-image" 
+                  src={offer.offerImageLink || offer.sourceImageLink || "/assets/card.png"} 
+                  alt={offer.merchantName} 
+                  onError={(e) => { 
+                    e.currentTarget.src = "/assets/card.png";
+                  }} 
+                />
                 
                 <div className="text-style">
                   <div className="offer-title" style={{ marginBottom: '8px' }}>{offer.merchantName || "Special Offer"}</div>

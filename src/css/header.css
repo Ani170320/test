@@ -292,7 +292,7 @@
     .lap-tab .my-cards-btn {
         order: 2 !important;
         margin-left: auto !important;
-        padding: 0 16px !important;
+        padding: 0 12px !important;
         height: 40px !important;
         font-size: 13px !important;
         font-weight: 800 !important;
@@ -333,15 +333,16 @@
         flex: 1 1 100% !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        margin-top: 8px !important;
-        padding: 8px 0 !important;
-        gap: 0 !important;
+        justify-content: center !important; /* Changed to center for balanced gap */
+        margin-top: 10px !important;
+        padding: 10px 0 !important;
+        gap: 8px !important; /* Controlled spacing */
         border-top: 1px solid #f1f5f9 !important;
     }
 
     .lap-tab .ai-logo-wrapper {
-        flex: 1 !important;
+        flex: 0 1 auto !important; /* Don't force equal stretch if it crowds other items */
+        min-width: 65px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
@@ -370,8 +371,12 @@
     .lap-tab .mob-get-app-text { display: inline !important; }
 
 
+    .lap-tab .get-app-wrapper {
+        flex: 0 1 auto !important;
+    }
+
     .lap-tab .login-wrapper {
-        flex: 1 !important;
+        flex: 0 1 auto !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
@@ -382,7 +387,7 @@
         width: auto !important;
         height: 38px !important;
         border-radius: 19px !important;
-        padding: 0 16px !important;
+        padding: 0 12px !important; /* Reduced padding */
         background: #1D87C9 !important;
     }
 
@@ -394,10 +399,11 @@
     }
 
     .lap-tab .header-credits-pill {
-        top: -12px !important;
-        right: 0px !important;
-        font-size: 10px !important;
-        padding: 2px 8px !important;
+        top: -14px !important; /* Lifted higher */
+        right: -2px !important;
+        font-size: 9px !important;
+        padding: 1px 6px !important;
+        min-width: 32px !important;
     }
 }
 
