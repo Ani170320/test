@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HomeService from '../services/HomeService';
 import { Oval } from 'react-loader-spinner';
-import { FaReceipt } from 'react-icons/fa';
+import { FaReceipt, FaTicketAlt } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
 import '../css/profile.css';
@@ -199,28 +199,53 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                                 ></div>
                             </div>
 
-                            <button 
-                                onClick={() => setHistoryOpen(true)} 
-                                style={{
-                                    padding: '8px 16px',
-                                    backgroundColor: '#f8fafc',
-                                    color: '#475569',
-                                    border: '1px solid #e2e8f0',
-                                    borderRadius: '8px',
-                                    fontWeight: '600',
-                                    fontSize: '13px',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.2s ease',
-                                    boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
-                                }}
-                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
-                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
-                            >
-                                <FaReceipt size={14} /> Payment History
-                            </button>
+                            <div className="d-flex gap-2">
+                                <button 
+                                    onClick={() => setHistoryOpen(true)} 
+                                    style={{
+                                        padding: '8px 16px',
+                                        backgroundColor: '#f8fafc',
+                                        color: '#475569',
+                                        border: '1px solid #e2e8f0',
+                                        borderRadius: '8px',
+                                        fontWeight: '600',
+                                        fontSize: '13px',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '6px',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.2s ease',
+                                        boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                                    }}
+                                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
+                                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                                >
+                                    <FaReceipt size={14} /> Payment History
+                                </button>
+
+                                <button 
+                                    onClick={() => { onClose(); navigate('/voucher'); }} 
+                                    style={{
+                                        padding: '8px 16px',
+                                        backgroundColor: '#f8fafc',
+                                        color: '#1D87C9',
+                                        border: '1px solid #e2e8f0',
+                                        borderRadius: '8px',
+                                        fontWeight: '600',
+                                        fontSize: '13px',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '6px',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.2s ease',
+                                        boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                                    }}
+                                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
+                                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                                >
+                                    <FaTicketAlt size={14} /> My Vouchers
+                                </button>
+                            </div>
                         </div>
 
                         {/* 👤 BOTTOM: Account Settings Form (2 columns) */}

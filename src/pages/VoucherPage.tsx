@@ -16,23 +16,25 @@ const VoucherPage = () => {
 
     useEffect(() => {    
         window.scrollTo(0, 0);
+        if (!uid) {
+            navigate('/');
+            return;
+        }
         fetchDenominations()
-    }, []);
+    }, [uid]);
 
     const fetchDenominations = async () => {
+        if (!uid) return;
         try {
             setLoading(true)
-            const payload = {
-                uid: uid,
-            };
-
+            const payload = { uid };
             const result = await HomeService.getUserVoucher(payload);
-            
-            setVoucherList(result)
-            console.log('vouch', voucherList, voucherList.length);
-            setLoading(false)
+            setVoucherList(result || []);
         } catch (error) {
-          console.error('Error fetching carousel images:', error);
+            console.error('Error fetching user vouchers:', error);
+            toast.error("Failed to load vouchers.");
+        } finally {
+            setLoading(false);
         }
     };
     

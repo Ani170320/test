@@ -74,6 +74,24 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
         }
     };
 
+    const formatDateTime = (dateStr?: string) => {
+        if (!dateStr || dateStr === '---') return '---';
+        try {
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            return date.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        } catch {
+            return dateStr;
+        }
+    };
+
     return (
         <div className="history-modal-overlay">
             <div className="history-modal-card">
@@ -106,6 +124,12 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                     <span className="history-label">Pack:</span>
                                     <span className="history-value">
                                         {txn.isFreeTrial ? 'Free Trial' : (txn.pack || `₹${txn.amount || txn.subscription_amt || '129'} ${txn.plan_name || 'Plan'}`)}
+                                    </span>
+                                </div>
+                                <div className="history-row">
+                                    <span className="history-label">Date:</span>
+                                    <span className="history-value">
+                                        {formatDateTime(txn.date || txn.subscription_date)}
                                     </span>
                                 </div>
                                 <div className="history-row">
