@@ -1661,6 +1661,7 @@
   border: 1px solid #e2e8f0; /* Soft permanent steel border */
   border-radius: 20px;
   display: flex;
+  align-items: center; /* Center items vertically */
   height: 100%;
   position: relative;
   cursor: pointer;
@@ -1691,10 +1692,12 @@
 .offer-image {
   margin: 10px;
   border-radius: 12px;
-  width: 35%;
-  height: 118px;
+  width: 32%; /* Sized down slightly for safety */
+  min-width: 80px;
+  height: 100px;
   object-fit: contain;
-  padding: 10px;
+  padding: 8px;
+  flex-shrink: 0;
   background: transparent; /* Seamless floating image */
   border: none; /* Borders removed as requested */
   image-rendering: -webkit-optimize-contrast;
@@ -1752,23 +1755,25 @@
 
 .source-image {
   position: absolute;
-  width: 49px;
-  height: 45px;
-  border-radius: 12.32px;
-  margin-top: 5px;
-  margin-left: 5px;
+  width: 44px;
+  height: 40px;
+  border-radius: 10px;
+  top: 8px;
+  left: 8px;
   object-fit: contain;
   background: white;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .text-style {
   overflow-wrap: normal;
-  width: 60%;
-  padding: 24px 16px 16px 4px;
-  /* Align text properly next to image */
+  flex: 1;
+  min-width: 0; /* Crucial for text truncation in flexbox */
+  padding: 20px 12px 16px 4px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .cash-badge {
@@ -2811,6 +2816,7 @@
   background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%) !important;
   box-shadow: 0 4px 20px rgba(29, 135, 201, 0.08) !important;
   transform: translateY(0);
+  overflow: visible !important; /* Allow badge to pop out */
 }
 
 .top-offer-card:hover {
@@ -2821,18 +2827,27 @@
 
 .top-offer-badge {
   position: absolute;
-  top: -12px;
-  right: -10px;
+  top: -10px;
+  right: -5px;
   background: linear-gradient(45deg, #1D87C9, #3b82f6);
   color: white;
   padding: 4px 12px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
+  white-space: nowrap;
   letter-spacing: 0.05em;
-  z-index: 10;
-  box-shadow: 0 4px 10px rgba(29, 135, 201, 0.3);
+  z-index: 15;
+  box-shadow: 0 4px 12px rgba(29, 135, 201, 0.4);
   animation: shine-pulse 2s infinite;
+}
+
+@media (max-width: 480px) {
+  .top-offer-badge {
+    right: 5px; /* Stay inside card edges on small screens */
+    top: -8px;
+    font-size: 9px;
+  }
 }
 
 @keyframes shine-pulse {

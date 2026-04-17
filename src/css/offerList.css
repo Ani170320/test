@@ -29,16 +29,21 @@
 
 .source-image {
     position: absolute;
-    width: 49px;
-    height: 45px;
-    border-radius: 12.32px;
-    margin-top: 5px;
-    margin-left: 5px;
+    width: 44px;
+    height: 40px;
+    border-radius: 10px;
+    top: 8px;
+    left: 8px;
+    object-fit: contain;
+    background: white;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .text-style{
     overflow-wrap: normal;
-    width: 60%;
+    flex: 1;
+    min-width: 0;
 }
 
 .cash-badge {

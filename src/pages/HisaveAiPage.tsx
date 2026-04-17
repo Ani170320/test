@@ -442,7 +442,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       <div className="wallet-pocket-front">
                         <span className="wallet-plus-small">+</span>
                       </div>
-                    </div>
+                    </div>  
                   ))}
                 </div>
 
