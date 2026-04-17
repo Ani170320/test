@@ -23,6 +23,9 @@ interface OfferListProps {
   disableContainer?: boolean;
   columns?: 3 | 4;
   variant?: 'default' | 'top-offers';
+  isAuthenticated?: boolean;
+  isPaidUser?: boolean;
+  onPromptAuth?: () => void;
 }
 
 const OfferList: React.FC<OfferListProps> = ({ 
@@ -32,7 +35,10 @@ const OfferList: React.FC<OfferListProps> = ({
   actionNode,
   disableContainer = false,
   columns = 3,
-  variant = 'default'
+  variant = 'default',
+  isAuthenticated = false,
+  isPaidUser = false,
+  onPromptAuth
 }) => {
   const navigate = useNavigate();
 

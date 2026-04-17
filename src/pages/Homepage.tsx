@@ -206,6 +206,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
   const [timeLeft, setTimeLeft] = useState("");
 
   const creditsRemaining = user?.ai_credits_remaining ?? 0;
+  const isPaidUser = !!(user?.plan_name && user.plan_name !== 'Free Trial Plan');
+  const canAccessPremium = isPaidUser || creditsRemaining > 0;
 
 
   useEffect(() => {
@@ -637,7 +639,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
         <div className="network-offers-section container mt-4">
             <div className="network-promo-grid">
               
-              <div className="network-promo-card visa" onClick={() => uid ? searchCategory('Visa') : (onPromptAuth && onPromptAuth())}>
+              <div className="network-promo-card visa" onClick={() => {
+                if (!uid) { onPromptAuth?.(); return; }
+                if (!canAccessPremium) { navigate('/pricing'); return; }
+                searchCategory('Visa');
+              }}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                   <div className="card-chip-vessel">
@@ -653,7 +659,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
 
 
-              <div className="network-promo-card rupay" onClick={() => uid ? searchCategory('Rupay') : (onPromptAuth && onPromptAuth())}>
+              <div className="network-promo-card rupay" onClick={() => {
+                if (!uid) { onPromptAuth?.(); return; }
+                if (!canAccessPremium) { navigate('/pricing'); return; }
+                searchCategory('Rupay');
+              }}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
@@ -669,7 +679,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
 
 
-              <div className="network-promo-card mastercard" onClick={() => uid ? searchCategory('Mastercard') : (onPromptAuth && onPromptAuth())}>
+              <div className="network-promo-card mastercard" onClick={() => {
+                if (!uid) { onPromptAuth?.(); return; }
+                if (!canAccessPremium) { navigate('/pricing'); return; }
+                searchCategory('Mastercard');
+              }}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
@@ -782,6 +796,14 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                               <div 
                                 className="network-flash-card" 
                                 onClick={() => {
+                                  if (!uid) {
+                                    onPromptAuth?.();
+                                    return;
+                                  }
+                                  if (!canAccessPremium) {
+                                    navigate('/pricing');
+                                    return;
+                                  }
                                   const offerProxy = {
                                     offerId: deal.id,
                                     merchantName: deal.title,
@@ -823,11 +845,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
 
                     {offers.length > 0 && (
                       <>
-                        <OfferList
-                          title="TOP Offers"
-                          offers={offers.slice(0, 6) as any}
-                          variant="top-offers"
-                        />
+                         <OfferList
+                           title="TOP Offers"
+                           offers={offers.slice(0, 6) as any}
+                           variant="top-offers"
+                         />
                         <div ref={trendingRef} style={{ scrollMarginTop: '20px' }} className="mt-4">
                           <OfferList
                             title="More Trending Offers"

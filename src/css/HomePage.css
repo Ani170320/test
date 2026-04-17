@@ -2625,6 +2625,52 @@
   z-index: 0;
 }
 
+/* 📱 MOBILE RESPONSIVENESS FOR FLASH CARDS */
+@media (max-width: 480px) {
+  .network-flash-card {
+    min-height: 220px !important;
+    border-radius: 18px !important;
+  }
+
+  .nfc-network-badge {
+    top: 15px !important;
+    right: 15px !important;
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+  }
+
+  .nfc-network-badge img {
+    height: 22px !important;
+  }
+
+  .nfc-content {
+    padding: 20px !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+
+  .nfc-title {
+    font-size: 18px !important;
+    max-width: 65% !important; /* Prevent overlap with top-right badge */
+    margin-bottom: 4px !important;
+  }
+
+  .nfc-deal {
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .nfc-desc {
+    font-size: 11px !important;
+    max-width: 85% !important;
+    -webkit-line-clamp: 2 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+}
+
 
 
 
