@@ -76,26 +76,87 @@
 
 /* ================= HEADER ================= */
 
-.mycards-header,
-.addcard-header {
+.mycards-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px; /* Tightened from 18px */
+  width: 100%;
 }
 
-.mycards-header h2,
-.addcard-header h2 {
-  font-size: 22px;
-  font-weight: 600;
+.mycards-header h2 {
+  font-size: 24px;
+  font-weight: 700;
   margin: 0;
   color: #111827;
+  letter-spacing: -0.02em;
+}
+
+/* ================= BANK LOGO BELT ================= */
+.bank-belt-wrapper {
+  overflow: hidden;
+  background: #f8fafc;
+  padding: 8px 0;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+}
+
+/* Mask for fade edges */
+.bank-belt-wrapper::before,
+.bank-belt-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bank-belt-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #f8fafc, transparent);
+}
+
+.bank-belt-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #f8fafc, transparent);
+}
+
+.bank-belt-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  animation: beltScroll 30s linear infinite;
+  width: max-content;
+}
+
+.bank-belt-logo {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+  filter: none;
+  transition: none;
+}
+
+@keyframes beltScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .mycards-close-btn {
   position: absolute;
-  top: 28px;
-  right: 28px;
+  top: 24px;
+  right: 24px;
   width: 32px;
   height: 32px;
   border-radius: 50%;

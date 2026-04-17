@@ -133,8 +133,33 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
             {/* HEADER */}
             <div className="mycards-header">
-              <h2>My Cards</h2>
-              <div className="mycards-close-btn" onClick={onClose}>×</div>
+              <div className="title-row">
+                <h2>My Cards</h2>
+                <div className="mycards-close-btn" onClick={onClose}>×</div>
+              </div>
+
+              {/* BANK BELT (ONLY FOR MY CARDS TAB) */}
+              {activeTab === "cards" && (
+                <div className="bank-belt-wrapper">
+                  <div className="bank-belt-track">
+                    {(() => {
+                      const uniqueLogos = Array.from(new Set(
+                        cardList
+                          .map(c => c.bankImage)
+                          .filter(img => img && img.trim() !== "" && !img.includes('default'))
+                      )).slice(0, 10);
+                      
+                      if (uniqueLogos.length === 0) return null;
+
+                      const displayLogos = [...uniqueLogos, ...uniqueLogos, ...uniqueLogos];
+                      
+                      return displayLogos.map((img, i) => (
+                        <img key={i} src={img} alt="Bank" className="bank-belt-logo" />
+                      ));
+                    })()}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* TABS */}
