@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
+import { useSearch } from "../context/SearchContext";
 import HomeService from "../services/HomeService";
 import "../ai/css/AIChatStyle.css"; 
 import sendIcon from "../ai/assets/icons/send-icon.png";
@@ -12,15 +13,43 @@ interface AiHeaderSearchProps {
 
 const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
   const [input, setInput] = useState("");
+  const [searchType, setSearchType] = useState<"ai" | "offer">("ai");
   const { sendMessage } = useAi();
   const { user, setUser, uid } = useAuth();
+  const { searchTerm, setSearchTerm, setShowSearchResults } = useSearch();
   const navigate = useNavigate();
   const location = useLocation();
 
   const credits = user ? (user.ai_credits_remaining ?? 0) : null;
 
+  // Sync with global search for Offers mode
+  useEffect(() => {
+    if (searchType === "offer" && input.trim()) {
+      setSearchTerm(input);
+    } else if (searchType === "offer" && !input.trim()) {
+      setSearchTerm("");
+      setShowSearchResults(false);
+    }
+  }, [input, searchType, setSearchTerm, setShowSearchResults]);
+
+  // Sync internal input from global search term (for 'Back' button sync)
+  useEffect(() => {
+    if (searchType === "offer" && searchTerm !== input) {
+      setInput(searchTerm);
+    }
+  }, [searchTerm, searchType]);
+
   const handleSend = async () => {
     if (!input.trim()) return;
+
+    if (searchType === "offer") {
+      setSearchTerm(input);
+      setShowSearchResults(true);
+      if (location.pathname !== "/") {
+        navigate("/");
+      }
+      return;
+    }
 
     // 1. Check if user is logged in
     if (!uid) {
@@ -80,17 +109,43 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
   return (
     <div className="header-ai-search-container">
       <div className="header-ai-searchbar-wrapper">
+        <div className="header-search-mode-toggle-internal">
+          <div 
+            className={`mode-toggle-pill ${searchType === "offer" ? "active" : ""}`}
+            onClick={() => setSearchType("offer")}
+          >
+            Offers
+          </div>
+          <div 
+            className={`mode-toggle-pill ${searchType === "ai" ? "active" : ""}`}
+            onClick={() => setSearchType("ai")}
+          >
+            ✨ AI
+          </div>
+        </div>
+
         <input
           type="text"
           className="header-ai-input"
-          placeholder="Ask HiSAVE AI anything..."
+          placeholder={searchType === "ai" ? "Ask AI anything..." : "Search for offers, brands..."}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <div className={`ai-search-glow-star ${input.trim() ? "glow-active" : ""}`} onClick={handleSend} title="Ask AI">
-          ✨
-        </div>
+        <button 
+          className={`header-ai-send-btn ${input.trim() ? "glow-active" : ""} ${searchType === "ai" ? "ai-mode" : "offer-mode"}`} 
+          onClick={handleSend}
+          title={searchType === "ai" ? "Ask AI" : "Search Offers"}
+        >
+          {searchType === "ai" ? (
+            <span className="star-icon">✨</span>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="search-svg">
+              <circle cx="11" cy="11" r="7" stroke="white" strokeWidth="2.5"/>
+              <path d="M16 16L20 20" stroke="white" strokeWidth="2.5" strokeLinecap="round"/>
+            </svg>
+          )}
+        </button>
       </div>
     </div>
   );
