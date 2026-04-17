@@ -2373,16 +2373,7 @@
 
 
 
-.promo-content-minimal h4 {
-  font-family: 'Outfit', 'Inter', sans-serif;
-  font-size: 32px; /* Titan-Elite typographic weight */
-  font-weight: 900;
-
-  color: #ffffff;
-  margin: 0;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
+/* h4 styles removed as requested */
 
 
 
@@ -2426,10 +2417,7 @@
   border: 1px solid #64748b;
 }
 
-.rupay-text-fix {
-    color: #0f172a !important;
-    text-shadow: 0 1px 2px rgba(255,255,255,0.8) !important;
-}
+/* .rupay-text-fix removed */
 
 .rupay-btn-fix {
     background: rgba(15, 23, 42, 0.08) !important;

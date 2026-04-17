@@ -597,10 +597,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                   <img src="/assets/Visa_Logo.png" alt="Visa" className="card-network-logo visa-logo-fix" />
                 </div>
                 <div className="promo-content-minimal">
-                  <div className="card-text-group">
-                    <h4>Visa</h4>
-                    <p className="explore-txt">Explore Offers →</p>
-                  </div>
                 </div>
               </div>
 
@@ -617,10 +613,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                    <img src="/assets/Rupay_Logo.png" alt="Rupay" className="card-network-logo" />
                 </div>
                 <div className="promo-content-minimal">
-                  <div className="card-text-group">
-                    <h4 className="rupay-text-fix">Rupay</h4>
-                    <p className="explore-txt rupay-btn-fix">Explore Offers →</p>
-                  </div>
                 </div>
               </div>
 
@@ -637,10 +629,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                    <img src="/assets/Mastercard_Logo.png" alt="Mastercard" className="card-network-logo" />
                 </div>
                 <div className="promo-content-minimal">
-                  <div className="card-text-group">
-                    <h4>Mastercard</h4>
-                    <p className="explore-txt">Explore Offers →</p>
-                  </div>
                 </div>
               </div>
 
