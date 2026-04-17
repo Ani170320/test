@@ -666,16 +666,22 @@ body {
 }
 
 .ai-chat-search-panel.anchored-bottom {
-  padding: 16px 24px;
+  padding: 10px 24px 20px;
   border-top: none;
-  background: transparent;
-  position: sticky;
-  bottom: 0;
-  max-width: none;
+  background: transparent; 
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  max-width: 900px; /* Match message list width */
+  margin: 0 auto; /* Center horizontally */
+  display: flex;
+  justify-content: center;
+  box-shadow: none;
 }
 
 .ai-chat-search-panel.anchored-bottom .ai-chat-searchbar-container {
-    max-width: 850px;
+    width: 100%;
+    max-width: 100%; /* Take full width of centered panel */
 }
 
 
@@ -741,8 +747,7 @@ body {
 
 .ai-chat-communication {
   flex: 1;
-  overflow-y: auto;
-  padding: 30px 24px;
+  overflow: hidden; /* Container doesn't scroll, children do */
   display: flex;
   flex-direction: column;
   background: radial-gradient(circle at 10% 20%, rgba(224, 242, 254, 0.4) 0%, rgba(248, 250, 252, 1) 90%);
@@ -788,13 +793,28 @@ body {
 }
 
 .ai-chat-message-list {
+  flex: 1; /* Grow to fill space */
+  overflow-y: auto; /* This handles the chat scrolling */
   display: flex;
   flex-direction: column;
   gap: 24px;
   max-width: 900px;
   margin: 0 auto;
   width: 100%;
-  padding-bottom: 120px; /* Room for anchored search */
+  padding: 30px 24px 40px; /* Internal content padding */
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for ChatGPT feel */
+.ai-chat-message-list::-webkit-scrollbar {
+  width: 6px;
+}
+.ai-chat-message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ai-chat-message-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
 }
 
 /* MESSAGE ANIMATION */
@@ -1057,12 +1077,12 @@ body {
   padding: 0 75px 0 28px;
   border-radius: 32px;
   border: 2px solid #1D87C9; /* Permanent Blue Outline */
-  background: #ffffff; /* Clean white background */
+  background: rgba(255, 255, 255, 0.82); /* Semi-transparent glass feel */
+  backdrop-filter: blur(10px);
   font-size: 16px;
   color: #1e293b;
   outline: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
 }
 
 

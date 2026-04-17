@@ -479,6 +479,22 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                     {msg.bot && (
                       <div className="ai-chat-system-text-message-block">
                         <div className="ai-chat-system-text-message">
+                          <span
+                            className="add-card-link"
+                            onClick={() => optionClick("Add Cards")}
+                            style={{ 
+                              marginBottom: '12px', 
+                              borderBottom: '1px solid #f1f5f9', 
+                              paddingBottom: '8px', 
+                              display: 'flex', 
+                              width: '100%',
+                              color: cards.length > 0 ? '#1D87C9' : '#E25821' /* Dynamic color based on condition */
+                            }}
+                          >
+                           {cards.length > 0 
+                             ? "Add more cards for more personalized offers" 
+                             : "Add your cards to get personalized offers"}
+                          </span>
                           <ReactMarkdown
                             rehypePlugins={[rehypeRaw]}
                             components={{
@@ -527,12 +543,6 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                                 <FaTrashAlt />
                               </span>
                             </div>
-                              <span
-                                className="add-card-link"
-                                onClick={() => optionClick("Add Cards")}
-                              >
-                               Add your cards to get personalized offers
-                              </span>
                           </div>
                         </div>
                       </div>
