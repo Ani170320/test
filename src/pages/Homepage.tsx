@@ -125,7 +125,7 @@ const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
   return { deals, remaining };
 };
 
-const networkFlashDeals = [
+const CURATED_FALLBACKS = [
   { id: 'visa-1', network: 'Visa', title: 'Visa Infinite Exclusive', deal: '50% Off Luxury Dining', desc: 'Unlock elite savings on gourmet experiences.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'PREMIUM', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000' },
   { id: 'visa-2', network: 'Visa', title: 'Visa Signature Offers', deal: 'Buy 1 Get 1 on Flights', desc: 'Secure the best airfare deals for your next trip.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'TRAVEL', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000' },
   { id: 'mc-1', network: 'Mastercard', title: 'Priceless Mastercard', deal: 'Extra 40% on Fashion', desc: 'The world of high fashion, now pricelessly affordable.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'ELITE', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1000' },
@@ -196,6 +196,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     } catch (e) { }
     return [];
   });
+
+  const [networkFlashDeals, setNetworkFlashDeals] = useState<any[]>(CURATED_FALLBACKS);
   let navigate = useNavigate();
 
   const { searchTerm, showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
@@ -347,8 +349,12 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
 
       const { deals, remaining } = getSeededFlashDeals(updated);
 
+      // ✅ GENERATE DYNAMIC NETWORK DEALS
+      const dynamicNetworkDeals = generateDynamicNetworkDeals(updated);
+
       setFlashDeals(deals);
       setOffers(remaining);
+      setNetworkFlashDeals(dynamicNetworkDeals.length > 0 ? dynamicNetworkDeals : CURATED_FALLBACKS);
       localStorage.setItem("offers_with_expiry", JSON.stringify(updated));
       setLoading(false);
     } catch (error) {
@@ -428,6 +434,52 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     speed: 500,
     pauseOnHover: true,
   };
+  const generateDynamicNetworkDeals = (allOffers: HomepageOffer[]) => {
+    const networks = [
+      { name: 'Visa', logo: '/assets/Visa_Logo.png', color: '#1a1f71', defaultTags: ['PREMIUM', 'TRAVEL'] },
+      { name: 'Mastercard', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', defaultTags: ['ELITE', 'LIFESTYLE'] },
+      { name: 'Rupay', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', defaultTags: ['CASHBACK', 'REWARDS'] }
+    ];
+
+    const results: any[] = [];
+    const usedIds = new Set();
+    const today = new Date().toISOString().split('T')[0];
+    const dateSeed = today.split('-').reduce((acc, val) => acc + parseInt(val), 0);
+
+    networks.forEach(net => {
+      const matches = allOffers.filter(o => 
+        !usedIds.has(o.offerId) && 
+        (String(o.merchantName || '').toLowerCase().includes(net.name.toLowerCase()) || 
+         String(o.shortTitle || '').toLowerCase().includes(net.name.toLowerCase()) ||
+         String(o.summary || '').toLowerCase().includes(net.name.toLowerCase()) ||
+         String(o.title || '').toLowerCase().includes(net.name.toLowerCase()))
+      );
+
+      const seededMatches = matches.sort((a,b) => {
+          const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-6) || "0")) % 10000;
+          const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-6) || "0")) % 10000;
+          return (Math.sin(valA) - Math.sin(valB));
+      });
+
+      seededMatches.slice(0, 2).forEach((offer, idx) => {
+        usedIds.add(offer.offerId);
+        results.push({
+          id: offer.offerId,
+          network: net.name,
+          title: offer.merchantName || 'Special Offer',
+          deal: offer.shortTitle || offer.title || 'Dynamic Deal',
+          desc: offer.summary || offer.shortTitle || 'Exclusive savings available for your card.',
+          logo: net.logo,
+          color: net.color,
+          tag: net.defaultTags[idx] || 'EXCLUSIVE',
+          image: offer.offerImageLink || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000'
+        });
+      });
+    });
+
+    return results;
+  };
+
   return (
     <div>
 
