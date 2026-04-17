@@ -195,8 +195,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
+  justify-content: flex-start;
+  padding: 10px 24px;
   width: 100%;
 }
 
@@ -207,7 +207,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 12px; /* Tightest compact gap */
 }
 
 
@@ -295,18 +295,19 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 10px; /* Maintain gap visually */
-    margin: 10px 0 20px;
+    margin: 10px 0 15px;
     text-align: center;
     position: relative;
-    top: -30px; /* Shift upwards towards header without affecting search bar position */
+    top: -10px; /* Normalized offset for maximum visibility */
 }
 
 
 .ai-hero-mission-title {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 17px;
+    font-weight: 900;
     color: #1e293b;
-    letter-spacing: 1px;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
     line-height: 1.4;
     max-width: none; /* One line as requested */
     width: 100%;
@@ -442,6 +443,152 @@ body {
     0% { background-position: 0% center; }
     100% { background-position: 200% center; }
 }
+
+.ai-hero-action-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 20px;
+}
+
+.ai-wallet-action-btn {
+    width: 140px; /* Compact Square Purse */
+    height: 110px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 20px; /* Scaled curvature */
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    margin: 5px auto; /* Minimal margin to fit in one screen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.wallet-pocket-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border-top: 2px solid #E25821;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.wallet-peeking-card {
+    position: absolute;
+    bottom: 25px;
+    left: 10px;
+    right: 10px;
+    height: 75px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border-radius: 10px 10px 0 0;
+    z-index: 5;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 10px;
+    border: 1px solid rgba(226, 88, 33, 0.1);
+}
+
+.ai-wallet-action-btn:hover .wallet-peeking-card {
+    transform: translateY(-35px);
+    box-shadow: 0 -12px 24px rgba(226, 88, 33, 0.15);
+}
+
+.wallet-combined-text {
+    font-size: 13px; /* Slightly larger for 'New Card' prominence */
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+.wallet-text-highlight {
+    color: #E25821;
+    font-weight: 800;
+    font-size: 9px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+}
+
+.wallet-card-mini-icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 4px;
+}
+
+.wallet-plus-small {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.wallet-text-highlight {
+    color: #E25821;
+    font-weight: 900;
+}
+
+.wallet-card-mini-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.wallet-plus-small {
+    margin-left: auto;
+    color: #E25821;
+    font-size: 18px;
+    font-weight: 900;
+    opacity: 0.8;
+}
+
+.ai-wallet-action-btn:hover .wallet-plus-small {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+}
+
+.ai-wallet-action-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 40%, rgba(226, 88, 33, 0.03) 45%, rgba(226, 88, 33, 0.05) 50%, rgba(226, 88, 33, 0.03) 55%, transparent 60%);
+    background-size: 200% 100%;
+    animation: luxuryGlow 4s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes luxuryGlow {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+.ai-wallet-action-btn:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #E25821;
+    box-shadow: 
+        0 25px 50px -12px rgba(226, 88, 33, 0.22),
+        0 0 0 1px rgba(226, 88, 33, 0.1);
+}
+
+/* REPLACED BY POCKET STRUCTURE ABOVE */
 
 /* ================= COMPACT HERO CARD ================= */
 
@@ -818,31 +965,29 @@ body {
 .add-card-link {
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: #E25821; /* Brand Orange */
   letter-spacing: 0.2px;
   cursor: pointer;
-  background: linear-gradient(135deg, #E25821 0%, #C2410C 100%);
-  padding: 10px 22px;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  box-shadow: 
-    0 4px 15px rgba(226, 88, 33, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  border: 1px solid rgba(226, 88, 33, 0.1);
-  white-space: nowrap;
+  gap: 8px;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 4px 0;
+  border-radius: 0;
+  text-decoration: none;
+  position: relative;
 }
 
 .add-card-link:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #f36e3c 0%, #E25821 100%);
-  box-shadow: 0 8px 25px rgba(226, 88, 33, 0.3);
+  color: #1D87C9; /* Brand Blue */
+  transform: translateX(3px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .add-card-link:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 /* Specific card icon styling */
@@ -1504,6 +1649,12 @@ body {
   .ai-chat-search-panel {
     padding: 10px 16px;
     border-top: 1px solid #f1f5f9;
+  }
+
+  .add-card-link {
+    width: auto;
+    padding: 2px 0;
+    font-size: 13px;
   }
 }
 

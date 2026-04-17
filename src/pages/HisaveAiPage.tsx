@@ -426,20 +426,22 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   </div>
                 </div>
 
-                {/* Hero Card: Add Cards (Below Search) */}
                 <div className="ai-hero-action-box pop-entry delay-2">
                   {options.filter(o => o.label === "Add Cards").map((item, index) => (
                     <div
                       key={index}
-                      className="ai-compact-hero-card"
+                      className="ai-wallet-action-btn"
                       onClick={() => optionClick(item.label)}
                     >
-                      <img src={item.icon} alt={item.label} className="hero-card-icon-mini" />
-                      <div className="ai-card-content">
-                        <span className="hero-card-label-mini">{item.label}</span>
-                        <span className="hero-card-subtext-mini">Unlock personalized offers</span>
+                      <div className="wallet-peeking-card">
+                        {item.icon && <img src={item.icon} alt={item.label} className="wallet-card-mini-icon" />}
+                        <span className="wallet-combined-text">
+                          Add Card <span className="wallet-text-highlight">personalized offers</span>
+                        </span>
                       </div>
-                      <div className="hero-card-arrow-mini">→</div>
+                      <div className="wallet-pocket-front">
+                        <span className="wallet-plus-small">+</span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -529,7 +531,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                                 className="add-card-link"
                                 onClick={() => optionClick("Add Cards")}
                               >
-                               Add Card To Save Big
+                               Add your cards to get personalized offers
                               </span>
                           </div>
                         </div>
