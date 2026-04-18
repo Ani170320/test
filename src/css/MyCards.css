@@ -660,13 +660,21 @@
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-  max-height: 450px; 
+  max-height: 280px; 
   overflow-y: auto;
   overflow-x: hidden;
   z-index: 10000;
   box-shadow: 0 15px 45px rgba(0,0,0,0.18);
   animation: dropdownFadeIn 0.2s cubic-bezier(0,0,0.2,1);
   transform-origin: top;
+}
+
+.card-dropdown.upward {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 8px;
+  transform-origin: bottom;
 }
 
 @keyframes dropdownFadeIn {

@@ -343,8 +343,8 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search bank (e.g., HDFC Bank)"
                           className="with-icon"
                           value={bankSearch}
-                          onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); }}
-                          onClick={() => setShowBankDropdown(!showBankDropdown)}
+                          onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); setShowCardDropdown(false); }}
+                          onClick={() => { setShowBankDropdown(!showBankDropdown); setShowCardDropdown(false); }}
                         />
                         {showBankDropdown && (
                           <div className="card-dropdown">
@@ -382,11 +382,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search card (e.g., Regalia Credit Card)"
                           className="with-icon"
                           value={cardSearch}
-                          onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); }}
-                          onClick={() => setShowCardDropdown(!showCardDropdown)}
+                          onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); setShowBankDropdown(false); }}
+                          onClick={() => { setShowCardDropdown(!showCardDropdown); setShowBankDropdown(false); }}
                         />
                         {showCardDropdown && (
-                          <div className="card-dropdown">
+                          <div className="card-dropdown upward">
                             <div className="dropdown-header">
                               <span>Select Card</span>
                               <span className="dropdown-close" onClick={() => setShowCardDropdown(false)}>×</span>
