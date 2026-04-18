@@ -32,6 +32,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     isDataLoading = false 
 }) => {
     const { user } = useAuth();
+    const [filterStatus, setFilterStatus] = React.useState<string>('ALL');
     
     // Inject Free Trial into the provided history if it doesn't already have it
     const getFinalHistory = () => {
@@ -52,8 +53,17 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     const history = getFinalHistory();
     const isLoading = isDataLoading;
 
+    const filteredHistory = history.filter(txn => {
+        if (filterStatus === 'ALL') return true;
+        const status = txn.status?.toUpperCase() || '';
+        if (filterStatus === 'SUCCESS') return status === 'SUCCESS';
+        if (filterStatus === 'FAILED') return status === 'FAILED' || status === 'FAILURE';
+        if (filterStatus === 'PROCESSING') return status === 'PROCESSING' || status === 'PENDING';
+        return true;
+    });
+
     const getStatusClass = (status: string) => {
-        switch (status.toUpperCase()) {
+        switch (status?.toUpperCase()) {
             case 'SUCCESS': return 'txn-success';
             case 'FAILED':
             case 'FAILURE': return 'txn-error';
@@ -64,7 +74,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     };
 
     const getStatusText = (status: string) => {
-        switch (status.toUpperCase()) {
+        switch (status?.toUpperCase()) {
             case 'SUCCESS': return 'Success';
             case 'FAILED':
             case 'FAILURE': return 'Failed';
@@ -100,6 +110,18 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                     <button className="history-close-btn" onClick={onClose}>&times;</button>
                 </div>
 
+                <div className="history-tabs">
+                    {['ALL', 'SUCCESS', 'PROCESSING', 'FAILED'].map((status) => (
+                        <button 
+                            key={status}
+                            className={`history-tab ${filterStatus === status ? 'active' : ''}`}
+                            onClick={() => setFilterStatus(status)}
+                        >
+                            {status === 'ALL' ? 'All' : status.charAt(0) + status.slice(1).toLowerCase()}
+                        </button>
+                    ))}
+                </div>
+
 
                 <div className="history-list-container custom-scrollbar">
                     {isLoading ? (
@@ -112,13 +134,15 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                 colors={['#1D87C9', '#1D87C9', '#60a5fa', '#93c5fd', '#bfdbfe']}
                             />
                         </div>
-                    ) : history.length === 0 ? (
+                    ) : filteredHistory.length === 0 ? (
                         <div className="history-empty">
                             <FaReceipt className="history-empty-icon" />
-                            <div className="history-empty-text">No purchase history yet.</div>
+                            <div className="history-empty-text">
+                                {filterStatus === 'ALL' ? 'No purchase history yet.' : `No ${filterStatus.toLowerCase()} transactions found.`}
+                            </div>
                         </div>
                     ) : (
-                        history.map((txn, index) => (
+                        filteredHistory.map((txn, index) => (
                             <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || txn.subscr_id || index}>
                                 <div className="history-row">
                                     <span className="history-label">Pack:</span>
