@@ -181,14 +181,23 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   };
 
   const cleanMessage = (text: string) => {
+    const isImageUrl = (url: string) => /\.(jpg|jpeg|png|gif|webp|svg|heic)(\?.*)?$/i.test(url);
+
     let cleaned = text
       .replace(/【.*?】/g, "") // Removes markers like 【1:1†source】
-      // Convert citations with URLs to "Redeem" links
-      .replace(/\[\d+(?::\d+)*(?:†|:)(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
-      // Standardize all other markdown links to "Redeem" text
-      .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, "[Redeem]($1)")
-      // Convert links in brackets: [https://...] -> [Redeem](URL)
-      .replace(/\[(https?:\/\/[^\s\]]+)\]/g, "[Redeem]($1)")
+      // Convert citations with URLs to "Redeem" links (IGNORE IMAGES)
+      .replace(/\[\d+(?::\d+)*(?:†|:)(https?:\/\/[^\s\]]+)\]/g, (match, url) => {
+        return isImageUrl(url) ? "" : `[Redeem](${url})`;
+      })
+      // Standardize all other markdown links to "Redeem" text (IGNORE IMAGES)
+      .replace(/\[[^\]]+\]\((https?:\/\/[^\s\)]+)\)/g, (match, url) => {
+        if (isImageUrl(url) || url.includes("addcard")) return match;
+        return `[Redeem](${url})`;
+      })
+      // Convert links in brackets: [https://...] -> [Redeem](URL) (IGNORE IMAGES)
+      .replace(/\[(https?:\/\/[^\s\]]+)\]/g, (match, url) => {
+        return isImageUrl(url) ? match : `[Redeem](${url})`;
+      })
       // Naked URLs: Make them clickable but KEEP the URL as the text.
       .replace(/(?<!\]\()(https?:\/\/[^\s\)]+)(?![^\[]*\])/g, "[$1]($1)")
       // Remove remaining numeric/text citations that don't have URLs
@@ -498,16 +507,25 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                           <ReactMarkdown
                             rehypePlugins={[rehypeRaw]}
                             components={{
-                              a: ({ node, ...props }) => (
-                                <a
-                                  {...props}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="ai-chat-link"
-                                >
-                                  {props.children}
-                                </a>
-                              )
+                              a: ({ node, ...props }) => {
+                                const isAddCard = props.href === "https://example.com/addcard";
+                                return (
+                                  <a
+                                    {...props}
+                                    target={isAddCard ? "_self" : "_blank"}
+                                    rel="noopener noreferrer"
+                                    className="ai-chat-link"
+                                    onClick={(e) => {
+                                      if (isAddCard) {
+                                        e.preventDefault();
+                                        optionClick("Add Cards");
+                                      }
+                                    }}
+                                  >
+                                    {props.children}
+                                  </a>
+                                );
+                              }
                             }}
                           >
                             {cleanMessage(msg.bot + (!loading ? getOfferLink(msg.user) : ""))}

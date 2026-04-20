@@ -60,7 +60,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
         if (filterStatus === 'FAILED') return status === 'FAILED' || status === 'FAILURE';
         if (filterStatus === 'PROCESSING') return status === 'PROCESSING' || status === 'PENDING';
         return true;
-    });
+    });         
 
     const getStatusClass = (status: string) => {
         switch (status?.toUpperCase()) {
@@ -114,7 +114,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                     {['ALL', 'SUCCESS', 'PROCESSING', 'FAILED'].map((status) => (
                         <button 
                             key={status}
-                            className={`history-tab ${filterStatus === status ? 'active' : ''}`}
+                            className={`history-tab ${filterStatus === status ? `active tab-${status.toLowerCase()}` : ''}`}
                             onClick={() => setFilterStatus(status)}
                         >
                             {status === 'ALL' ? 'All' : status.charAt(0) + status.slice(1).toLowerCase()}
