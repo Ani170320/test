@@ -17,6 +17,8 @@ import PageTitleSetter from './components/PageTitle';
 import { UserCardProvider } from "./context/UserCardContext";
 import MyCardsPopup from "./components/MyCardsPopup";
 import LoginPromptModal from "./components/LoginPromptModal";
+import FloatingGetApp from './components/FloatingGetApp';
+
 
 // Lazy Loaded Pages
 const Home = lazy(() => import('./pages/Homepage'));
@@ -32,6 +34,8 @@ const TermsConditions = lazy(() => import("./pages/TermsConditions"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
 const AddCardPage = lazy(() => import("./pages/AddCardPage"));
+const CartPage = lazy(() => import('./pages/CartPage'));
+
 
 const RouteLoader = () => (
   <div style={{ 
@@ -82,7 +86,8 @@ const Layout = () => {
 
   return (
     <>
-      <ToastContainer position="top-right" autoClose={3000} theme="colored" />
+      <ToastContainer position="top-right" autoClose={3000} theme="colored" limit={3} />
+
       <PageTitleSetter />
 
 
@@ -92,7 +97,7 @@ const Layout = () => {
           onProfileClick={() => setShowProfile(true)}
           onMyCardsClick={() => protectedAction(() => setShowMyCardsPopup(true))}
           onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
-          onCartClick={() => protectedAction(() => navigate("/voucher"))}
+          onCartClick={() => protectedAction(() => navigate("/cart"))}
         />
 
       )}
@@ -128,6 +133,8 @@ const Layout = () => {
             <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="/payment-status" element={<PaymentStatus />} />
             <Route path="/add-card" element={<AddCardPage />} />
+            <Route path="/cart" element={<CartPage />} />
+
             <Route path="/udyog-plus" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
@@ -146,9 +153,14 @@ const Layout = () => {
         onContinue={handleLoginAfterPrompt}
       />
 
-      {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
-      {showProfile && <EditProfileModal onClose={() => setShowProfile(false)} />}
+      <Suspense fallback={null}>
+        {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
+        {showProfile && <EditProfileModal onClose={() => setShowProfile(false)} />}
+      </Suspense>
+
+      {!hideLayout && <FloatingGetApp />}
     </>
+
   );
 };
 

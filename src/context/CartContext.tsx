@@ -5,12 +5,14 @@ import { useAuth } from './AuthContext';
 type CartContextType = {
   cartCount: number;
   getCount: () => void;
+  addToCart: () => void;
   clearCartCount: () => void;
 };
 
 const CartContext = createContext<CartContextType>({
   cartCount: 0,
   getCount: () => {},
+  addToCart: () => {},
   clearCartCount: () => {},
 });
 
@@ -36,6 +38,10 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const addToCart = () => {
+    setCartCount(prev => prev + 1);
+  };
+
   const clearCartCount = () => {
     setCartCount(0);
   };
@@ -49,8 +55,9 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   }, [uid]);
 
   return (
-    <CartContext.Provider value={{ cartCount, getCount, clearCartCount }}>
+    <CartContext.Provider value={{ cartCount, getCount, addToCart, clearCartCount }}>
       {children}
     </CartContext.Provider>
   );
 };
+

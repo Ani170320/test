@@ -26,6 +26,43 @@ interface Transaction {
 }
 
 
+const TransactionCard: React.FC<{ txn: Transaction, index: number, user: any, getStatusClass: any, getStatusText: any, formatDateTime: any }> = React.memo(({ 
+    txn, index, user, getStatusClass, getStatusText, formatDateTime 
+}) => (
+    <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || txn.subscr_id || index}>
+        <div className="history-row">
+            <span className="history-label">Pack:</span>
+            <span className="history-value">
+                {txn.isFreeTrial ? 'Free Trial' : (txn.pack || `₹${txn.amount || txn.subscription_amt || '129'} ${txn.plan_name || 'Plan'}`)}
+            </span>
+        </div>
+        <div className="history-row">
+            <span className="history-label">Date:</span>
+            <span className="history-value">
+                {formatDateTime(txn.date || txn.subscription_date)}
+            </span>
+        </div>
+        <div className="history-row">
+            <span className="history-label">Credits:</span>
+            <span className="history-value">{txn.credits || 15}</span>
+        </div>
+        <div className="history-row">
+            <span className="history-label">Status:</span>
+            <span 
+                className={`history-badge ${
+                    txn.isFreeTrial 
+                        ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'txn-error' : 'txn-success')
+                        : getStatusClass(txn.status)
+                }`}
+            >
+                {txn.isFreeTrial 
+                    ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
+                    : getStatusText(txn.status)}
+            </span>
+        </div>
+    </div>
+));
+
 const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({ 
     onClose, 
     initialHistory = [], 
@@ -34,8 +71,8 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     const { user } = useAuth();
     const [filterStatus, setFilterStatus] = React.useState<string>('ALL');
     
-    // Inject Free Trial into the provided history if it doesn't already have it
-    const getFinalHistory = () => {
+    // 🚀 Performance: Memoize the processing of adding the Free Trial activation
+    const history = React.useMemo(() => {
         const hasFreeTrial = initialHistory.some(t => t.id === 'free-trial-activation');
         if (hasFreeTrial) return initialHistory;
 
@@ -48,21 +85,21 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
             isFreeTrial: true
         };
         return [...initialHistory, freeTrialTxn];
-    };
+    }, [initialHistory]);
 
-    const history = getFinalHistory();
-    const isLoading = isDataLoading;
+    // 🚀 Performance: Memoize the filtering logic
+    const filteredHistory = React.useMemo(() => {
+        return history.filter(txn => {
+            if (filterStatus === 'ALL') return true;
+            const status = txn.status?.toUpperCase() || '';
+            if (filterStatus === 'SUCCESS') return status === 'SUCCESS';
+            if (filterStatus === 'FAILED') return status === 'FAILED' || status === 'FAILURE';
+            if (filterStatus === 'PROCESSING') return status === 'PROCESSING' || status === 'PENDING';
+            return true;
+        });
+    }, [history, filterStatus]);
 
-    const filteredHistory = history.filter(txn => {
-        if (filterStatus === 'ALL') return true;
-        const status = txn.status?.toUpperCase() || '';
-        if (filterStatus === 'SUCCESS') return status === 'SUCCESS';
-        if (filterStatus === 'FAILED') return status === 'FAILED' || status === 'FAILURE';
-        if (filterStatus === 'PROCESSING') return status === 'PROCESSING' || status === 'PENDING';
-        return true;
-    });         
-
-    const getStatusClass = (status: string) => {
+    const getStatusClass = React.useCallback((status: string) => {
         switch (status?.toUpperCase()) {
             case 'SUCCESS': return 'txn-success';
             case 'FAILED':
@@ -71,9 +108,9 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
             case 'PENDING': return 'txn-processing';
             default: return '';
         }
-    };
+    }, []);
 
-    const getStatusText = (status: string) => {
+    const getStatusText = React.useCallback((status: string) => {
         switch (status?.toUpperCase()) {
             case 'SUCCESS': return 'Success';
             case 'FAILED':
@@ -82,9 +119,9 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
             case 'PENDING': return 'Processing';
             default: return status;
         }
-    };
+    }, []);
 
-    const formatDateTime = (dateStr?: string) => {
+    const formatDateTime = React.useCallback((dateStr?: string) => {
         if (!dateStr || dateStr === '---') return '---';
         try {
             const date = new Date(dateStr);
@@ -100,7 +137,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
         } catch {
             return dateStr;
         }
-    };
+    }, []);
 
     return (
         <div className="history-modal-overlay">
@@ -124,7 +161,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
 
 
                 <div className="history-list-container custom-scrollbar">
-                    {isLoading ? (
+                    {isDataLoading ? (
                         <div className="history-loading-wrapper">
                             <ColorRing
                                 visible={true}
@@ -143,38 +180,15 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                         </div>
                     ) : (
                         filteredHistory.map((txn, index) => (
-                            <div className={`history-card ${txn.isFreeTrial ? 'free-trial' : ''}`} key={txn.id || txn.subscr_id || index}>
-                                <div className="history-row">
-                                    <span className="history-label">Pack:</span>
-                                    <span className="history-value">
-                                        {txn.isFreeTrial ? 'Free Trial' : (txn.pack || `₹${txn.amount || txn.subscription_amt || '129'} ${txn.plan_name || 'Plan'}`)}
-                                    </span>
-                                </div>
-                                <div className="history-row">
-                                    <span className="history-label">Date:</span>
-                                    <span className="history-value">
-                                        {formatDateTime(txn.date || txn.subscription_date)}
-                                    </span>
-                                </div>
-                                <div className="history-row">
-                                    <span className="history-label">Credits:</span>
-                                    <span className="history-value">{txn.credits || 15}</span>
-                                </div>
-                                <div className="history-row">
-                                    <span className="history-label">Status:</span>
-                                    <span 
-                                        className={`history-badge ${
-                                            txn.isFreeTrial 
-                                                ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'txn-error' : 'txn-success')
-                                                : getStatusClass(txn.status)
-                                        }`}
-                                    >
-                                        {txn.isFreeTrial 
-                                            ? ((user?.ai_credits_remaining === 0 || (user?.plan_name && !user.plan_name.includes('Free'))) ? 'Used' : '✅ Active') 
-                                            : getStatusText(txn.status)}
-                                    </span>
-                                </div>
-                            </div>
+                            <TransactionCard 
+                                key={txn.id || txn.subscr_id || index}
+                                txn={txn}
+                                index={index}
+                                user={user}
+                                getStatusClass={getStatusClass}
+                                getStatusText={getStatusText}
+                                formatDateTime={formatDateTime}
+                            />
                         ))
                     )}
                 </div>
@@ -183,4 +197,4 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
     );
 };
 
-export default PaymentHistoryModal;
+export default React.memo(PaymentHistoryModal);

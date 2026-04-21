@@ -70,36 +70,16 @@ const PathDrawing = () => (
       textAnchor="middle"
       fontSize="100"
       fontWeight="900"
-      stroke="#00ffff"
-      strokeWidth="2.5"
-      fill="rgba(0, 255, 255, 0.05)"
+      stroke="#1e3a8a"
+      strokeOpacity="0.3"
+      strokeWidth="1.5"
+      fill="rgba(0, 224, 255, 0.15)"
       variants={draw}
       custom={1}
       className="hisave-ai-drawing-text"
     >
       HiSAVE AI
     </motion.text>
-
-    {/* Brand Logo Highlights */}
-    <g transform="translate(100, 100) scale(0.8)">
-       <motion.circle cx="50" cy="50" r="60" stroke="#1a1f71" strokeWidth="2" fill="none" variants={draw} custom={2} />
-       <motion.image href="/assets/Visa_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 1 }} />
-    </g>
-
-    <g transform="translate(600, 150) scale(0.8)">
-       <motion.circle cx="50" cy="50" r="60" stroke="#eb5a1e" strokeWidth="2" fill="none" variants={draw} custom={3} />
-       <motion.image href="/assets/Rupay_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 1.5 }} />
-    </g>
-
-    <g transform="translate(150, 600) scale(0.8)">
-       <motion.circle cx="50" cy="50" r="60" stroke="#ff5f00" strokeWidth="2" fill="none" variants={draw} custom={4} />
-       <motion.image href="/assets/Mastercard_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 2 }} />
-    </g>
-
-    <g transform="translate(600, 600) scale(0.8)">
-       <motion.rect width="120" height="120" rx="20" stroke="#FFD700" strokeWidth="2" fill="none" variants={draw} custom={5} />
-       <motion.text x="60" y="75" textAnchor="middle" fill="#FFD700" fontSize="24" fontWeight="bold" initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} transition={{ delay: 2.2 }}>SAVINGS</motion.text>
-    </g>
   </motion.svg>
 );
 
@@ -259,7 +239,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
                   {activeStep === 3 && <div className="pulse-ring"></div>}
                   ✨
                 </div>
-                <div className="flow-txt">HiSave Finds Best Voucher</div>
+                <div className="flow-txt">HiSAVE Finds Best Voucher</div>
               </div>
               
               <div className={`flow-divider ${activeStep >= 4 ? 'active-arrow' : ''}`}>
@@ -817,16 +797,21 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
 
   // Carousel settings for react-slick
   const settings = {
-    infinite: false,
+    infinite: true,
     slidesToShow: 7,
-    slidesToScroll: 2,
+    slidesToScroll: 1,
     arrows: true,
     nextArrow: <CatNextArrow />,
     prevArrow: <CatPrevArrow />,
     dots: false,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    speed: 800,
+    cssEase: "cubic-bezier(0.4, 0, 0.2, 1)",
     focusOnSelect: true,
-    speed: 500,
     swipeToSlide: true,
+    pauseOnHover: true,
+
     responsive: [
       {
         breakpoint: 1200,
@@ -873,13 +858,15 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: false,
-    fade: true,
+    fade: false, // Changed from true to false for more "sliding" feel
     dots: true,
     autoplay: true,
-    autoplaySpeed: 2500,
-    speed: 500,
+    autoplaySpeed: 4000,
+    speed: 1000,
+    cssEase: "cubic-bezier(0.645, 0.045, 0.355, 1.000)",
     pauseOnHover: true,
   };
+
   const generateDynamicNetworkDeals = (allOffers: HomepageOffer[]) => {
     const networks = [
       { name: 'Visa', logo: '/assets/Visa_Logo.png', color: '#1a1f71', defaultTags: ['PREMIUM', 'TRAVEL'] },
@@ -969,30 +956,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                   }}
                 />
                 
-                <motion.img 
-                  src="/assets/Visa_Logo.png" 
-                  alt="Card" 
-                  className="floating-card c1" 
-                  initial={{ x: -100, y: -100, opacity: 0, rotate: -20 }}
-                  animate={{ x: -150, y: -120, opacity: 1, rotate: 0 }}
-                  transition={{ delay: 0.2, type: 'spring', damping: 12 }}
-                />
-                <motion.img 
-                  src="/assets/Mastercard_Logo.png" 
-                  alt="Card" 
-                  className="floating-card c2" 
-                  initial={{ x: 100, y: -100, opacity: 0, rotate: 20 }}
-                  animate={{ x: 150, y: -160, opacity: 1, rotate: 0 }}
-                  transition={{ delay: 0.4, type: 'spring', damping: 12 }}
-                />
-                <motion.img 
-                  src="/assets/Rupay_Logo.png" 
-                  alt="Card" 
-                  className="floating-card c3" 
-                  initial={{ x: 50, y: 100, opacity: 0, rotate: 10 }}
-                  animate={{ x: 0, y: 120, opacity: 1, rotate: 0 }}
-                  transition={{ delay: 0.6, type: 'spring', damping: 12 }}
-                />
+
                 
                 <motion.h1 
                   className="animation-text"
@@ -1021,8 +985,9 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
 
       {!showSearchResults && (
         <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-          <VoucherHeroSection onClaim={onAiClick} />
+          <VoucherHeroSection onClaim={() => navigate('/voucher')} />
           <motion.div variants={itemVariants}>
+
             <Slider className="hero-slider" {...heroSettings}>
 
           {/* 🔵 SLIDE 1 */}

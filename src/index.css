@@ -47,16 +47,20 @@ body {
 
 
 /* src/index.css */
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body,
 #root {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow-x: hidden;
   background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
   background-attachment: fixed;
 }
+
 
 
 
@@ -122,30 +126,28 @@ body,
 }
 
 .back-button {
-  background: #e0f2fe !important;
-  /* Arctic Blue Tint */
-  border: none !important;
-  width: 40px !important;
-  height: 40px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  width: 42px !important;
+  height: 42px !important;
   border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 16px !important;
-  color: #1D87C9 !important;
-  /* Signature Blue */
+  font-size: 18px !important;
+  color: #475569 !important;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1) !important;
   padding: 0 !important;
   margin: 0 !important;
-  /* Margin handled by back-header gap */
-  box-shadow: 0 4px 10px rgba(29, 135, 201, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
   flex-shrink: 0;
 }
 
 .back-button:hover {
   background: #1D87C9 !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(29, 135, 201, 0.2) !important;
-  transform: translateX(-4px);
+  border-color: #1D87C9 !important;
+  box-shadow: 0 8px 20px rgba(29, 135, 201, 0.25) !important;
+  transform: translateX(-4px) scale(1.05);
 }

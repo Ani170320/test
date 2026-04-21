@@ -1,0 +1,119 @@
+.floating-get-app-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+}
+
+
+.floating-get-app-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Tighter gap */
+    background: #ffffff;
+    border: 1.5px solid #1D87C9;
+    padding: 6px 14px; /* Smaller padding */
+    border-radius: 50px;
+    color: #1D87C9;
+    font-weight: 700;
+    font-size: 12px; /* Smaller font */
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(29, 135, 201, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.floating-get-app-btn:hover {
+    background: #1D87C9;
+    color: #ffffff;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(29, 135, 201, 0.25);
+}
+
+.floating-get-app-btn.active {
+    background: #1D87C9;
+    color: #ffffff;
+    transform: scale(0.95);
+}
+
+.floating-app-icon {
+    width: 16px; /* Smaller icon */
+    height: 16px;
+    object-fit: contain;
+}
+
+
+.floating-app-dropdown {
+    position: absolute;
+    bottom: calc(100% + 15px);
+    left: 0;
+    width: 280px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    padding: 20px;
+    border: 1px solid #f1f5f9;
+    animation: floatingSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatingSlideUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.floating-app-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 6px 0;
+}
+
+.floating-app-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+}
+
+.floating-app-links {
+    display: flex;
+    gap: 10px;
+}
+
+.floating-app-links a {
+    display: block;
+    flex: 1;
+}
+
+.floating-app-links img {
+    width: 100%;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 0.2s ease;
+}
+
+.floating-app-links img:hover {
+    transform: scale(1.05);
+}
+
+@media screen and (max-width: 768px) {
+    .floating-get-app-container {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .floating-get-app-btn {
+        padding: 10px;
+    }
+    
+    .floating-app-text {
+        display: none;
+    }
+
+    .floating-app-dropdown {
+        width: 240px;
+        left: 0;
+    }
+}

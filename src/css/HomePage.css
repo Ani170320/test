@@ -3212,7 +3212,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(circle at center, #1e3a8a 0%, #020617 100%); /* Deep blue background */
+  background: radial-gradient(circle at center, #f0f9ff 0%, #bae6fd 100%); /* Sky blue background */
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -3248,11 +3248,12 @@
 
 .pulsating-circle {
   position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, rgba(139, 92, 246, 0) 70%);
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
   border-radius: 50%;
   z-index: -1;
+  filter: blur(20px);
 }
 
 .floating-card {
@@ -3264,17 +3265,17 @@
 
 .animation-text {
   font-family: 'Outfit', sans-serif;
-  color: #ffffff;
+  color: #0f172a; /* Dark text for light background */
   font-size: 42px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
   margin-top: 40px;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .animation-text .light-main-text {
-  color: #e0f2fe; /* Light sky blue */
+  color: #1e293b; /* Dark Slate */
   font-weight: 700;
 }
 
@@ -3289,18 +3290,18 @@
 .progress-bar-container {
   width: 320px;
   height: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9; /* Light grey background */
   border-radius: 20px;
-  margin-top: 50px;
+  margin-top: 120px; /* Extra safe distance to avoid all logos and text */
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .progress-bar-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #00ffff);
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  background: linear-gradient(90deg, #1D87C9, #3b82f6);
+  box-shadow: 0 0 15px rgba(29, 135, 201, 0.2);
 }
 
 @media (max-width: 768px) {
@@ -3317,10 +3318,11 @@
 }
 
 .hisave-ai-drawing-text {
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   font-family: 'Outfit', sans-serif;
   text-transform: uppercase;
-  filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+  filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.8)) drop-shadow(0 0 10px rgba(29, 135, 201, 0.4));
+  font-weight: 900;
 }
 
 /* 🏛️ MODERN GLASSMORPHIC VOUCHER HERO 🏛️ */
@@ -3580,8 +3582,9 @@
 .comp-label {
   font-size: 13px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #ffffff; /* Changed to white */
   margin-bottom: 20px;
+  opacity: 0.9;
 }
 
 .comp-row {
@@ -3607,8 +3610,14 @@
 
 .price-after {
   background: #1D87C9;
-  color: white;
+  color: #ffffff !important;
   box-shadow: 0 10px 25px rgba(29, 78, 216, 0.2);
+}
+
+.price-after .p-label,
+.price-after .p-amt,
+.price-after .p-amt span {
+  color: #ffffff !important;
 }
 
 .p-label {
@@ -3738,8 +3747,33 @@
 
 @keyframes strip-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-50% - 30px)); } /* Corrected for gap */
 }
+
+/* Shimmer Animation for Buttons */
+.btn-get-vouchers {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-get-vouchers::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(30deg);
+  animation: shimmer-swipe 3s infinite;
+}
+
+@keyframes shimmer-swipe {
+  0% { left: -60%; }
+  20% { left: 120%; }
+  100% { left: 120%; }
+}
+
 
 /* Mobile Responsive */
 @media (max-width: 1024px) {

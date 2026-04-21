@@ -3,7 +3,8 @@ import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
 import { useAuth } from "../context/AuthContext";
 import { FaTrash } from "react-icons/fa";
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
+
 
 
 
@@ -91,9 +92,10 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
 
   const handleAddCard = async () => {
     if (!bankSearch || !cardSearch || !network) {
-      toast.warn("⚠️ Please fill all fields", { containerId: 'modal-toast' });
+      toast.warn("⚠️ Please fill all fields");
       return;
     }
+
 
     try {
       if (!uid) {
@@ -112,15 +114,17 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
           upiType: null
         }
       });
-      toast.success("✅ Card added successfully", { containerId: 'modal-toast' });
+      toast.success("✅ Card added successfully");
       setBankName("");
+
       setNetwork("");
       setBankSearch("");
       setCardSearch("");
       setActiveTab("cards");
     } catch (error) {
-      toast.error("❌ Failed to add card", { containerId: 'modal-toast' });
+      toast.error("❌ Failed to add card");
     }
+
 
 
   };
@@ -177,7 +181,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                 Add New Card
               </div>
             </div>
-            <ToastContainer containerId="modal-toast" position="top-center" autoClose={3000} theme="colored" limit={1} />
+
 
 
             <div className="mycards-content">
@@ -220,13 +224,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                                     toast.dismiss(toastId);
                                     const success = await deleteCard(card);
                                     if (success) {
-                                      toast("🗑️ Card deleted successfully", {
-                                        containerId: 'modal-toast',
-                                        className: 'grey-toast'
-                                      });
+                                      toast("🗑️ Card deleted successfully");
                                     } else {
-                                      toast.error("❌ Failed to delete card", { containerId: 'modal-toast' });
+                                      toast.error("❌ Failed to delete card");
                                     }
+
 
                                   }}
                                   onCancel={() => toast.dismiss(toastId)}
@@ -235,8 +237,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                                   position: "top-center",
                                   autoClose: false,
                                   closeButton: false,
-                                  className: "premium-confirm-toast",
-                                  containerId: 'modal-toast'
+                                  className: "premium-confirm-toast"
                                 }
                               );
                             }}
