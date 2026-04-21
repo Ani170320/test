@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+
 import type { CustomArrowProps } from 'react-slick';
 import { Oval } from 'react-loader-spinner';
 import HomeService from '../services/HomeService';
@@ -14,7 +15,8 @@ import { useSearch } from '../context/SearchContext';
 import { FaRegClock } from 'react-icons/fa';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
+
 
 interface CategoryItem {
   icon: string;
@@ -101,7 +103,30 @@ const PathDrawing = () => (
   </motion.svg>
 );
 
+
+
+
+const AnimatedPrice = ({ from, to, delay }: { from: number, to: number, delay: number }) => {
+  const [val, setVal] = useState(from);
+  const nodeRef = useRef(null);
+  const isInView = useInView(nodeRef, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(from, to, {
+        duration: 2,
+        delay: delay,
+        onUpdate: (latest) => setVal(Math.round(latest))
+      });
+      return () => controls.stop();
+    }
+  }, [from, to, delay, isInView]);
+
+  return <span ref={nodeRef}>₹{val.toLocaleString()}</span>;
+};
+
 const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
+
   const marqueeItems = [
     { name: 'Flipkart', code: 'FLK15', icon: 'https://cdn.worldvectorlogo.com/logos/flipkart.svg' },
     { name: 'Swiggy', code: 'SWG75', icon: 'https://cdn.worldvectorlogo.com/logos/swiggy-1.svg' },
@@ -112,138 +137,205 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
   ];
 
   return (
-    <div className="voucher-hero-wrapper">
-      <section className="voucher-hero-section">
-        <div className="hero-bg-shape shape-1"></div>
-        <div className="hero-bg-shape shape-2"></div>
-
-        <div className="hero-split-container">
-          {/* Left Column */}
+    <div className="new-voucher-banner-wrapper">
+      <div className="banner-mesh-bg"></div>
+      
+      <div className="banner-content-grid">
+        {/* Left Side: Content */}
+        <div className="banner-text-content">
           <motion.div 
-            className="hero-left-col"
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
+            className="banner-premium-tag"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: [0, 1.2, 1], opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
           >
-            <div className="hero-badge">
-              <span className="badge-dot"></span>
-              AI-powered voucher platform
-            </div>
-            <h1 className="hero-main-title">
-              Save more on every brand, every day.
-            </h1>
-            <p className="hero-description">
-              HiSave finds and applies the best voucher codes across all your favourite brands — automatically. Food, fashion, travel, beauty and more.
-            </p>
-            
-            <div className="hero-cta-row">
-              <button className="btn-hero-primary" style={{ background: '#1d4ed8', color: '#fff' }} onClick={onClaim}>
-                Claim free vouchers ↗
-              </button>
-              <button className="btn-hero-secondary">
-                See how it works
-              </button>
-            </div>
-
-            <div className="user-trust-row">
-              <div className="user-avatars">
-                <div className="avatar-pill">AK</div>
-                <div className="avatar-pill" style={{ background: '#3b82f6' }}>SR</div>
-                <div className="avatar-pill" style={{ background: '#1e3a8a' }}>PM</div>
-                <div className="avatar-pill" style={{ background: '#94a3b8' }}>NV</div>
-              </div>
-              <p className="trust-text">
-                <strong>0 users</strong> already saving <br />
-                avg. ₹0 per month
-              </p>
-            </div>
+             <span className="tag-sparkle">✨</span>
+             Most Loved Savings Platform
           </motion.div>
+          
+          <h1 className="banner-hero-heading" style={{ overflow: 'hidden' }}>
+            {["Unlock the Best", "Vouchers"].map((line, i) => (
+              <div key={i} style={{ overflow: 'hidden' }}>
+                <motion.div
+                  initial={{ y: 50 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.4 + (i * 0.1), ease: [0.33, 1, 0.68, 1] }}
+                >
+                  {line}
+                </motion.div>
+              </div>
+            ))}
+            <div style={{ overflow: 'hidden' }}>
+              <motion.div
+                initial={{ y: 50 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6, ease: [0.33, 1, 0.68, 1] }}
+              >
+                <span className="text-highlight">Instantly</span>
+              </motion.div>
+            </div>
+          </h1>
 
-          {/* Right Column */}
-          <motion.div 
-            className="hero-right-col"
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+          <motion.p 
+            className="banner-hero-subtext"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <div className="voucher-list-card">
-              <div className="card-header">
-                <h4>Today's top vouchers</h4>
-                <div className="live-tag">
-                  <span className="live-dot"></span>
-                  LIVE
-                </div>
+            Stop searching for coupon codes. HiSave instantly finds and applies the best vouchers across 500+ brands so you never pay full price again.
+          </motion.p>
+          
+          <motion.div 
+            className="banner-cta-group"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.9 }}
+          >
+            <button className="btn-get-vouchers" onClick={onClaim}>
+              Get Started for Free
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <div className="banner-trust-badge">
+              <div className="trust-avatars">
+                <img src="https://i.pravatar.cc/150?u=1" alt="U1" />
+                <img src="https://i.pravatar.cc/150?u=2" alt="U2" />
+                <img src="https://i.pravatar.cc/150?u=3" alt="U3" />
               </div>
-              <div className="card-body">
-                {[
-                  { name: 'Amazon', disc: 'Extra 10% off', code: 'AMZN10', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg' },
-                  { name: 'Zomato', disc: '₹100 cashback', code: 'ZOM100', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg' },
-                  { name: 'Nykaa', disc: '20% on beauty', code: 'NYK20', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Nykaa_Logo.svg' },
-                  { name: 'EaseMyTrip', disc: '₹500 on flights', code: 'https://www.easemytrip.com/img/logo.png' },
-                  { name: 'Myntra', disc: '30% on fashion', code: 'MYN30', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png' }
-                ].map((item, idx) => (
-                  <div key={idx} className="voucher-item-row">
-                    <div className="item-left">
-                      <img src={item.icon} alt={item.name} className="item-icon" />
-                      <div className="item-info">
-                        <span className="item-name">{item.name}</span>
-                        <span className="item-discount">{item.disc}</span>
-                      </div>
-                    </div>
-                    <div className="item-code">{item.code}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="card-footer">
-                <a href="#" className="btn-view-all" onClick={(e) => { e.preventDefault(); onClaim(); }}>
-                  View all 50+ vouchers ↗
-                </a>
-              </div>
+              <span>10k+ Savers</span>
             </div>
           </motion.div>
         </div>
 
-        {/* Stats Bar */}
+        {/* Right Side: Visuals */}
         <motion.div 
-          className="hero-stats-bar"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
+          className="banner-visual-content"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1 }}
         >
-          <div className="stat-item">
-            <span className="stat-value">0</span>
-            <span className="stat-label">Live vouchers today</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-value">0</span>
-            <span className="stat-label">Brands covered</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-value">₹0</span>
-            <span className="stat-label">Avg. monthly savings</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-value">0</span>
-            <span className="stat-label">Happy savers</span>
+          <div className="process-infographic-container">
+            {/* 3 Step Flow */}
+            <div className="flow-steps-vessel">
+              <motion.div className="flow-step" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 }}>
+                <div className="flow-icon">🛒</div>
+                <div className="flow-txt">Shop</div>
+              </motion.div>
+              
+              <div className="flow-divider">
+                <motion.svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <motion.path 
+                    d="M5 12h14m0 0l-7-7m7 7l-7 7" 
+                    initial={{ pathLength: 0 }} 
+                    animate={{ pathLength: 1 }} 
+                    transition={{ duration: 0.6, delay: 1.4 }}
+                  />
+                </motion.svg>
+              </div>
+
+              <motion.div className="flow-step highlight-finds" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.6 }}>
+                <div className="flow-icon sparkle-anim">✨</div>
+                <div className="flow-txt">HiSave Finds</div>
+              </motion.div>
+              
+              <div className="flow-divider">
+                <motion.svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <motion.path 
+                    d="M5 12h14m0 0l-7-7m7 7l-7 7" 
+                    initial={{ pathLength: 0 }} 
+                    animate={{ pathLength: 1 }} 
+                    transition={{ duration: 0.6, delay: 1.8 }}
+                  />
+                </motion.svg>
+              </div>
+
+              <motion.div className="flow-step" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0 }}>
+                <div className="flow-icon">💰</div>
+                <div className="flow-txt">Applied</div>
+              </motion.div>
+            </div>
+
+            {/* Before/After Card */}
+            <div className="value-comparison-card">
+              <motion.div className="comp-label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}>
+                Real-time Result:
+              </motion.div>
+              <div className="comp-row">
+                <motion.div 
+                  className="price-tag price-before"
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 2.4 }}
+                >
+                  <span className="p-label">Before</span>
+                  <span className="p-amt">₹1,200</span>
+                </motion.div>
+
+                <motion.div 
+                  className="price-indicator-arrow"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: 'spring', delay: 2.7 }}
+                >
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1D87C9" strokeWidth="3">
+                    <path d="M5 12h14m0 0l-7-7m7 7l-7 7" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </motion.div>
+
+                <motion.div 
+                  className="price-tag price-after"
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 3.0 }}
+                >
+                  <span className="p-label">After HiSave</span>
+                  <span className="p-amt">
+                    <AnimatedPrice from={1200} to={960} delay={3.5} />
+                  </span>
+                </motion.div>
+              </div>
+
+              <motion.div 
+                className="instant-savings-badge"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', delay: 5.5 }}
+              >
+                 <motion.span 
+                   className="plus-icon"
+                   animate={{ scale: [1, 1.4, 1] }}
+                   transition={{ repeat: Infinity, duration: 2 }}
+                 >
+                   ✓
+                 </motion.span> 
+                 ₹240 Saved Instantly
+              </motion.div>
+            </div>
           </div>
         </motion.div>
-      </section>
+      </div>
 
-      {/* Marquee Bar */}
-      <div className="hero-marquee-container">
-        <div className="marquee-content">
+      {/* Sub-Marquee */}
+      <motion.div 
+        className="banner-marquee-strip"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 6 }}
+      >
+        <div className="marquee-strip-content">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
-            <div key={i} className="marquee-item">
+            <div key={i} className="strip-item">
               <img src={item.icon} alt={item.name} />
               <span>{item.name}</span>
-              <span className="marquee-code">{item.code}</span>
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
+
 
 const FlashNextArrow = (props: any) => {
   const { onClick } = props;

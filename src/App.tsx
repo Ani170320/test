@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 
 import { ToastContainer, toast } from 'react-toastify';
@@ -11,25 +11,48 @@ import { AiProvider } from "./ai/context/AiContext";
 import { CartProvider } from './context/CartContext';
 
 
-import Home from './pages/Homepage';
 import Footer from './components/footer';
 import Header from './components/header';
-import CardDetails from './pages/OfferDetailsPage';
-import VoucherPage from './pages/VoucherPage';
-import LoginPopup from './pages/LoginPage'; 
-import EditProfileModal from './components/profile';
 import PageTitleSetter from './components/PageTitle';
-import HisaveAiPage from "./pages/HisaveAiPage";
-import PricingPage from './pages/PricingPage';
-import PaymentStatus from "./pages/PaymentStatus";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsConditions from "./pages/TermsConditions";
-import AboutUs from "./pages/AboutUs";
-import RefundPolicy from "./pages/RefundPolicy";
-import AddCardPage from "./pages/AddCardPage";
 import { UserCardProvider } from "./context/UserCardContext";
 import MyCardsPopup from "./components/MyCardsPopup";
 import LoginPromptModal from "./components/LoginPromptModal";
+
+// Lazy Loaded Pages
+const Home = lazy(() => import('./pages/Homepage'));
+const CardDetails = lazy(() => import('./pages/OfferDetailsPage'));
+const VoucherPage = lazy(() => import('./pages/VoucherPage'));
+const LoginPopup = lazy(() => import('./pages/LoginPage')); 
+const EditProfileModal = lazy(() => import('./components/profile'));
+const HisaveAiPage = lazy(() => import("./pages/HisaveAiPage"));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const PaymentStatus = lazy(() => import("./pages/PaymentStatus"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsConditions = lazy(() => import("./pages/TermsConditions"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
+const AddCardPage = lazy(() => import("./pages/AddCardPage"));
+
+const RouteLoader = () => (
+  <div style={{ 
+    height: '60vh', 
+    display: 'flex', 
+    alignItems: 'center', 
+    justifyContent: 'center',
+    background: '#ffffff'
+  }}>
+    <div style={{ 
+      width: '40px', 
+      height: '40px', 
+      border: '4px solid #f3f3f3', 
+      borderTop: '4px solid #1D87C9', 
+      borderRadius: '50%',
+      animation: 'spin 1s linear infinite'
+    }} />
+    <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
+  </div>
+);
+
 
 const Layout = () => {
   const [showLogin, setShowLogin] = useState(false);
@@ -75,38 +98,41 @@ const Layout = () => {
       )}
 
       <div className={!hideLayout ? "content-offset" : ""}>
-        <Routes>
-          <Route path="/" element={
-             <Home 
-               onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
-               onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
-               onPromptAuth={() => setShowLoginPrompt(true)}
-             />
-          } />
-          <Route path="/voucher" element={<VoucherPage />} />
-          <Route
-            path="/offer-details/:offerId"
-            element={<CardDetails onLoginClick={() => setShowLogin(true)} />}
-          />
-           <Route
-            path="/hisave-ai/*"
-            element={
-              <HisaveAiPage
-                onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
-                onPromptAuth={() => setShowLoginPrompt(true)}
-              />
-            }
-          />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms-conditions" element={<TermsConditions />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/refund-policy" element={<RefundPolicy />} />
-          <Route path="/payment-status" element={<PaymentStatus />} />
-          <Route path="/add-card" element={<AddCardPage />} />
-          <Route path="/udyog-plus" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route path="/" element={
+               <Home 
+                 onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))} 
+                 onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
+                 onPromptAuth={() => setShowLoginPrompt(true)}
+               />
+            } />
+            <Route path="/voucher" element={<VoucherPage />} />
+            <Route
+              path="/offer-details/:offerId"
+              element={<CardDetails onLoginClick={() => setShowLogin(true)} />}
+            />
+             <Route
+              path="/hisave-ai/*"
+              element={
+                <HisaveAiPage
+                  onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
+                  onPromptAuth={() => setShowLoginPrompt(true)}
+                />
+              }
+            />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-conditions" element={<TermsConditions />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="/payment-status" element={<PaymentStatus />} />
+            <Route path="/add-card" element={<AddCardPage />} />
+            <Route path="/udyog-plus" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </div>
+
 
       {!hideLayout && <Footer />}
         <MyCardsPopup
