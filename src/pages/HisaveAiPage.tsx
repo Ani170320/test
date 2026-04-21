@@ -436,6 +436,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                 </div>
 
                 <div className="ai-hero-action-box pop-entry delay-2">
+                  {/* Add Cards Button */}
                   {options.filter(o => o.label === "Add Cards").map((item, index) => (
                     <div
                       key={index}
@@ -453,7 +454,24 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       </div>
                     </div>  
                   ))}
+
+                  {/* My Cards Button */}
+                  <div
+                    className="ai-wallet-action-btn my-cards-variant"
+                    onClick={() => onShowMyCards && onShowMyCards()}
+                  >
+                    <div className="wallet-peeking-card my-cards-peeking">
+                      <img src={cardsIcon} alt="My Cards" className="wallet-card-mini-icon " />
+                      <span className="wallet-combined-text">
+                        Saved Cards <span className="wallet-text-highlight blue">{cards.length} {cards.length === 1 ? 'Card' : 'Cards'}</span>
+                      </span>
+                    </div>
+                    <div className="wallet-pocket-front my-cards-pocket">
+                      <span className="cards-stack-icon">💳</span>
+                    </div>
+                  </div>
                 </div>
+
 
                 {/* Suggestions Grid */}
                 <div className="ai-suggestions-grid pop-entry delay-3">

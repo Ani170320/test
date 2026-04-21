@@ -448,35 +448,40 @@ body {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin: 10px 0 20px;
+    gap: 16px; /* Tight compact gap */
+    margin: 5px 0 15px;
 }
 
+
+
 .ai-wallet-action-btn {
-    width: 140px; /* Compact Square Purse */
-    height: 110px;
+    width: 120px; /* Slimmer Purse */
+    height: 95px;
     background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
     border: 1px solid #334155;
-    border-radius: 20px; /* Scaled curvature */
+    border-radius: 16px; /* Scaled curvature */
     position: relative;
     overflow: hidden;
     cursor: pointer;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
-    margin: 5px auto; /* Minimal margin to fit in one screen */
+    margin: 0; 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
 }
 
+
 .wallet-pocket-front {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 55px;
+    height: 48px; /* Proportional height */
     background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
     border-top: 2px solid #E25821;
     z-index: 10;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -487,10 +492,11 @@ body {
 
 .wallet-peeking-card {
     position: absolute;
-    bottom: 25px;
-    left: 10px;
-    right: 10px;
-    height: 75px;
+    bottom: 20px;
+    left: 8px;
+    right: 8px;
+    height: 65px; /* Proportional peek */
+
     background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
     border-radius: 10px 10px 0 0;
     z-index: 5;
@@ -503,16 +509,22 @@ body {
     border: 1px solid rgba(226, 88, 33, 0.1);
 }
 
+.ai-wallet-action-btn:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
 .ai-wallet-action-btn:hover .wallet-peeking-card {
-    transform: translateY(-35px);
+    transform: translateY(-28px);
     box-shadow: 0 -12px 24px rgba(226, 88, 33, 0.15);
 }
 
+
 .wallet-combined-text {
-    font-size: 13px; /* Slightly larger for 'New Card' prominence */
+    font-size: 11px; /* Smaller text for compact fit */
     font-weight: 800;
     color: #1e293b;
     text-align: center;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -587,6 +599,45 @@ body {
         0 25px 50px -12px rgba(226, 88, 33, 0.22),
         0 0 0 1px rgba(226, 88, 33, 0.1);
 }
+
+/* MY CARDS VARIANT (BLUE THEME) */
+.my-cards-variant {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+}
+
+.my-cards-pocket {
+    border-top: 2px solid #1D87C9 !important;
+}
+
+.my-cards-peeking {
+    border: 1px solid rgba(29, 135, 201, 0.1) !important;
+}
+
+.wallet-text-highlight.blue {
+    color: #1D87C9 !important;
+}
+
+.cards-stack-icon {
+    font-size: 20px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    transition: all 0.3s ease;
+}
+
+.ai-wallet-action-btn.my-cards-variant:hover {
+    border-color: #1D87C9;
+    box-shadow: 
+        0 25px 50px -12px rgba(29, 135, 201, 0.22),
+        0 0 0 1px rgba(29, 135, 201, 0.1);
+}
+
+.ai-wallet-action-btn.my-cards-variant:hover .cards-stack-icon {
+    transform: scale(1.2) translateY(-2px);
+}
+
+.ai-wallet-action-btn.my-cards-variant::after {
+    background: linear-gradient(110deg, transparent 40%, rgba(29, 135, 201, 0.05) 45%, rgba(29, 135, 201, 0.1) 50%, rgba(29, 135, 201, 0.05) 55%, transparent 60%);
+}
+
 
 /* REPLACED BY POCKET STRUCTURE ABOVE */
 

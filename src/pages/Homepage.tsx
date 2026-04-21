@@ -126,6 +126,32 @@ const AnimatedPrice = ({ from, to, delay }: { from: number, to: number, delay: n
 };
 
 const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const sequence = [
+      { step: 1, duration: 1000 }, // Shop
+      { step: 2, duration: 800 },  // Arrow 1
+      { step: 3, duration: 1500 }, // Finds
+      { step: 4, duration: 800 },  // Arrow 2
+      { step: 5, duration: 1500 }, // Applied
+      { step: 0, duration: 1000 }, // Reset
+    ];
+
+    let current = 0;
+    const run = () => {
+      setActiveStep(sequence[current].step);
+      const timer = setTimeout(() => {
+        current = (current + 1) % sequence.length;
+        run();
+      }, sequence[current].duration);
+      return timer;
+    };
+
+    const timer = run();
+    return () => clearTimeout(timer);
+  }, []);
+
 
   const marqueeItems = [
     { name: 'Flipkart', code: 'FLK15', icon: 'https://cdn.worldvectorlogo.com/logos/flipkart.svg' },
@@ -192,20 +218,14 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
             transition={{ duration: 0.8, delay: 0.9 }}
           >
             <button className="btn-get-vouchers" onClick={onClaim}>
-              Get Started for Free
+              Get Started 
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </button>
-            <div className="banner-trust-badge">
-              <div className="trust-avatars">
-                <img src="https://i.pravatar.cc/150?u=1" alt="U1" />
-                <img src="https://i.pravatar.cc/150?u=2" alt="U2" />
-                <img src="https://i.pravatar.cc/150?u=3" alt="U3" />
-              </div>
-              <span>10k+ Savers</span>
-            </div>
           </motion.div>
+
+
         </div>
 
         {/* Right Side: Visuals */}
@@ -218,43 +238,49 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
           <div className="process-infographic-container">
             {/* 3 Step Flow */}
             <div className="flow-steps-vessel">
-              <motion.div className="flow-step" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 }}>
+              <div className={`flow-step ${activeStep >= 1 ? 'active-step' : ''}`}>
                 <div className="flow-icon">🛒</div>
                 <div className="flow-txt">Shop</div>
-              </motion.div>
+              </div>
               
-              <div className="flow-divider">
-                <motion.svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <div className={`flow-divider ${activeStep >= 2 ? 'active-arrow' : ''}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <motion.path 
                     d="M5 12h14m0 0l-7-7m7 7l-7 7" 
                     initial={{ pathLength: 0 }} 
-                    animate={{ pathLength: 1 }} 
-                    transition={{ duration: 0.6, delay: 1.4 }}
+                    animate={{ pathLength: activeStep >= 2 ? 1 : 0 }} 
+                    transition={{ duration: 0.6 }}
                   />
-                </motion.svg>
+                </svg>
               </div>
 
-              <motion.div className="flow-step highlight-finds" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.6 }}>
-                <div className="flow-icon sparkle-anim">✨</div>
-                <div className="flow-txt">HiSave Finds</div>
-              </motion.div>
+              <div className={`flow-step ${activeStep >= 3 ? 'active-step' : ''}`}>
+                <div className="flow-icon sparkle-anim">
+                  {activeStep === 3 && <div className="pulse-ring"></div>}
+                  ✨
+                </div>
+                <div className="flow-txt">HiSave Finds Best Voucher</div>
+              </div>
               
-              <div className="flow-divider">
-                <motion.svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <div className={`flow-divider ${activeStep >= 4 ? 'active-arrow' : ''}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <motion.path 
                     d="M5 12h14m0 0l-7-7m7 7l-7 7" 
                     initial={{ pathLength: 0 }} 
-                    animate={{ pathLength: 1 }} 
-                    transition={{ duration: 0.6, delay: 1.8 }}
+                    animate={{ pathLength: activeStep >= 4 ? 1 : 0 }} 
+                    transition={{ duration: 0.6 }}
                   />
-                </motion.svg>
+                </svg>
               </div>
 
-              <motion.div className="flow-step" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0 }}>
-                <div className="flow-icon">💰</div>
-                <div className="flow-txt">Applied</div>
-              </motion.div>
+              <div className={`flow-step ${activeStep >= 5 ? 'active-step' : ''}`}>
+                <div className={`flow-icon ${activeStep === 5 ? 'money-bag-active' : ''}`}>
+                  💰
+                </div>
+                <div className="flow-txt">Savings Applied </div>
+              </div>
             </div>
+
 
             {/* Before/After Card */}
             <div className="value-comparison-card">
