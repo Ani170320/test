@@ -14,6 +14,7 @@ import { useSearch } from '../context/SearchContext';
 import { FaRegClock } from 'react-icons/fa';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface CategoryItem {
   icon: string;
@@ -36,6 +37,213 @@ interface HomepageOffer {
   summary?: string;
   [key: string]: any;
 }
+
+const draw = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: (i: number) => {
+    const delay = i * 0.3;
+    return {
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        pathLength: { delay, type: "spring", duration: 1.5, bounce: 0 },
+        opacity: { delay, duration: 0.01 },
+      },
+    };
+  },
+};
+
+const PathDrawing = () => (
+  <motion.svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 800 800"
+    initial="hidden"
+    animate="visible"
+    className="background-drawing-svg"
+  >
+    {/* HiSave AI Stylized Text Path (Simplified) */}
+    <motion.text
+      x="50%" y="50%"
+      textAnchor="middle"
+      fontSize="100"
+      fontWeight="900"
+      stroke="#00ffff"
+      strokeWidth="2.5"
+      fill="rgba(0, 255, 255, 0.05)"
+      variants={draw}
+      custom={1}
+      className="hisave-ai-drawing-text"
+    >
+      HiSAVE AI
+    </motion.text>
+
+    {/* Brand Logo Highlights */}
+    <g transform="translate(100, 100) scale(0.8)">
+       <motion.circle cx="50" cy="50" r="60" stroke="#1a1f71" strokeWidth="2" fill="none" variants={draw} custom={2} />
+       <motion.image href="/assets/Visa_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 1 }} />
+    </g>
+
+    <g transform="translate(600, 150) scale(0.8)">
+       <motion.circle cx="50" cy="50" r="60" stroke="#eb5a1e" strokeWidth="2" fill="none" variants={draw} custom={3} />
+       <motion.image href="/assets/Rupay_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 1.5 }} />
+    </g>
+
+    <g transform="translate(150, 600) scale(0.8)">
+       <motion.circle cx="50" cy="50" r="60" stroke="#ff5f00" strokeWidth="2" fill="none" variants={draw} custom={4} />
+       <motion.image href="/assets/Mastercard_Logo.png" x="10" y="25" width="80" height="50" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 2 }} />
+    </g>
+
+    <g transform="translate(600, 600) scale(0.8)">
+       <motion.rect width="120" height="120" rx="20" stroke="#FFD700" strokeWidth="2" fill="none" variants={draw} custom={5} />
+       <motion.text x="60" y="75" textAnchor="middle" fill="#FFD700" fontSize="24" fontWeight="bold" initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} transition={{ delay: 2.2 }}>SAVINGS</motion.text>
+    </g>
+  </motion.svg>
+);
+
+const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
+  const marqueeItems = [
+    { name: 'Flipkart', code: 'FLK15', icon: 'https://cdn.worldvectorlogo.com/logos/flipkart.svg' },
+    { name: 'Swiggy', code: 'SWG75', icon: 'https://cdn.worldvectorlogo.com/logos/swiggy-1.svg' },
+    { name: 'Amazon', code: 'AMZN10', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg' },
+    { name: 'Zomato', code: 'ZOM100', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg' },
+    { name: 'Myntra', code: 'MYN30', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png' },
+    { name: 'Ajio', code: 'AJIO20', icon: 'https://upload.wikimedia.org/wikipedia/commons/e/ec/AJIO_Logo.svg' },
+  ];
+
+  return (
+    <div className="voucher-hero-wrapper">
+      <section className="voucher-hero-section">
+        <div className="hero-bg-shape shape-1"></div>
+        <div className="hero-bg-shape shape-2"></div>
+
+        <div className="hero-split-container">
+          {/* Left Column */}
+          <motion.div 
+            className="hero-left-col"
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="hero-badge">
+              <span className="badge-dot"></span>
+              AI-powered voucher platform
+            </div>
+            <h1 className="hero-main-title">
+              Save more on every brand, every day.
+            </h1>
+            <p className="hero-description">
+              HiSave finds and applies the best voucher codes across all your favourite brands — automatically. Food, fashion, travel, beauty and more.
+            </p>
+            
+            <div className="hero-cta-row">
+              <button className="btn-hero-primary" style={{ background: '#1d4ed8', color: '#fff' }} onClick={onClaim}>
+                Claim free vouchers ↗
+              </button>
+              <button className="btn-hero-secondary">
+                See how it works
+              </button>
+            </div>
+
+            <div className="user-trust-row">
+              <div className="user-avatars">
+                <div className="avatar-pill">AK</div>
+                <div className="avatar-pill" style={{ background: '#3b82f6' }}>SR</div>
+                <div className="avatar-pill" style={{ background: '#1e3a8a' }}>PM</div>
+                <div className="avatar-pill" style={{ background: '#94a3b8' }}>NV</div>
+              </div>
+              <p className="trust-text">
+                <strong>0 users</strong> already saving <br />
+                avg. ₹0 per month
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right Column */}
+          <motion.div 
+            className="hero-right-col"
+            initial={{ y: 50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <div className="voucher-list-card">
+              <div className="card-header">
+                <h4>Today's top vouchers</h4>
+                <div className="live-tag">
+                  <span className="live-dot"></span>
+                  LIVE
+                </div>
+              </div>
+              <div className="card-body">
+                {[
+                  { name: 'Amazon', disc: 'Extra 10% off', code: 'AMZN10', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg' },
+                  { name: 'Zomato', disc: '₹100 cashback', code: 'ZOM100', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg' },
+                  { name: 'Nykaa', disc: '20% on beauty', code: 'NYK20', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Nykaa_Logo.svg' },
+                  { name: 'EaseMyTrip', disc: '₹500 on flights', code: 'https://www.easemytrip.com/img/logo.png' },
+                  { name: 'Myntra', disc: '30% on fashion', code: 'MYN30', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png' }
+                ].map((item, idx) => (
+                  <div key={idx} className="voucher-item-row">
+                    <div className="item-left">
+                      <img src={item.icon} alt={item.name} className="item-icon" />
+                      <div className="item-info">
+                        <span className="item-name">{item.name}</span>
+                        <span className="item-discount">{item.disc}</span>
+                      </div>
+                    </div>
+                    <div className="item-code">{item.code}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="card-footer">
+                <a href="#" className="btn-view-all" onClick={(e) => { e.preventDefault(); onClaim(); }}>
+                  View all 50+ vouchers ↗
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Stats Bar */}
+        <motion.div 
+          className="hero-stats-bar"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+        >
+          <div className="stat-item">
+            <span className="stat-value">0</span>
+            <span className="stat-label">Live vouchers today</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-value">0</span>
+            <span className="stat-label">Brands covered</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-value">₹0</span>
+            <span className="stat-label">Avg. monthly savings</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-value">0</span>
+            <span className="stat-label">Happy savers</span>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Marquee Bar */}
+      <div className="hero-marquee-container">
+        <div className="marquee-content">
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <div key={i} className="marquee-item">
+              <img src={item.icon} alt={item.name} />
+              <span>{item.name}</span>
+              <span className="marquee-code">{item.code}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const FlashNextArrow = (props: any) => {
   const { onClick } = props;
@@ -109,29 +317,56 @@ interface HomeProps {
 
 const getSeededFlashDeals = (allOffers: HomepageOffer[]) => {
   if (!allOffers || allOffers.length === 0) return { deals: [], remaining: [] };
+  
   const todayString = new Date().toISOString().split('T')[0];
-  const dateSeed = parseInt(todayString.split('-').join(''));
+  const dateSeed = todayString.split('-').reduce((acc, val) => acc + parseInt(val), 0);
 
-  const sorted = [...allOffers].sort((a, b) => {
-    const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
-    const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-8) || "0")) % 10000;
-    return (Math.sin(valA) - Math.sin(valB));
+  // 0. EXCLUDE all network-specific offers from these sections
+  const networks = ['visa', 'mastercard', 'rupay'];
+  const nonNetworkOffers = allOffers.filter(o => {
+    const mName = String(o.merchantName || '').toLowerCase();
+    const title = String(o.title || '').toLowerCase();
+    const netTag = String(o.netName || '').toLowerCase();
+    
+    return !networks.some(net => 
+      mName.includes(net) || title.includes(net) || netTag.includes(net)
+    );
   });
 
-  const deals = sorted.slice(0, 4);
-  const flashIds = new Set(deals.map(o => String(o.offerId)));
-  const remaining = allOffers.filter(o => !flashIds.has(String(o.offerId)));
+  // 1. Separate Top Brands from General
+  const topBrands = nonNetworkOffers.filter(o => o.isTopBrand);
+  const others = nonNetworkOffers.filter(o => !o.isTopBrand);
+
+  const seededShuffle = (list: any[], multiplier: number) => 
+    [...list].sort((a, b) => {
+      const valA = (dateSeed * multiplier + parseInt(String(a.offerId).replace(/\D/g, '').slice(-5) || "0")) % 1000;
+      const valB = (dateSeed * multiplier + parseInt(String(b.offerId).replace(/\D/g, '').slice(-5) || "0")) % 1000;
+      return (Math.sin(valA) - Math.sin(valB));
+    });
+
+  const sortedTop = seededShuffle(topBrands, 13);
+  const sortedOthers = seededShuffle(others, 7);
+
+  // 2. Take exactly 6 for "Top Offers"
+  const deals = sortedTop.slice(0, 6);
+  
+  // 3. Take up to 28 for "More Trending" (excluding those already in deals)
+  const dealsIds = new Set(deals.map(o => String(o.id || o.offerId)));
+  const remaining = [
+    ...sortedTop.slice(6),
+    ...sortedOthers
+  ].filter(o => !dealsIds.has(String(o.id || o.offerId))).slice(0, 28);
 
   return { deals, remaining };
 };
 
 const CURATED_FALLBACKS = [
-  { id: 'visa-1', network: 'Visa', title: 'Visa Infinite Exclusive', deal: '50% Off Luxury Dining', desc: 'Unlock elite savings on gourmet experiences.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'PREMIUM', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000' },
-  { id: 'visa-2', network: 'Visa', title: 'Visa Signature Offers', deal: 'Buy 1 Get 1 on Flights', desc: 'Secure the best airfare deals for your next trip.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'TRAVEL', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000' },
-  { id: 'mc-1', network: 'Mastercard', title: 'Priceless Mastercard', deal: 'Extra 40% on Fashion', desc: 'The world of high fashion, now pricelessly affordable.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'ELITE', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1000' },
-  { id: 'mc-2', network: 'Mastercard', title: 'Mastercard World Elite', deal: 'Free Airport Lounges', desc: 'Travel in comfort with world-class lounge access.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'LIFESTYLE', image: 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&q=80&w=1000' },
-  { id: 'rupay-1', network: 'Rupay', title: 'Rupay Select Rewards', deal: 'Flat ₹2000 Cashback', desc: 'Exclusive cashback on all your major card spends.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'CASHBACK', image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&q=80&w=1000' },
-  { id: 'rupay-2', network: 'Rupay', title: 'Rupay Platinum Deals', deal: '30% Off Grocery Splurge', desc: 'Making every daily essential a deal worth choosing.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'REWARDS', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000' }
+  { id: 'visa-1', network: 'Visa', title: 'Visa Global Travel', deal: 'Up to 30% Off International Stays', desc: 'Unlock elite savings on gourmet experiences and luxury hotels.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'PREMIUM', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://www.visa.co.in/en_in/visa-offers-and-perks/', endDate: new Date(Date.now() + 86400000 * 30).toISOString() },
+  { id: 'visa-2', network: 'Visa', title: 'Visa Signature Shopping', deal: 'Flat 10% Off Luxury Brands', desc: 'Secure the best airfare deals and high-end fashion for your next trip.', logo: '/assets/Visa_Logo.png', color: '#1a1f71', tag: 'TRAVEL', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://www.visa.co.in/en_in/visa-offers-and-perks/', endDate: new Date(Date.now() + 86400000 * 14).toISOString() },
+  { id: 'mc-1', network: 'Mastercard', title: 'Mastercard Flight Perks', deal: 'Global Airline Privileges', desc: 'Enjoy exclusive flight booking benefits and 24/7 concierge assistance.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'ELITE', image: 'https://images.unsplash.com/photo-1436491865332-7a61a109c05d?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://travel.mastercard.com/', endDate: new Date(Date.now() + 86400000 * 20).toISOString() },
+  { id: 'mc-2', network: 'Mastercard', title: 'Mastercard World Elite Dining', deal: 'Complimentary Dessert & Perks', desc: 'Dine at the world\'s finest restaurants with exclusive Mastercard perks.', logo: '/assets/Mastercard_Logo.png', color: '#ff5f00', tag: 'LIFESTYLE', image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://mcom.mastercard.com/content/mc/offer-exchange/priceless-specials/en_in/india.html', endDate: new Date(Date.now() + 86400000 * 10).toISOString() },
+  { id: 'rupay-1', network: 'Rupay', title: 'Rupay Select Rewards', deal: 'Flat ₹2000 Cashback', desc: 'Exclusive cashback on all your major card spends.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'CASHBACK', image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://www.rupay.co.in/rupay-offers', endDate: new Date(Date.now() + 86400000 * 45).toISOString() },
+  { id: 'rupay-2', network: 'Rupay', title: 'Rupay Platinum Deals', deal: '30% Off Grocery Splurge', desc: 'Making every daily essential a deal worth choosing.', logo: '/assets/Rupay_Logo.png', color: '#ea5a1e', tag: 'REWARDS', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000', redemptionLink: 'https://www.rupay.co.in/rupay-offers', endDate: new Date(Date.now() + 86400000 * 7).toISOString() }
 ];
 
 const CardNetworkHighlights = () => (
@@ -152,6 +387,15 @@ const CardNetworkHighlights = () => (
 );
 
 const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
+  };
+
+  const itemVariants = {
+    hidden: { y: 30, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+  };
   const { user, uid } = useAuth();
   const [isLoading, setLoading] = useState(false);
   const [categories, setCategories] = useState<CategoryItem[]>(() => {
@@ -197,7 +441,16 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     return [];
   });
 
-  const [networkFlashDeals, setNetworkFlashDeals] = useState<any[]>(CURATED_FALLBACKS);
+  const [networkFlashDeals, setNetworkFlashDeals] = useState<any[]>(() => {
+    try {
+      const cached = localStorage.getItem('network_hot_deals');
+      return cached ? JSON.parse(cached) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+
+  const [showPremiumAnimation, setShowPremiumAnimation] = useState(false);
   let navigate = useNavigate();
 
   const { searchTerm, showSearchResults, setShowSearchResults, setSearchTerm } = useSearch() as any;
@@ -319,14 +572,55 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
       // Don't show global loader for silent background refreshes
       if (offers.length === 0) setLoading(true);
 
-      const result = await HomeService.getVouchers();
+      const identifier = uid || "prelogin";
+      
+      // Parallel fetch for standard and network-specific offers to ensure "Hot Deals" are always live
+      const [result, visaRes, masterRes, rupayRes, topBrandsRes] = await Promise.all([
+        HomeService.getVouchers({ uid: identifier }),
+        HomeService.searchOffers({ query: 'Visa', uid: identifier }),
+        HomeService.searchOffers({ query: 'Mastercard', uid: identifier }),
+        HomeService.searchOffers({ query: 'RuPay', uid: identifier }),
+        HomeService.searchOffers({ query: 'Top Brands', uid: identifier })
+      ]);
+
+      const topBrandsTagged = (topBrandsRes || []).map((o: any) => ({ ...o, isTopBrand: true }));
+
+      const visaTagged = (visaRes || []).map((o: any) => ({ ...o, netName: 'Visa' }));
+      const masterTagged = (masterRes || []).map((o: any) => ({ ...o, netName: 'Mastercard' }));
+      const rupayTagged = (rupayRes || []).map((o: any) => ({ ...o, netName: 'Rupay' }));
+
+      // Combine and remove duplicates by offerId, prioritizing tagged network offers
+      const combinedForNetworks = [
+        ...visaTagged,
+        ...masterTagged,
+        ...rupayTagged,
+        ...topBrandsTagged,
+        ...(result || [])
+      ];
+
+      const uniqueOffersMap = new Map();
+      combinedForNetworks.forEach(item => {
+        if (!uniqueOffersMap.has(String(item.offerId))) {
+          uniqueOffersMap.set(String(item.offerId), item);
+        } else {
+          // If already exists, prefer the one with a netName tag
+          const existing = uniqueOffersMap.get(String(item.offerId));
+          const hasNetTag = !existing.netName && item.netName;
+          const hasTopTag = !existing.isTopBrand && item.isTopBrand;
+          if (hasNetTag || hasTopTag) {
+            uniqueOffersMap.set(String(item.offerId), { ...existing, ...item });
+          }
+        }
+      });
+      const uniqueOffers = Array.from(uniqueOffersMap.values());
+
       const now = new Date().getTime();
 
       // Retrieve existing expiries from localStorage for session persistence
       const storedData = localStorage.getItem("offers_with_expiry");
       const storedOffers: HomepageOffer[] = storedData ? JSON.parse(storedData) : [];
 
-      const updated = (result || []).map((offer: any) => {
+      const updated = (uniqueOffers || []).map((offer: any) => {
         // Robust ID matching
         const stored = storedOffers.find(o => String(o.offerId) === String(offer.offerId));
 
@@ -345,18 +639,19 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
         const randomMinutes = Math.floor(Math.random() * 120) + 30;
         return {
           ...offer,
-          expiryTime: new Date(now + randomMinutes * 60000).toISOString()
+          expiryTime: new Date(now + randomMinutes * 60000).toISOString(),
+          redemptionLink: offer.redemptionLink || offer.redemption_url || offer.url || 'https://gohisave.com'
         } as HomepageOffer;
       });
 
       const { deals, remaining } = getSeededFlashDeals(updated);
 
       // ✅ GENERATE DYNAMIC NETWORK DEALS
-      const dynamicNetworkDeals = generateDynamicNetworkDeals(updated);
-
+      const dynamicDeals = generateDynamicNetworkDeals(uniqueOffers);
       setFlashDeals(deals);
       setOffers(remaining);
-      setNetworkFlashDeals(dynamicNetworkDeals.length > 0 ? dynamicNetworkDeals : CURATED_FALLBACKS);
+      setNetworkFlashDeals(dynamicDeals);
+      localStorage.setItem('network_hot_deals', JSON.stringify(dynamicDeals));
       localStorage.setItem("offers_with_expiry", JSON.stringify(updated));
       setLoading(false);
     } catch (error) {
@@ -369,6 +664,37 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     setSearchTerm(categoryName);
     setShowSearchResults(true);
   };
+
+  const handleNetworkCardClick = () => {
+    if (!uid) {
+      onPromptAuth?.();
+      return;
+    }
+    if (!canAccessPremium) {
+      navigate('/pricing');
+      return;
+    }
+
+    setShowPremiumAnimation(true);
+    setTimeout(() => {
+      setShowPremiumAnimation(false);
+      onAiClick?.();
+    }, 2500);
+  };
+
+  const handleHotDealClick = (deal: any) => {
+    if (!uid) {
+      onPromptAuth?.();
+      return;
+    }
+    if (!canAccessPremium) {
+      navigate('/pricing');
+      return;
+    }
+
+    navigate(`/offer-details/${deal.offerId || deal.id}`, { state: { offer: deal } });
+  };
+
 
 
   // Carousel settings for react-slick
@@ -449,45 +775,137 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
     const dateSeed = today.split('-').reduce((acc, val) => acc + parseInt(val), 0);
 
     networks.forEach(net => {
-      const matches = allOffers.filter(o => 
+      // 1. Collect all potential matches for this network from the total offer pool
+      const potentialMatches = allOffers.filter(o => 
         !usedIds.has(o.offerId) && 
-        (String(o.merchantName || '').toLowerCase().includes(net.name.toLowerCase()) || 
+        (String(o.netName || '').toLowerCase() === net.name.toLowerCase() ||
+         String(o.payment_network || '').toLowerCase() === net.name.toLowerCase() ||
+         String(o.network || '').toLowerCase() === net.name.toLowerCase() ||
+         String(o.merchantName || '').toLowerCase().includes(net.name.toLowerCase()) || 
          String(o.shortTitle || '').toLowerCase().includes(net.name.toLowerCase()) ||
          String(o.summary || '').toLowerCase().includes(net.name.toLowerCase()) ||
          String(o.title || '').toLowerCase().includes(net.name.toLowerCase()))
       );
 
-      const seededMatches = matches.sort((a,b) => {
-          const valA = (dateSeed * 31 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-6) || "0")) % 10000;
-          const valB = (dateSeed * 31 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-6) || "0")) % 10000;
-          return (Math.sin(valA) - Math.sin(valB));
+      // Seed-based shuffle to ensure variety that changes every day
+      const sortedMatches = potentialMatches.sort((a,b) => {
+          const valA = (dateSeed * 13 + parseInt(String(a.offerId).replace(/\D/g, '').slice(-5) || "0")) % 777;
+          const valB = (dateSeed * 13 + parseInt(String(b.offerId).replace(/\D/g, '').slice(-5) || "0")) % 777;
+          return (valA % 2 === 0 ? 1 : -1) - (valB % 2 === 0 ? 1 : -1);
       });
 
-      seededMatches.slice(0, 2).forEach((offer, idx) => {
+      const networkResults: any[] = [];
+      
+      // Add up to 2 from API matches
+      sortedMatches.slice(0, 2).forEach((offer, idx) => {
         usedIds.add(offer.offerId);
-        results.push({
+        networkResults.push({
           id: offer.offerId,
           network: net.name,
           title: offer.merchantName || 'Special Offer',
           deal: offer.shortTitle || offer.title || 'Dynamic Deal',
-          desc: offer.summary || offer.shortTitle || 'Exclusive savings available for your card.',
+          desc: (offer.summary || offer.shortTitle || '').substring(0, 60),
           logo: net.logo,
           color: net.color,
           tag: net.defaultTags[idx] || 'EXCLUSIVE',
-          image: offer.offerImageLink || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000'
+          image: offer.offerImageLink || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000',
+          ...offer,
+          endDate: (offer.expiryTime || offer.endDate) || new Date().toISOString(),
+          redemptionLink: offer.redemptionLink || offer.redemption_url || offer.url || 'https://gohisave.com'
         });
       });
+
+      results.push(...networkResults);
     });
 
     return results;
   };
 
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
+      <AnimatePresence>
+        {showPremiumAnimation && (
+          <motion.div 
+            className="premium-redirect-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+             {/* Background Path Animation */}
+             <div className="svg-background-wrapper">
+                <PathDrawing />
+             </div>
+
+             <div className="animation-content">
+                <motion.div 
+                  className="pulsating-circle"
+                  animate={{ 
+                    scale: [0.8, 1.2, 0.8],
+                    opacity: [0.3, 0.6, 0.3]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    ease: "easeInOut" 
+                  }}
+                />
+                
+                <motion.img 
+                  src="/assets/Visa_Logo.png" 
+                  alt="Card" 
+                  className="floating-card c1" 
+                  initial={{ x: -100, y: -100, opacity: 0, rotate: -20 }}
+                  animate={{ x: -150, y: -120, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.2, type: 'spring', damping: 12 }}
+                />
+                <motion.img 
+                  src="/assets/Mastercard_Logo.png" 
+                  alt="Card" 
+                  className="floating-card c2" 
+                  initial={{ x: 100, y: -100, opacity: 0, rotate: 20 }}
+                  animate={{ x: 150, y: -160, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.4, type: 'spring', damping: 12 }}
+                />
+                <motion.img 
+                  src="/assets/Rupay_Logo.png" 
+                  alt="Card" 
+                  className="floating-card c3" 
+                  initial={{ x: 50, y: 100, opacity: 0, rotate: 10 }}
+                  animate={{ x: 0, y: 120, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.6, type: 'spring', damping: 12 }}
+                />
+                
+                <motion.h1 
+                  className="animation-text"
+                  initial={{ y: 40, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.3, duration: 0.8 }}
+                >
+                  <span className="light-main-text">Add your card for</span> <br />
+                  <span className="accent-text">personalised offers</span> <br />
+                  <span className="light-main-text">and</span> <span className="accent-text">savings</span>
+                </motion.h1>
+                
+                <div className="progress-bar-container">
+                   <motion.div 
+                    className="progress-bar-fill"
+                    initial={{ width: "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={{ duration: 2.5, ease: "linear" }}
+                   />
+                </div>
+             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
 
       {!showSearchResults && (
-        <Slider className="hero-slider" {...heroSettings}>
+        <motion.div initial="hidden" animate="visible" variants={containerVariants}>
+          <VoucherHeroSection onClaim={onAiClick} />
+          <motion.div variants={itemVariants}>
+            <Slider className="hero-slider" {...heroSettings}>
 
           {/* 🔵 SLIDE 1 */}
           <div className="ai-splash ai-slide-1" onClick={onAiClick} style={{ cursor: 'pointer' }}>
@@ -629,21 +1047,18 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
           </div>
 
         </Slider>
-        )}
+        </motion.div>
+      </motion.div>
+    )}
 
-      {/* <Header /> */}
       {showSearchResults ? (
         <SearchList onBack={() => { setShowSearchResults(false); setSearchTerm('') }} />
       ) : (
-        <>
-        <div className="network-offers-section container mt-4">
+        <motion.div initial="hidden" animate="visible" variants={containerVariants}>
+          <motion.div variants={itemVariants} className="network-offers-section container mt-4">
             <div className="network-promo-grid">
               
-              <div className="network-promo-card visa" onClick={() => {
-                if (!uid) { onPromptAuth?.(); return; }
-                if (!canAccessPremium) { navigate('/pricing'); return; }
-                searchCategory('Visa');
-              }}>
+              <div className="network-promo-card visa" onClick={handleNetworkCardClick}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                   <div className="card-chip-vessel">
@@ -659,11 +1074,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
 
 
-              <div className="network-promo-card rupay" onClick={() => {
-                if (!uid) { onPromptAuth?.(); return; }
-                if (!canAccessPremium) { navigate('/pricing'); return; }
-                searchCategory('Rupay');
-              }}>
+              <div className="network-promo-card rupay" onClick={handleNetworkCardClick}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
@@ -679,11 +1090,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
 
 
-              <div className="network-promo-card mastercard" onClick={() => {
-                if (!uid) { onPromptAuth?.(); return; }
-                if (!canAccessPremium) { navigate('/pricing'); return; }
-                searchCategory('Mastercard');
-              }}>
+              <div className="network-promo-card mastercard" onClick={handleNetworkCardClick}>
                 <div className="shimmer-layer"></div>
                 <div className="card-top-row">
                    <div className="card-chip-vessel">
@@ -697,24 +1104,12 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                 <div className="promo-content-minimal">
                 </div>
               </div>
-
-
-
-
-
-
-
-
-
-
-
-
             </div>
-          </div>
+          </motion.div>
 
 
           {/* Always show categories instantly - either skeleton or slider */}
-          <div className="category-section-wrapper mt-4">
+          <motion.div variants={itemVariants} className="category-section-wrapper mt-4">
 
             {categories.length > 0 ? (
               <Slider ref={sliderRef} {...settings}>
@@ -739,14 +1134,13 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                 ))}
               </div>
             )}
-          </div>
+          </motion.div>
 
 
 
 
           {!isLoading ? (
-            <>
-
+            <motion.div variants={itemVariants}>
               {/* 🔥 FLASH DEALS SECTION 🔥 */}
               <div>
                 {offers.length > 0 && (
@@ -777,52 +1171,20 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                           nextArrow: <FlashNextArrow />,
                           prevArrow: <FlashPrevArrow />,
                           responsive: [
-                            {
-                              breakpoint: 1024,
-                              settings: {
-                                slidesToShow: 2,
-                              }
-                            },
-                            {
-                              breakpoint: 768,
-                              settings: {
-                                slidesToShow: 1,
-                              }
-                            }
+                            { breakpoint: 1024, settings: { slidesToShow: 2 } },
+                            { breakpoint: 768, settings: { slidesToShow: 1 } }
                           ]
                         }}>
                           {networkFlashDeals.map((deal) => (
                             <div key={deal.id} className="px-3">
                               <div 
                                 className="network-flash-card" 
-                                onClick={() => {
-                                  if (!uid) {
-                                    onPromptAuth?.();
-                                    return;
-                                  }
-                                  if (!canAccessPremium) {
-                                    navigate('/pricing');
-                                    return;
-                                  }
-                                  const offerProxy = {
-                                    offerId: deal.id,
-                                    merchantName: deal.title,
-                                    summary: deal.desc,
-                                    shortTitle: deal.deal,
-                                    offerImageLink: deal.image,
-                                    sourceImageLink: deal.logo,
-                                    endDate: new Date(new Date().getTime() + 10 * 24 * 60 * 60 * 1000).toISOString(),
-                                    redemptionLink: 'https://gohisave.com', 
-                                    source: 'network_highlight'
-                                  };
-                                  navigate(`/offer-details/${deal.id}`, { state: { offer: offerProxy } });
-                                }}
+                                onClick={() => handleHotDealClick(deal)}
                                 style={{
                                   background: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('${deal.image}')`,
                                   backgroundSize: 'cover',
                                   backgroundPosition: 'center'
                                 }}
-
                               >
                                 <div className="nfc-image-overlay"></div>
                                 <div className="nfc-network-badge">
@@ -862,7 +1224,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                   </>
                 )}
               </div>
-            </>
+            </motion.div>
           ) : (
             <div className="loading-container py-5 mt-5">
               <div className="d-flex justify-content-center">
@@ -870,7 +1232,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
             </div>
           )}
-        </>
+        </motion.div>
       )}
     </div>
   );

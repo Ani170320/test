@@ -8,6 +8,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SearchProvider } from './context/SearchContext';
 import { AiProvider } from "./ai/context/AiContext";
+import { CartProvider } from './context/CartContext';
+
 
 import Home from './pages/Homepage';
 import Footer from './components/footer';
@@ -67,7 +69,9 @@ const Layout = () => {
           onProfileClick={() => setShowProfile(true)}
           onMyCardsClick={() => protectedAction(() => setShowMyCardsPopup(true))}
           onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
+          onCartClick={() => protectedAction(() => navigate("/voucher"))}
         />
+
       )}
 
       <div className={!hideLayout ? "content-offset" : ""}>
@@ -129,12 +133,15 @@ const App = () => {
     <AuthProvider>
         <SearchProvider>
           <UserCardProvider>
+          <CartProvider>
           <AiProvider>
             
               <Layout />
             
           </AiProvider>
+          </CartProvider>
           </UserCardProvider>
+
         </SearchProvider>
     </AuthProvider>
     </Router>

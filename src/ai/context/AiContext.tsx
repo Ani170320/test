@@ -110,7 +110,7 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
 
     socketRef.current.emit("chat search", {
       who: identifier,
-      data: text + " (Priority: offers for my cards. Else generic. Required: [Redeem](URL) once for each. No placeholders or images.)",
+      data: text,
       payment_methods: paymentMethods
     });
   };

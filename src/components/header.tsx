@@ -7,7 +7,9 @@ import '../css/header.css'
 
 import { useAuth } from '../context/AuthContext';
 import { useSearch } from '../context/SearchContext';
+import { useCart } from '../context/CartContext';
 import AiHeaderSearch from './AiHeaderSearch';
+
 
 
 const HiSaveAILogo = () => (
@@ -39,9 +41,12 @@ interface HeaderProps {
     onProfileClick: () => void;
     onMyCardsClick: () => void;
     onAiClick?: () => void;
+    onCartClick?: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick, onAiClick }) => {
+
+const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCardsClick, onAiClick, onCartClick }) => {
+
     const [isLoading, setLoading] = useState(false);
     const [showImage, setShowImage] = useState(false);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
@@ -56,6 +61,8 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
     
     const { uid, user, logout } = useAuth(); 
     const { searchTerm, setSearchTerm, setShowSearchResults } = useSearch();
+    const { cartCount } = useCart();
+
 
     useEffect(() => {
         if (searchTerm.trim().length > 3) {
@@ -146,28 +153,6 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     <div className="logo-section">
                         <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                     </div>
-                    <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
-                        <span className="my-cards-icon">💳</span> My Cards
-                    </button>
-                    
-                    <AiHeaderSearch 
-                        onPromptAuth={() => onLoginClick()} 
-                    />
-                </div>
-
-
-
-
-                <div className="right-section d-flex align-items-center">
-
-
-                    {/* ✅ HiSave AI Button */}
-                    <div className="ai-logo-wrapper" onClick={goToAi} title="HiSAVE AI">
-                        <div className="ai-btn">
-                            <HiSaveAILogo />
-                        </div>
-                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
-                    </div>
 
                     <div className="get-app-wrapper">
                         <button ref={getAppRef} className="my-cards-btn d-flex align-items-center" onClick={getApp}>
@@ -197,9 +182,51 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         )}
                     </div>
 
+                    <button className="nav-btn my-cards-btn" onClick={onMyCardsClick}>
+                        <span className="my-cards-icon">💳</span> My Cards
+                    </button>
+                    
+                    <AiHeaderSearch 
+                        onPromptAuth={() => onLoginClick()} 
+                    />
+                </div>
 
-                
+
+
+
+                <div className="right-section d-flex align-items-center">
+
+
+                    {/* ✅ HiSave AI Button */}
+                    <div className="ai-logo-wrapper" onClick={goToAi} title="HiSAVE AI">
+                        <div className="ai-btn">
+                            <HiSaveAILogo />
+                        </div>
+                        <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
+                    </div>
+
+
+
+
+
+                    <div className="ai-logo-wrapper" onClick={onCartClick} title="My Cart">
+                        <div className="cart-section">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="cart-icon-svg">
+                                <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38751 15.5583C8.75311 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3269 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="#1D87C9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <circle cx="9" cy="21" r="1" stroke="#1D87C9" strokeWidth="2"/>
+                                <circle cx="20" cy="21" r="1" stroke="#1D87C9" strokeWidth="2"/>
+                            </svg>
+                            {cartCount > 0 && <span className="cart-count-badge">{cartCount}</span>}
+                        </div>
+                        <span className="logo-text-ai">MY <span className="brand-blue">CART</span></span>
+                    </div>
+
+
+
+
+
                     <div className="login-wrapper">
+
                         {uid && user?.ai_credits_remaining !== undefined && (
                             <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
                                 ⚡{user.ai_credits_remaining}
@@ -222,6 +249,35 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                    <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" onClick={goToHome}/>
                 </div>
 
+                <div className="get-app-wrapper mob-btn-fix">
+                    <button ref={getAppMobRef} className="my-cards-btn d-flex align-items-center" onClick={getApp}>
+                        <img src="/assets/android.png" alt="android" className="android-btn-icon" />
+                        <span className="header-text">Get App</span>
+                    </button>
+                    {showImage && (
+                      <div className="get-app-dropdown mobile-app-fix">
+                        <div className="get-app-content">
+                          <div className="get-app-left">
+                            <h3 className="get-app-title">Experience the full power of HiSAVE AI</h3>
+                            <p className="get-app-subtitle">Download the app for exclusive card deals and real-time alerts.</p>
+                            <div className="get-app-links">
+                              <a href="https://play.google.com/store/apps/details?id=com.hisave.hisaveapp" target="_blank" rel="noopener noreferrer">
+                                <img src="/assets/playstore.png" alt="Google Play" className="app-link-img" />
+                              </a>
+                              <a href="https://apps.apple.com/in/app/hisave/id6448925267" target="_blank" rel="noopener noreferrer">
+                                <img src="/assets/appstore.png" alt="App Store" className="app-link-img" />
+                              </a>
+                            </div>
+                          </div>
+                          <div className="get-app-right">
+                            <img src="/assets/iphone_mockup.png" alt="HiSAVE App" className="phone-mockup" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                </div>
+
+
                 <div className="right-section d-flex align-items-center">
 
 
@@ -233,37 +289,29 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                         <span className="logo-text-ai"><span className="brand-orange">Hi</span><span className="brand-blue">SAVE</span> AI</span>
                     </div>
 
-                    <div className="get-app-wrapper mob-btn-fix">
-                        <button ref={getAppMobRef} className="my-cards-btn d-flex align-items-center" onClick={getApp}>
-                            <img src="/assets/android.png" alt="android" className="android-btn-icon" />
-                            <span className="header-text">Get App</span>
-                        </button>
-                        {showImage && (
-                          <div className="get-app-dropdown mobile-app-fix">
-                            <div className="get-app-content">
-                              <div className="get-app-left">
-                                <h3 className="get-app-title">Experience the full power of HiSAVE AI</h3>
-                                <p className="get-app-subtitle">Download the app for exclusive card deals and real-time alerts.</p>
-                                <div className="get-app-links">
-                                  <a href="https://play.google.com/store/apps/details?id=com.hisave.hisaveapp" target="_blank" rel="noopener noreferrer">
-                                    <img src="/assets/playstore.png" alt="Google Play" className="app-link-img" />
-                                  </a>
-                                  <a href="https://apps.apple.com/in/app/hisave/id6448925267" target="_blank" rel="noopener noreferrer">
-                                    <img src="/assets/appstore.png" alt="App Store" className="app-link-img" />
-                                  </a>
-                                </div>
-                              </div>
-                              <div className="get-app-right">
-                                <img src="/assets/iphone_mockup.png" alt="HiSAVE App" className="phone-mockup" />
-                              </div>
-                            </div>
-                          </div>
-                        )}
+
+
+
+
+
+                    <div className="ai-logo-wrapper" onClick={onCartClick} title="My Cart">
+                        <div className="cart-section">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="cart-icon-svg">
+                                <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38751 15.5583C8.75311 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3269 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="#1D87C9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <circle cx="9" cy="21" r="1" stroke="#1D87C9" strokeWidth="2"/>
+                                <circle cx="20" cy="21" r="1" stroke="#1D87C9" strokeWidth="2"/>
+                            </svg>
+                            {cartCount > 0 && <span className="cart-count-badge">{cartCount}</span>}
+                        </div>
+                        <span className="logo-text-ai">MY <span className="brand-blue">CART</span></span>
                     </div>
 
 
 
+
+
                     <div className="login-wrapper">
+
                         {uid && user?.ai_credits_remaining !== undefined && (
                             <div className={`header-credits-pill ${user.ai_credits_remaining <= 5 ? 'low' : ''}`} title="Available AI Credits">
                                 ⚡{user.ai_credits_remaining}

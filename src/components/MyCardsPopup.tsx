@@ -343,7 +343,12 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search bank (e.g., HDFC Bank)"
                           className="with-icon"
                           value={bankSearch}
-                          onChange={(e) => { setBankSearch(e.target.value); setShowBankDropdown(true); setShowCardDropdown(false); }}
+                          onChange={(e) => { 
+                            setBankSearch(e.target.value); 
+                            setBankName(""); // Clear selected bank name when typing custom
+                            setShowBankDropdown(true); 
+                            setShowCardDropdown(false); 
+                          }}
                           onClick={() => { setShowBankDropdown(!showBankDropdown); setShowCardDropdown(false); }}
                         />
                         {showBankDropdown && (
@@ -360,14 +365,21 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                                 </div>
                               </div>
                             )}
-                            {mergedBanks.filter(b => b.toLowerCase().includes(bankSearch.toLowerCase())).map((bank, i) => (
-                              <div key={i} className="card-option" onClick={() => { setBankName(bank); setBankSearch(bank); setShowBankDropdown(false); }}>
-                                <div className="card-row">
-                                  <img src={cardList.find((c: any) => c.bankName === bank)?.bankImage} className="bank-logo" />
-                                  <div className="card-title">{bank}</div>
+                            {mergedBanks.filter(b => b.toLowerCase().includes(bankSearch.toLowerCase())).map((bank, i) => {
+                              const bankImg = cardList.find((c: any) => c.bankName === bank)?.bankImage;
+                              return (
+                                <div key={i} className="card-option" onClick={() => { setBankName(bank); setBankSearch(bank); setShowBankDropdown(false); }}>
+                                  <div className="card-row">
+                                    {bankImg ? (
+                                      <img src={bankImg} className="bank-logo" alt="" />
+                                    ) : (
+                                      <div className="bank-logo-fallback">{bank.charAt(0)}</div>
+                                    )}
+                                    <div className="card-title">{bank}</div>
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         )}
                       </div>
@@ -382,7 +394,12 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search card (e.g., Regalia Credit Card)"
                           className="with-icon"
                           value={cardSearch}
-                          onChange={(e) => { setCardSearch(e.target.value); setShowCardDropdown(true); setShowBankDropdown(false); }}
+                          onChange={(e) => { 
+                            setCardSearch(e.target.value); 
+                            setCardName(""); // Clear selected card name when typing custom
+                            setShowCardDropdown(true); 
+                            setShowBankDropdown(false); 
+                          }}
                           onClick={() => { setShowCardDropdown(!showCardDropdown); setShowBankDropdown(false); }}
                         />
                         {showCardDropdown && (
@@ -392,7 +409,7 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                               <span className="dropdown-close" onClick={() => setShowCardDropdown(false)}>×</span>
                             </div>
                             {cardSearch && (
-                              <div className="card-option manual-add" onClick={() => setShowCardDropdown(false)}>
+                              <div className="card-option manual-add" onClick={() => { setCardName(cardSearch); setShowCardDropdown(false); }}>
                                 <div className="card-row">
                                   <span className="add-icon">➕</span>
                                   <div className="card-title">Add "{cardSearch}"</div>
@@ -406,12 +423,16 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                                 setBankName(card.bankName); setBankSearch(card.bankName); setShowCardDropdown(false);
                               }}>
                                 <div className="card-row">
-                                  <img src={card.bankImage} className="bank-logo" />
+                                  {card.bankImage ? (
+                                    <img src={card.bankImage} className="bank-logo" alt="" />
+                                  ) : (
+                                    <div className="bank-logo-fallback">{card.bankName.charAt(0)}</div>
+                                  )}
                                   <div className="card-text">
                                     <div className="card-title">{card.cardName}</div>
                                     <div className="card-sub">{card.cardType} • {card.network}</div>
                                   </div>
-                                  <img src={card.networkImage} className="network-logo" />
+                                  <img src={card.networkImage} className="network-logo" alt="" />
                                 </div>
                               </div>
                             ))}
