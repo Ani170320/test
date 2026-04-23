@@ -136,7 +136,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
                     <div className="login-wrapper">
                         {uid && user?.ai_credits_remaining !== undefined && (
-                            <div className="micro-credits-badge" title="Available AI Credits">
+                            <div className="header-credits-pill" title="Available AI Credits">
                                 ⚡{user.ai_credits_remaining}
                             </div>
                         )}
@@ -173,7 +173,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
                     <div className="login-wrapper">
                         {uid && user?.ai_credits_remaining !== undefined && (
-                            <div className="micro-credits-badge" style={{top: '-4px', right: '-4px', fontSize: '8px'}}>
+                            <div className="header-credits-pill" style={{top: '-4px', right: '-4px', fontSize: '8px'}}>
                                 ⚡{user.ai_credits_remaining}
                             </div>
                         )}

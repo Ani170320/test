@@ -3347,7 +3347,7 @@
 /* 🏛️ MODERN GLASSMORPHIC VOUCHER HERO 🏛️ */
 .new-voucher-banner-wrapper {
   background: #ffffff;
-  padding: 40px 20px 20px;
+  padding: 85px 20px 20px;
   position: relative;
   overflow: hidden;
   font-family: 'Outfit', sans-serif;
@@ -3805,9 +3805,23 @@
 @media (max-width: 768px) {
   .banner-hero-heading { font-size: 2.2rem; }
   .banner-cta-group { flex-direction: column; gap: 16px; }
-  .voucher-stack-visual { width: 280px; height: 350px; transform: scale(0.9); }
-  .new-stats-row { flex-direction: column; gap: 30px; text-align: center; }
+  .voucher-stack-visual { width: 280px; height: 350px; transform: scale(0.85); }
+  .new-stats-row { flex-direction: column; gap: 30px; text-align: center; margin-top: 30px; }
   .new-stat-divider { display: none; }
-  .new-voucher-banner-wrapper { padding-top: 20px; }
+  .new-voucher-banner-wrapper { padding: 160px 10px 40px 10px; min-height: auto; overflow: visible; }
+  
+  /* Category Arrows for Mobile */
+  .category-section-wrapper { padding: 20px 15px !important; }
+  .cat-arrow { width: 32px !important; height: 32px !important; font-size: 16px !important; }
+  .cat-arrow-prev { left: 0 !important; }
+  .cat-arrow-next { right: 0 !important; }
+}
+
+@media (max-width: 480px) {
+  .banner-hero-heading { font-size: 1.8rem; }
+  .new-voucher-banner-wrapper { padding: 150px 10px 30px 10px; }
+  .voucher-stack-visual { transform: scale(0.75) translateX(-10%); margin-top: -20px; }
+  .category-section-wrapper { padding: 15px 5px !important; }
+  .cat-arrow { display: flex !important; } /* Ensure they show up */
 }
 

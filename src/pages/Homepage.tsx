@@ -832,7 +832,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
         settings: {
           slidesToShow: 4,
           slidesToScroll: 2,
-          arrows: false,
+          arrows: true,
           dots: false,
         },
       },
@@ -841,7 +841,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
         settings: {
           slidesToShow: 3,
           slidesToScroll: 1,
-          arrows: false,
+          arrows: true,
           dots: false,
         },
       },

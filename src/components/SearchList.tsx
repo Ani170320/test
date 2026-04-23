@@ -10,7 +10,6 @@ import { FaArrowLeft } from 'react-icons/fa';
 
 
 interface Offer {
-
   sourceImageLink: string;
   offerId: string;
   offerImageLink: string;
@@ -77,7 +76,7 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
   
   const cardDetails = (offer: Offer) => {
     const isNetworkSearch = ['Visa', 'Mastercard', 'Rupay'].includes(searchTerm || '');
-    const isPaidUser = user?.is_paid === true || user?.is_paid === 'true' || user?.ai_credits_remaining > 0;
+    const isPaidUser = user?.is_paid === true || user?.is_paid === 'true' || (user?.ai_credits_remaining !== undefined && user.ai_credits_remaining > 0);
 
     // Requirement: Network offers (Visa/Mastercard/Rupay) are restricted to paid customers
     if (isNetworkSearch && !isPaidUser) {
@@ -143,4 +142,3 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
 };
 
 export default SearchList;
-
