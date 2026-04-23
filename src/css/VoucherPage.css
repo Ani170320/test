@@ -87,6 +87,12 @@
   max-width: 1200px;
 }
 
+@media (max-width: 1200px) {
+  .v-main-content {
+    padding: 12px 24px;
+  }
+}
+
 /* Wallet Card */
 .v-wallet-card {
   background: linear-gradient(135deg, #1D87C9 0%, #1e40af 100%);
@@ -159,6 +165,13 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   margin-bottom: 24px; /* Reduced from 40px */
+}
+
+@media (max-width: 1200px) {
+  .v-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
 }
 
 .stat-card {

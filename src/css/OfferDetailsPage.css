@@ -16,7 +16,7 @@
 }
 
 .card-details-container {
-    width: 100%;
+    width: 95%;
     max-width: 680px;
     background: #ffffff;
     border-radius: 16px;
@@ -41,7 +41,7 @@
 
 .back-header-sticky {
     position: absolute;
-    top: 20px; /* Positioned relative to detailed-page-wrapper padding */
+    top: 24px;
     left: 40px;
     display: flex;
     align-items: center;
@@ -50,6 +50,13 @@
     transition: all 0.2s ease;
     z-index: 100;
     animation: slideLeftIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+@media (max-width: 1100px) {
+    .back-header-sticky {
+        left: 20px;
+        top: 20px;
+    }
 }
 
 @keyframes slideLeftIn {

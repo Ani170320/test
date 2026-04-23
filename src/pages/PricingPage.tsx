@@ -222,6 +222,7 @@ const PricingPage: React.FC = () => {
             <button
               className="plan-btn"
               onClick={() => startPayment(plan.amount, plan.name, plan.numMonthly, plan.numYearly)}
+              
             >
               Choose Plan
             </button>

@@ -374,7 +374,19 @@
 
 /* RESPONSIVE */
 
-@media screen and (min-width: 1024px) and (max-width: 1280px) {
+@media screen and (max-width: 1200px) {
+    .header-ai-searchbar-wrapper {
+        width: 480px !important;
+    }
+    .right-section {
+        gap: 20px !important;
+    }
+    .nav-main-cluster {
+        gap: 16px !important;
+    }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1100px) {
     .header-ai-search-container {
         flex: 1;
         display: flex;
@@ -382,31 +394,32 @@
         z-index: 1001;
     }
     .header-ai-searchbar-wrapper {
-        width: 550px !important;
+        width: 420px !important;
     }
 }
 
-@media screen and (min-width: 735px) and (max-width: 1024px) {
+@media screen and (min-width: 769px) and (max-width: 1024px) {
     .header-ai-search-container {
         flex: 1;
         display: flex;
         justify-content: center;
     }
     .header-ai-searchbar-wrapper {
-        width: 400px !important;
+        width: 380px !important;
     }
 
 
     .right-section {
-        gap: 10px !important;
+        gap: 12px !important;
     }
 
     .header-section {
-        gap: 10px;
+        gap: 12px;
+        padding: 0 20px;
     }
 
     .get-app-img {
-        right: 160px !important;
+        right: 140px !important;
     }
 }
 
@@ -1035,7 +1048,7 @@
     border-radius: 50px; 
     padding: 4px 4px 4px 12px;
     height: 48px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
     /* Flicker stabilization */
     transform: translateZ(0);
@@ -1052,6 +1065,7 @@
     border-radius: 30px;
     padding: 3px;
     margin-right: 12px;
+    transition: background-color 0.3s ease;
 }
 
 .mode-toggle-pill {
@@ -1060,7 +1074,7 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease-out;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     color: #8fa0b5;
     display: flex;
     align-items: center;

@@ -12,11 +12,11 @@ const CartPage = () => {
       id: 1,
       brand: "Amazon",
       offer: "Flat 10% off on all orders",
-      price: 500,
-      originalPrice: 550,
-      savings: 50,
+      price: 900,
+      originalPrice: 1000,
+      savings: 100,
       qty: 1,
-      badges: ["HOT", "Most Popular"],
+      badges: ["HOT", "Best Seller"],
       logoLetter: "a"
     },
     {
@@ -26,20 +26,31 @@ const CartPage = () => {
       price: 400,
       originalPrice: 500,
       savings: 100,
-      qty: 2,
+      qty: 1,
       badges: ["TOP PICK"],
-      logoLetter: "m"
+      logoLetter: "z"
     },
     {
       id: 3,
       brand: "Myntra",
-      offer: "30% off on fashion",
-      price: 350,
-      originalPrice: 450,
-      savings: 100,
+      offer: "30% off on premium fashion",
+      price: 1400,
+      originalPrice: 2000,
+      savings: 600,
       qty: 1,
-      badges: ["NEW"],
-      logoLetter: "M"
+      badges: ["NEW", "Trending"],
+      logoLetter: "m"
+    },
+    {
+      id: 4,
+      brand: "Swiggy",
+      offer: "₹75 off on gourmet orders",
+      price: 225,
+      originalPrice: 300,
+      savings: 75,
+      qty: 1,
+      badges: ["EXCLUSIVE"],
+      logoLetter: "s"
     }
   ]);
 
@@ -134,7 +145,7 @@ const CartPage = () => {
 
           <div className="wallet-box-small">
             <div className="wallet-info-mini">
-              <p>HiSave Wallet Balance</p>
+              <p>HiSAVE Wallet Balance</p>
               <h4>₹1,240.00</h4>
             </div>
             <FaCreditCard color="#1D87C9" size={24} />

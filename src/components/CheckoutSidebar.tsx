@@ -85,7 +85,7 @@ const CheckoutSidebar: React.FC<CheckoutSidebarProps> = ({ isOpen, onClose, vouc
               {/* Wallet Integration */}
               <div className="wallet-use-box">
                 <div className="wallet-txt-info">
-                  <span>Use HiSave wallet</span>
+                  <span>Use HiSAVE wallet</span>
                   <strong>₹1,240 available</strong>
                 </div>
                 <div className="v-switch"></div>

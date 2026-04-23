@@ -167,6 +167,12 @@
 }
 
 /* Responsive Overrides */
+@media screen and (max-width: 1200px) {
+  .lap-mob-footer {
+    gap: 30px;
+  }
+}
+
 @media screen and (max-width: 1024px) {
   .lap-mob-footer {
     grid-template-columns: 1fr 1fr;

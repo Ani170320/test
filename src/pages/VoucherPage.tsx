@@ -71,10 +71,10 @@ const VoucherPage = () => {
     ];
 
     const stats = [
-        { label: "Total saved lifetime", value: "₹3,820" },
-        { label: "Vouchers used", value: "47" },
-        { label: "Saved this month", value: "₹480" },
-        { label: "Brands shopped", value: "12" },
+        { label: "Total saved lifetime", value: "₹0" },
+        { label: "Vouchers used", value: "0" },
+        { label: "Saved this month", value: "₹0" },
+        { label: "Brands shopped", value: "0" },
     ];
 
     return (
@@ -134,9 +134,9 @@ const VoucherPage = () => {
                 {/* Wallet Balance Card */}
                 <section className="v-wallet-card">
                   <div className="wallet-info">
-                    <h5>HiSave Wallet Balance</h5>
-                    <div className="wallet-balance">₹1,240.00</div>
-                    <div className="wallet-savings-tip">+₹240 added this week from voucher savings</div>
+                    <h5>HiSAVE Wallet Balance</h5>
+                    <div className="wallet-balance">₹0.00</div>
+                    <div className="wallet-savings-tip">Start saving with HiSAVE!</div>
                   </div>
                   <div className="wallet-actions">
                     <button className="v-btn btn-add">Add Money</button>
@@ -162,19 +162,19 @@ const VoucherPage = () => {
                   </div>
 
                   <div className="v-grid">
-                    {/* Mock Vouchers for Visual parity */}
+                    {/* Live Vouchers (Mock + Real) */}
                     <VoucherItem 
                       brand="Amazon" 
                       offer="Flat 10% off on all orders" 
                       code="AMZNK10" 
-                      logo="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+                      logo="https://cdn.worldvectorlogo.com/logos/amazon-icon.svg"
                       badge="Hot"
                       onDeal={() => {
-                        setSelectedVoucher({ brand: "Amazon", offer: "10% OFF", code: "AMZNK10" });
+                        setSelectedVoucher({ brand: "Amazon", offer: "10% OFF", code: "AMZNK10", savings: "100" });
                         setIsCheckoutOpen(true);
                       }}
                       onAddToCart={() => {
-                        addToCart();
+                        addToCart({ brand: "Amazon", code: "AMZNK10" });
                         toast.success("Amazon voucher added to cart!");
                       }}
                     />
@@ -182,47 +182,53 @@ const VoucherPage = () => {
                       brand="Zomato" 
                       offer="₹100 cashback on ₹299+" 
                       code="ZOM100" 
-                      logo="https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg"
+                      logo="https://cdn.worldvectorlogo.com/logos/zomato.svg"
                       badge="Top Pick"
                        onDeal={() => {
-                        setSelectedVoucher({ brand: "Zomato", offer: "₹100 cashback", code: "ZOM100" });
+                        setSelectedVoucher({ brand: "Zomato", offer: "₹100 cashback", code: "ZOM100", savings: "100" });
                         setIsCheckoutOpen(true);
                       }}
                       onAddToCart={() => {
-                        addToCart();
+                        addToCart({ brand: "Zomato", code: "ZOM100" });
                         toast.success("Zomato voucher added to cart!");
                       }}
                     />
                     <VoucherItem 
                       brand="Myntra" 
-                      offer="30% off on fashion" 
+                      offer="30% off on premium fashion" 
                       code="MYN30" 
-                      logo="https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png"
+                      logo="https://upload.wikimedia.org/wikipedia/commons/d/d5/Myntra_logo.png"
                       badge="New"
                        onDeal={() => {
-                        setSelectedVoucher({ brand: "Myntra", offer: "30% OFF", code: "MYN30" });
+                        setSelectedVoucher({ brand: "Myntra", offer: "30% OFF", code: "MYN30", savings: "450" });
                         setIsCheckoutOpen(true);
                       }}
                       onAddToCart={() => {
-                        addToCart();
+                        addToCart({ brand: "Myntra", code: "MYN30" });
                         toast.success("Myntra voucher added to cart!");
                       }}
                     />
                     <VoucherItem 
-                      brand="EaseMyTrip" 
-                      offer="₹500 off on flights" 
-                      code="EMT500" 
-                      logo="https://upload.wikimedia.org/wikipedia/commons/e/e8/EaseMyTrip_Logo.png"
-                      badge="Travel"
+                      brand="Swiggy" 
+                      offer="₹75 off on gourmet orders" 
+                      code="SWG75" 
+                      logo="https://cdn.worldvectorlogo.com/logos/swiggy-1.svg"
+                      badge="Food"
                        onDeal={() => {
-                        setSelectedVoucher({ brand: "EaseMyTrip", offer: "₹500 OFF", code: "EMT500" });
+                        setSelectedVoucher({ brand: "Swiggy", offer: "₹75 OFF", code: "SWG75", savings: "75" });
                         setIsCheckoutOpen(true);
                       }}
                       onAddToCart={() => {
-                        addToCart();
-                        toast.success("EaseMyTrip voucher added to cart!");
+                        addToCart({ brand: "Swiggy", code: "SWG75" });
+                        toast.success("Swiggy voucher added to cart!");
                       }}
                     />
+
+                    {voucherList.length === 0 && !isLoading && (
+                      <div className="empty-vouchers-hint" style={{ gridColumn: '1/-1', textAlign: 'center', padding: '40px', color: '#94a3b8' }}>
+                        No active vouchers found.
+                      </div>
+                    )}
 
                     {/* Render Real User Vouchers if any */}
                     {voucherList.map((v: any, i: number) => (
@@ -237,7 +243,7 @@ const VoucherPage = () => {
                           setIsCheckoutOpen(true);
                         }}
                         onAddToCart={() => {
-                          addToCart();
+                          addToCart(v);
                           toast.success(`${v.brand_name} voucher added to cart!`);
                         }}
                       />
@@ -254,9 +260,9 @@ const VoucherPage = () => {
                     <a href="#" className="btn-see-all">View all <FaChevronRight size={10} /></a>
                   </div>
                   <div className="v-savings-list">
-                    <SavingsItem brand="Amazon" code="AMZN10" date="Today, 2:14 PM" amount="120" />
-                    <SavingsItem brand="Zomato" code="ZOM100" date="Yesterday, 7:45 PM" amount="100" />
-                    <SavingsItem brand="Myntra" code="MYN30" date="Apr 18, 11:22 AM" amount="450" />
+                    <div className="empty-savings-hint" style={{ padding: '20px', color: '#94a3b8', fontSize: '14px' }}>
+                      No recent savings history found.
+                    </div>
                   </div>
                 </section>
               </>

@@ -188,7 +188,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            Stop searching for coupon codes. HiSave instantly finds and applies the best vouchers across 500+ brands so you never pay full price again.
+            Stop searching for coupon codes. HiSAVE instantly finds and applies the best vouchers across 500+ brands so you never pay full price again.
           </motion.p>
           
           <motion.div 
@@ -220,7 +220,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
             <div className="flow-steps-vessel">
               <div className={`flow-step ${activeStep >= 1 ? 'active-step' : ''}`}>
                 <div className="flow-icon">🛒</div>
-                <div className="flow-txt">Shop</div>
+                <div className="flow-txt">SHOP</div>
               </div>
               
               <div className={`flow-divider ${activeStep >= 2 ? 'active-arrow' : ''}`}>
@@ -239,7 +239,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
                   {activeStep === 3 && <div className="pulse-ring"></div>}
                   ✨
                 </div>
-                <div className="flow-txt">HiSAVE Finds Best Voucher</div>
+                <div className="flow-txt">HiSAVE FINDS BEST VOUCHER</div>
               </div>
               
               <div className={`flow-divider ${activeStep >= 4 ? 'active-arrow' : ''}`}>
@@ -257,7 +257,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
                 <div className={`flow-icon ${activeStep === 5 ? 'money-bag-active' : ''}`}>
                   💰
                 </div>
-                <div className="flow-txt">Savings Applied </div>
+                <div className="flow-txt">SAVINGS APPLIED </div>
               </div>
             </div>
 
@@ -295,7 +295,7 @@ const VoucherHeroSection = ({ onClaim }: { onClaim: () => void }) => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 3.0 }}
                 >
-                  <span className="p-label">After HiSave</span>
+                  <span className="p-label">After HiSAVE</span>
                   <span className="p-amt">
                     <AnimatedPrice from={1200} to={960} delay={3.5} />
                   </span>
@@ -1195,7 +1195,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
           <motion.div variants={itemVariants} className="category-section-wrapper mt-4">
 
             {categories.length > 0 ? (
-              <Slider ref={sliderRef} {...settings}>
+              <Slider key={`cat-slider-${categories.length}`} ref={sliderRef} {...settings}>
                 {categories.filter(item => item.name !== 'Exclusive').map((item, index) => (
                   <div key={index} className="flex-shrink-0">
                     <div className="flex flex-col items-center category-carousel">
@@ -1242,7 +1242,10 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                         </div>
                       </div>
                       <div className="flash-deals-container container pt-4">
-                        <Slider className="flash-slider" {...{
+                        <Slider 
+                          key={`flash-slider-${networkFlashDeals.length}-${isLoading}`}
+                          className="flash-slider" 
+                          {...{
                           infinite: true,
                           slidesToShow: 2,
                           slidesToScroll: 1,

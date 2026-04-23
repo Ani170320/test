@@ -5,14 +5,14 @@ import { useAuth } from './AuthContext';
 type CartContextType = {
   cartCount: number;
   getCount: () => void;
-  addToCart: () => void;
+  addToCart: (item: any) => Promise<void>;
   clearCartCount: () => void;
 };
 
 const CartContext = createContext<CartContextType>({
   cartCount: 0,
   getCount: () => {},
-  addToCart: () => {},
+  addToCart: async () => {},
   clearCartCount: () => {},
 });
 
@@ -38,8 +38,21 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const addToCart = () => {
-    setCartCount(prev => prev + 1);
+  const addToCart = async (item: any) => {
+    if (!uid) return;
+    try {
+      // Common payload structure for upsertCartItem
+      const payload = {
+        uid,
+        product_code: item.product_code || item.voucher_ref || item.code,
+        quantity: 1, // Defaulting to 1 for now
+      };
+      await HomeService.insertCart(payload);
+      // Refresh count from server to stay in sync
+      await getCount();
+    } catch (error) {
+      console.error('Error adding to cart:', error);
+    }
   };
 
   const clearCartCount = () => {

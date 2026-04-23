@@ -78,7 +78,8 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
   const isOutOfCredits = user && credits !== null && credits <= 0;
 
   useEffect(() => {
-    messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Use 'auto' for instant jump without vibrating/flickering during streaming
+    messageEndRef.current?.scrollIntoView({ behavior: "auto" });
   }, [messages, loading]);
 
   const prevMessagesLengthRef = useRef(messages.length);

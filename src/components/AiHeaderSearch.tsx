@@ -12,7 +12,8 @@ interface AiHeaderSearchProps {
 }
 
 const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
-  const [input, setInput] = useState("");
+  const [aiInput, setAiInput] = useState("");
+  const [offerInput, setOfferInput] = useState("");
   const [searchType, setSearchType] = useState<"ai" | "offer">("ai");
   const { sendMessage } = useAi();
   const { user, setUser, uid } = useAuth();
@@ -24,26 +25,37 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
 
   // Sync with global search for Offers mode
   useEffect(() => {
-    if (searchType === "offer" && input.trim()) {
-      setSearchTerm(input);
-    } else if (searchType === "offer" && !input.trim()) {
-      setSearchTerm("");
-      setShowSearchResults(false);
-    }
-  }, [input, searchType, setSearchTerm, setShowSearchResults]);
+    // Small delay to ensure toggle animation finishes before triggering layout shifts
+    const timer = setTimeout(() => {
+      if (searchType === "offer") {
+        setSearchTerm(offerInput);
+        if (!offerInput.trim()) {
+          setShowSearchResults(false);
+        }
+      } else {
+        setSearchTerm("");
+        setShowSearchResults(false);
+      }
+    }, 100); 
 
-  // Sync internal input from global search term (for 'Back' button sync)
+    return () => clearTimeout(timer);
+  }, [offerInput, searchType, setSearchTerm, setShowSearchResults]);
+
+  // Sync internal offer input from global search term (for 'Back' button sync)
   useEffect(() => {
-    if (searchType === "offer" && searchTerm !== input) {
-      setInput(searchTerm);
+    if (searchType === "offer" && searchTerm !== offerInput) {
+      setOfferInput(searchTerm);
     }
   }, [searchTerm, searchType]);
 
+  const currentInput = searchType === "ai" ? aiInput : offerInput;
+  const setInput = (val: string) => searchType === "ai" ? setAiInput(val) : setOfferInput(val);
+
   const handleSend = async () => {
-    if (!input.trim()) return;
+    if (!currentInput.trim()) return;
 
     if (searchType === "offer") {
-      setSearchTerm(input);
+      setSearchTerm(offerInput);
       setShowSearchResults(true);
       if (location.pathname !== "/") {
         navigate("/");
@@ -82,8 +94,8 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
       setUser(updatedUser);
 
       // 4. Send message and navigate
-      sendMessage(input);
-      setInput("");
+      sendMessage(currentInput);
+      setAiInput("");
       
       if (location.pathname !== "/hisave-ai") {
         navigate("/hisave-ai", { state: { autoOpenChat: true } });
@@ -91,8 +103,8 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
     } catch (error) {
       console.error("Error starting AI chat from header:", error);
       // Fallback
-      sendMessage(input);
-      setInput("");
+      sendMessage(currentInput);
+      setAiInput("");
       if (location.pathname !== "/hisave-ai") {
         navigate("/hisave-ai", { state: { autoOpenChat: true } });
       }
@@ -128,12 +140,12 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
           type="text"
           className="header-ai-input"
           placeholder={searchType === "ai" ? "Ask AI anything..." : "Search for offers, brands..."}
-          value={input}
+          value={currentInput}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
         />
         <button 
-          className={`header-ai-send-btn ${input.trim() ? "glow-active" : ""} ${searchType === "ai" ? "ai-mode" : "offer-mode"}`} 
+          className={`header-ai-send-btn ${currentInput.trim() ? "glow-active" : ""} ${searchType === "ai" ? "ai-mode" : "offer-mode"}`} 
           onClick={handleSend}
           title={searchType === "ai" ? "Ask AI" : "Search Offers"}
         >

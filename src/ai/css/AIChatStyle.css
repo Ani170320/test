@@ -44,6 +44,8 @@ body {
   flex-direction: column;
   overflow: hidden;
   background: transparent;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .ai-mobile-header {
@@ -63,6 +65,7 @@ body {
   ) !important;
   backdrop-filter: blur(24px) saturate(200%); /* Enhanced vibrancy */
   z-index: 100;
+  transform: translateZ(0);
 }
 
 
@@ -1523,6 +1526,26 @@ body {
 
 .v2-pulse {
   animation: ctaPulse 3s infinite ease-in-out;
+}
+
+@media (max-width: 1200px) {
+  .ai-hero-mission-title {
+    font-size: 15px !important;
+    white-space: normal !important;
+  }
+  
+  .ai-wallet-action-btn {
+    width: 110px !important;
+    height: 85px !important;
+  }
+  
+  .wallet-pocket-front {
+    height: 40px !important;
+  }
+  
+  .wallet-peeking-card {
+    height: 60px !important;
+  }
 }
 
 @media (max-width: 768px) {

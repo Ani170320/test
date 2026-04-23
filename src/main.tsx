@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.tsx'
 import 'bootstrap/dist/css/bootstrap.min.css'; 
 import 'react-datepicker/dist/react-datepicker.css';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 // Auto-reload the page when a new version is deployed and old chunks are missing
 window.addEventListener('error', (e) => {

@@ -31,8 +31,16 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!searchTerm) return;
-    fetchOffers();
+    if (!searchTerm || searchTerm.length < 3) {
+      setOffers([]);
+      return;
+    }
+    
+    const delayDebounceFn = setTimeout(() => {
+      fetchOffers();
+    }, 400); // 400ms debounce to prevent flicker
+
+    return () => clearTimeout(delayDebounceFn);
   }, [searchTerm]);
 
   const fetchOffers = async () => {
