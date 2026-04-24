@@ -196,7 +196,7 @@ Contact me with tips: ${form.contactMe || "Not answered"}
             <div className="fb-field">
               <label className="fb-label">4. Which cards do you actively use? <span className="fb-hint">(Select all that apply)</span></label>
               <CheckboxGroup
-                options={["Visa", "Mastercard", "RuPay"]}
+                options={["Visa", "Mastercard", "RuPay", "Amex"]}
                 selected={form.cards}
                 onChange={(v) => toggle("cards", v)}
               />
