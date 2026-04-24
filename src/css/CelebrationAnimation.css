@@ -1,0 +1,205 @@
+.celebration-container {
+  width: 100%;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 100px 40px;
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid #f1f5f9;
+}
+
+.celebration-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* --- 🎊 Confetti & Coins --- */
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.floating-coin {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: #fbbf24;
+  color: #92400e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(251, 191, 36, 0.4);
+  z-index: 2;
+  border: 2px solid #f59e0b;
+}
+
+/* --- 📝 Main Text --- */
+.celebration-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  z-index: 10;
+  position: relative;
+}
+
+.celebration-text {
+  flex: 1;
+}
+
+.celebration-title {
+  font-size: 48px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.celebration-subtitle {
+  font-size: 20px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+
+.highlight-visa { color: #1a1f71; font-weight: 800; }
+.highlight-mc { color: #eb001b; font-weight: 800; }
+.highlight-rupay { color: #ff6000; font-weight: 800; }
+
+.savings-ticker {
+  display: inline-flex;
+  flex-direction: column;
+  background: white;
+  padding: 16px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid #f1f5f9;
+}
+
+.ticker-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.ticker-value {
+  font-size: 32px;
+  font-weight: 900;
+  color: #22c55e;
+}
+
+/* --- 🎨 Visuals --- */
+.celebration-visuals {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.celebrators-row {
+  display: flex;
+  gap: 30px;
+}
+
+.celebrator-avatar {
+  position: relative;
+}
+
+.avatar-circle {
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border: 2px solid #f8fafc;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.happy-bubble {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f97316;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+}
+
+.happy-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #f97316;
+}
+
+.floating-networks {
+  display: flex;
+  gap: 20px;
+}
+
+.mini-card {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.mini-card.visa { background: #1a1f71; }
+.mini-card.mastercard { background: #eb001b; }
+.mini-card.rupay { background: #ff6000; }
+
+/* --- 📱 Responsive --- */
+@media (max-width: 968px) {
+  .celebration-main {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  .celebration-subtitle {
+    margin: 0 auto 32px;
+  }
+  .celebration-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .celebration-container {
+    padding: 60px 20px;
+  }
+  .celebrators-row {
+    gap: 15px;
+  }
+  .avatar-circle {
+    width: 60px;
+    height: 60px;
+  }
+}

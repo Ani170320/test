@@ -94,21 +94,25 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
             {/* ================= DESKTOP HEADER ================= */}
             <div className='lap-tab header-section'> 
-                <div className="nav-main-cluster">
-                    <div className="logo-section" onClick={goToHome} style={{ cursor: 'pointer' }}>
-                        <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" />
-                    </div>
-                    <button className="nav-link-btn" onClick={goToHome}>Home</button>
+                <div className="logo-section" onClick={goToHome} style={{ cursor: 'pointer' }}>
+                    <img src="/assets/hisave_logo.png" alt="HiSAVE" className="header-logo" />
                 </div>
 
-                <div className="right-section d-flex align-items-center">
-                    <div className="center-nav-links">
-                        <button className="nav-link-btn" onClick={onMyCardsClick}>My Cards</button>
-                        <button className="nav-link-btn" onClick={goToAi}>HISAVE AI</button>
-                        <button className="nav-link-btn" onClick={toggleProfile}>
-                            {uid ? (user?.user_name || 'Profile') : 'Profile'}
-                        </button>
-                    </div>
+                <div className="center-nav-links">
+                    <button className="nav-link-btn" onClick={goToHome}>HOME</button>
+                    <button className="nav-link-btn" onClick={onMyCardsClick}>MYCARDS</button>
+                    <button className="nav-link-btn" onClick={goToAi}>HISAVEAI</button>
+                </div>
+
+                <div className="profile-section-right">
+                    <button className="nav-link-btn" onClick={toggleProfile} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {uid ? (user?.user_name || 'Profile') : 'Profile'}
+                        {uid && (
+                            <span className="header-credits-mention">
+                                {user?.ai_credits_remaining ?? 0} Credits
+                            </span>
+                        )}
+                    </button>
                 </div>
             </div>
 
@@ -126,7 +130,14 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
                     <button className="nav-link-btn-mob" onClick={onMyCardsClick}>My Cards</button>
                     <button className="nav-link-btn-mob" onClick={goToAi}>HiSAVE AI</button>
-                    <button className="nav-link-btn-mob" onClick={toggleProfile}>Profile</button>
+                    <button className="nav-link-btn-mob" onClick={toggleProfile} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        Profile
+                        {uid && (
+                             <span className="header-credits-mention-mob">
+                                ({user?.ai_credits_remaining ?? 0})
+                             </span>
+                        )}
+                    </button>
                 </div>
             </div>
 

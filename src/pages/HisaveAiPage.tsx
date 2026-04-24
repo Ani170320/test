@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import { FaArrowLeft, FaTrashAlt, FaRedo, FaRegThumbsUp, FaRegThumbsDown } from "react-icons/fa";
+import { FaArrowLeft, FaTrashAlt, FaRedo, FaRegThumbsUp, FaRegThumbsDown, FaSearch } from "react-icons/fa";
 import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
@@ -278,31 +278,12 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   </div>
                 </div>
 
-                <div className="ai-header-icons">
-                  <span
-                    title="Clear Chat"
-                    className="ai-header-icon-colorful trash-icon-color"
-                    onClick={() => {
-                      clearChat();
-                      setShowChat(false);
-                    }}
-                  >
-                    <FaTrashAlt />
-                  </span>
-                  <span
-                    title="Refresh data"
-                    className="ai-header-icon-colorful refresh-icon-color"
-                    onClick={() => window.location.reload()}
-                  >
-                    <FaRedo />
-                  </span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="ai-chat-body">
+          
+          <div className="ai-chat-body">
 
 
           {isOutOfCredits && (
@@ -369,13 +350,13 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       onKeyDown={handleKeyDown}
                       disabled={!!isOutOfCredits}
                     />
-                    <button
-                      className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
-                      onClick={() => handleSend()}
-                      disabled={!input.trim() || loading || credits <= 0}
-                    >
-                      <span className="ai-sparkle-btn-icon">★</span>
-                    </button>
+                      <button
+                        className={`ai-chat-search-button ${input.trim() ? "glow-active" : ""}`}
+                        onClick={() => handleSend()}
+                        disabled={!input.trim() || loading || credits <= 0}
+                      >
+                        <FaSearch className="ai-search-btn-icon" />
+                      </button>
                   </div>
                 </div>
 
@@ -386,8 +367,11 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                     onClick={() => optionClick("Add Cards")}
                   >
                     <div className="wallet-peeking-card">
-                      <img src={cardIcon} alt="Add Card" className="wallet-card-mini-icon" />
-                      <span className="wallet-hover-text">Add Card</span>
+                      <img src={cardIcon} alt="Add Card" className="wallet-card-mini-icon" style={{ marginBottom: '4px' }} />
+                      <div className="wallet-hover-text">
+                        <span className="wallet-hover-main">ADD card</span>
+                        <span className="wallet-hover-sub">PERSONALIZED OFFERS</span>
+                      </div>
                     </div>
                     <div className="wallet-pocket-front">
                       <span className="wallet-plus-small">+</span>
@@ -400,8 +384,11 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                     onClick={() => onShowMyCards && onShowMyCards("cards")}
                   >
                     <div className="wallet-peeking-card saved-peeking">
-                      <img src={cardsIcon} alt="Saved Cards" className="wallet-card-mini-icon" />
-                      <span className="wallet-hover-text">Saved Cards</span>
+                      <img src={cardsIcon} alt="Saved Cards" className="wallet-card-mini-icon" style={{ marginBottom: '4px' }} />
+                      <div className="wallet-hover-text">
+                        <span className="wallet-hover-main">SAVED cards</span>
+                        <span className="wallet-hover-sub">REDEEM SAVINGS</span>
+                      </div>
                     </div>
                     <div className="wallet-pocket-front saved-pocket">
                       <div className="cards-stack-mini-icon">
@@ -565,7 +552,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       onClick={() => handleSend()}
                       disabled={!input.trim() || loading || credits <= 0}
                     >
-                      <span className="ai-sparkle-btn-icon">★</span>
+                      <FaSearch className="ai-search-btn-icon" />
                     </button>
                   </div>
                 </div>

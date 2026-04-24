@@ -539,7 +539,7 @@ body {
 
 .ai-wallet-action-btn {
   width: 125px; /* Reduced from 140px */
-  height: 98px;  /* Reduced from 110px */
+  height: 110px;  /* Increased to accommodate lift */
   background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
   border: 1px solid #334155;
   border-radius: 14px;
@@ -596,9 +596,21 @@ body {
 }
 
 .ai-wallet-action-btn:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-5px) scale(1.02);
   background: #ffffff !important;
   border-color: #f97316;
+}
+
+/* Invisible area to prevent flickering when button lifts up */
+.ai-wallet-action-btn::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: transparent;
+  z-index: -1;
 }
 
 .ai-wallet-action-btn:hover .wallet-combined-text,
@@ -614,19 +626,40 @@ body {
 
 
 .wallet-hover-text {
-  font-size: 11px;
-  font-weight: 800;
-  color: #1e293b;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
   opacity: 0;
   transform: translateY(4px);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-top: 2px;
+  margin-top: -2px;
+}
+
+.wallet-hover-main {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.1;
+}
+
+.wallet-hover-sub {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #f97316;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-top: 1px;
 }
 
 .ai-wallet-action-btn:hover .wallet-hover-text {
   opacity: 1;
   transform: translateY(0);
+}
+
+.ai-wallet-action-btn:hover .wallet-peeking-card {
+  transform: translateY(-28px);
 }
 
 .wallet-combined-text {
@@ -1368,10 +1401,14 @@ body {
 }
 
 .ai-chat-search-button.glow-active {
-  background: #334155;
-  color: #f1f5f9;
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  background: #f97316;
+  color: white;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
   transform: translateY(-50%) scale(1.05);
+}
+
+.ai-chat-search-button svg {
+  font-size: 18px;
 }
 
 @keyframes aiSparklePulse {

@@ -107,7 +107,7 @@ Card Type: ${form.cardType.join(", ") || "Not answered"}
 EXPERIENCE FEEDBACK
 Used offers recently: ${form.usedOffers || "Not answered"}
 Delight level: ${form.delight || "Not answered"}
-Top categories: ${form.categories.filter(c => c !== "Other").join(", ")}${form.categories.includes("Other") && form.otherCategoryText ? `, Other: ${form.otherCategoryText}` : form.categories.includes("Other") ? ", Other" : ""} ${!form.categories.length ? "Not answered" : ""}`;
+Top categories: ${form.categories.filter(c => c !== "Other").join(", ")}${form.categories.includes("Other") && form.otherCategoryText ? ', Other: ' + form.otherCategoryText : form.categories.includes("Other") ? ", Other" : ""} ${!form.categories.length ? "Not answered" : ""}
 Best network: ${form.bestNetwork || "Not answered"}
 
 UPCOMING PRODUCT – GIFT VOUCHERS
@@ -123,8 +123,14 @@ Contact me with tips: ${form.contactMe || "Not answered"}
 
     const subject = encodeURIComponent("HiSAVE Customer Delight & Feedback Form");
     const bodyEncoded = encodeURIComponent(body);
-    window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${subject}&body=${bodyEncoded}`;
-    setSubmitted(true);
+    
+    // Use window.open with _blank to reliably trigger the mail client
+    window.open(`mailto:${FEEDBACK_EMAIL}?subject=${subject}&body=${bodyEncoded}`, "_blank");
+    
+    // Delay the success screen slightly to ensure the mailto action completes
+    setTimeout(() => {
+      setSubmitted(true);
+    }, 300);
   };
 
   if (submitted) {
@@ -177,7 +183,7 @@ Contact me with tips: ${form.contactMe || "Not answered"}
             </div>
 
             <div className="fb-field">
-              <label className="fb-label">3. Email ID <span className="fb-optional">(Optional)</span></label>
+              <label className="fb-label">3. Email ID <span className="fb-optional"></span></label>
               <input className="fb-input" type="email" placeholder="your@email.com"
                 value={form.email} onChange={(e) => set("email", e.target.value)} />
             </div>

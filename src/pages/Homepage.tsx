@@ -6,6 +6,7 @@ import HomeService from '../services/HomeService';
 import { useAuth } from '../context/AuthContext';
 import Slider from 'react-slick';
 import '../css/HomePage.css';
+import CelebrationAnimation from '../components/CelebrationAnimation';
 
 import OfferList from '../components/OfferList';
 import SearchList from '../components/SearchList'
@@ -155,7 +156,7 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
 
           <h1 className="banner-hero-heading-new">
             Every card has <br />
-            an offer. <span className="dot-sep">•</span> <span className="text-red">We find</span> <br />
+            an offer. <span className="dot-sep"></span> <span className="text-red">We find</span> <br />
             <span className="text-green">yours.</span>
           </h1>
 
@@ -177,6 +178,18 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
             <button className="btn-ask-ai" onClick={onAiClick}>
               Ask HiSave AI →
             </button>
+
+            <motion.div 
+              className="free-offer-badge"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1, duration: 0.6 }}
+              style={{ marginLeft: '16px', marginTop: 0 }}
+            >
+              <div className="badge-glow"></div>
+              <span className="badge-icon">⚡</span>
+              <span className="badge-text">Start free with 3 AI searches.</span>
+            </motion.div>
 
           </motion.div>
 
@@ -202,9 +215,12 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
               animate={{ y: -60, x: -40, rotate: -2 }}
               transition={{ duration: 1, delay: 0.8, type: 'spring' }}
             >
-              <div className="card-network-name">ICICI DEBIT</div>
+              <div className="card-network-name">Your bank</div>
               <div className="card-chip"></div>
-              <div className="card-bottom-network">MASTERCARD</div>
+              <div className="card-bottom-row">
+                <div className="card-type-tag">CREDIT</div>
+                <div className="card-bottom-network">MASTERCARD</div>
+              </div>
             </motion.div>
 
             {/* Orange Card */}
@@ -214,9 +230,12 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
               animate={{ y: 20, x: 0, rotate: 2 }}
               transition={{ duration: 1, delay: 1, type: 'spring' }}
             >
-              <div className="card-network-name">HDFC CREDIT</div>
+              <div className="card-network-name">HDFC BANK</div>
               <div className="card-chip"></div>
-              <div className="card-bottom-network">RUPAY</div>
+              <div className="card-bottom-row">
+                <div className="card-type-tag">DEBIT</div>
+                <div className="card-bottom-network">RUPAY</div>
+              </div>
             </motion.div>
 
             {/* Green Card */}
@@ -226,9 +245,12 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
               animate={{ y: 100, x: -20, rotate: -1 }}
               transition={{ duration: 1, delay: 1.2, type: 'spring' }}
             >
-              <div className="card-network-name">YES BANK DEBIT</div>
+              <div className="card-network-name">YES BANK</div>
               <div className="card-chip"></div>
-              <div className="card-bottom-network">VISA</div>
+              <div className="card-bottom-row">
+                <div className="card-type-tag">CREDIT</div>
+                <div className="card-bottom-network">VISA</div>
+              </div>
             </motion.div>
           </div>
         </motion.div>
@@ -1072,6 +1094,7 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
           )}
         </motion.div>
       )}
+      <CelebrationAnimation />
     </div>
   );
 };

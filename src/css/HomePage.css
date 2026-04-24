@@ -3514,8 +3514,13 @@
   letter-spacing: -0.03em;
 }
 
-.banner-hero-heading-new .text-red { color: #ef4444; }
-.banner-hero-heading-new .text-green { color: #22c55e; }
+.banner-hero-heading-new .text-red,
+.banner-hero-heading-new .text-green { 
+  background: linear-gradient(135deg, #f97316 0%, #000000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 .dot-sep { color: #cbd5e1; margin: 0 4px; }
 
 .banner-hero-subtext-new {
@@ -3533,6 +3538,60 @@
   gap: 16px;
   margin-top: 32px;
   margin-bottom: 48px;
+}
+
+/* --- ⚡ Free Offer Badge --- */
+.free-offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1.5px solid rgba(249, 115, 22, 0.25);
+  padding: 10px 20px;
+  border-radius: 100px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+.badge-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: badge-shimmer 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badge-shimmer {
+  0% { left: -100%; }
+  30% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.badge-icon {
+  font-size: 18px;
+  filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.4));
+  animation: pulse-icon 2s infinite ease-in-out;
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.badge-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f97316;
+  letter-spacing: 0.01em;
 }
 
 .btn-ask-ai {
@@ -3633,12 +3692,19 @@
   opacity: 0.9;
 }
 
-.card-number {
-  font-size: 20px;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   margin-top: auto;
-  margin-bottom: 8px;
+  width: 100%;
+}
+
+.card-type-tag {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
 }
 
 .card-bottom-network {
@@ -3646,7 +3712,6 @@
   font-weight: 900;
   letter-spacing: 0.1em;
   text-align: right;
-  margin-top: auto;
   opacity: 0.9;
 }
 
