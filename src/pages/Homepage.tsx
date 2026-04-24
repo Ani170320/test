@@ -965,8 +965,8 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
               </div>
               <div className="step-card">
                 <span className="step-number">03</span>
-                <h3 className="step-title">Save, always</h3>
-                <p className="step-desc">Copy the code, shop, save. We remember your wins and keep getting smarter.</p>
+                <h3 className="step-title">Save every time</h3>
+                <p className="step-desc">Redeem offers and maximize savings on every purchase.</p>
               </div>
             </div>
           </motion.div>

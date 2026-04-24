@@ -35,6 +35,7 @@ const AboutUs = lazy(() => import("./pages/AboutUs"));
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
 const AddCardPage = lazy(() => import("./pages/AddCardPage"));
 const CartPage = lazy(() => import('./pages/CartPage'));
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
 
 
 const RouteLoader = () => (
@@ -141,6 +142,7 @@ const Layout = () => {
             <Route path="/payment-status" element={<PaymentStatus />} />
             <Route path="/add-card" element={<AddCardPage />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/feedback" element={<FeedbackPage />} />
 
             <Route path="/udyog-plus" element={<Navigate to="/" replace />} />
           </Routes>

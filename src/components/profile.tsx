@@ -159,7 +159,6 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
                             </div>
                             <div className="user-text-details">
                                 <h2>{formData.user_name || 'User'}</h2>
-                                <p>{user?.email || 'user@hisave.com'} • Member since 2023</p>
                             </div>
                         </div>
                         <button className="close-profile-btn" onClick={onClose}>

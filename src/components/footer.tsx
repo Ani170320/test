@@ -84,6 +84,7 @@ const Footer = () => {
                     <Link to="/about-us" className="footer-link">About us</Link>
                     <Link to="/privacy-policy" className="footer-link">Privacy policy</Link>
                     <Link to="/refund-policy" className="footer-link">Refund policy</Link>
+                    <Link to="/feedback" className="footer-link footer-link-highlight">Share Feedback ✨</Link>
                 </div>
 
                 <div className="footer-legal">
