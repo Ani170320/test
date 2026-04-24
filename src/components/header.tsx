@@ -102,6 +102,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
                     <button className="nav-link-btn" onClick={goToHome}>HOME</button>
                     <button className="nav-link-btn" onClick={onMyCardsClick}>MYCARDS</button>
                     <button className="nav-link-btn" onClick={goToAi}>HISAVEAI</button>
+                    <button className="nav-link-btn" onClick={() => navigate('/pricing')}>MY PLANS</button>
                 </div>
 
                 <div className="profile-section-right">
@@ -130,6 +131,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, onProfileClick, onMyCards
 
                     <button className="nav-link-btn-mob" onClick={onMyCardsClick}>My Cards</button>
                     <button className="nav-link-btn-mob" onClick={goToAi}>HiSAVE AI</button>
+                    <button className="nav-link-btn-mob" onClick={() => navigate('/pricing')}>My Plans</button>
                     <button className="nav-link-btn-mob" onClick={toggleProfile} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         Profile
                         {uid && (

@@ -1021,8 +1021,11 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                           </div>
                           <ul className="plan-features-v2">
                             <li><span className="check">✔</span> Browse all live offers</li>
-                            <li><span className="check">✔</span> </li>
-                            <li><span className="check">✔</span> 3 AI credits per month</li>
+                          <li><span className="check">✔</span> 3 AI credits</li>
+                          <li><span className="check">✔</span> Try HiSAVE AI – find best card offers instantly</li>
+                          <li><span className="check">✔</span> Upgrade anytime for instant savings</li>
+                          
+                          
                           </ul>
                           <button className="plan-btn-v2 btn-white" onClick={() => navigate('/hisave-ai')}>Start free</button>
                         </div>
