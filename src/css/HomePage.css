@@ -3647,6 +3647,7 @@
   align-items: center;
   position: relative;
   height: 100%;
+  margin-top: 60px; /* Move cards down to align better with text */
 }
 
 .card-stack-container {
@@ -3707,12 +3708,14 @@
   opacity: 0.9;
 }
 
-.card-bottom-network {
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-align: right;
-  opacity: 0.9;
+.stack-network-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .card-holder {
@@ -4696,15 +4699,19 @@
   }
   
   .banner-visual-content-new {
-    margin-top: 40px;
+    margin-top: 100px;
     width: 100%;
     display: flex;
     justify-content: center;
     transform: none !important;
+    height: 400px;
   }
 
-  .banner-card-stack-new {
-    transform: scale(0.85); /* Slightly smaller cards on mobile */
+  .card-stack-container {
+    transform: scale(0.65);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
   }
 }
 

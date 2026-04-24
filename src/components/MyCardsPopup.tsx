@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import "../css/MyCards.css";
 import { useUserCards } from "../context/UserCardContext";
 import { useAuth } from "../context/AuthContext";
-import { FaTrash } from "react-icons/fa";
+import { FaTrash, FaHome } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import { toast } from 'react-toastify';
 
 
@@ -26,6 +27,7 @@ const ConfirmToast = ({ onConfirm, onCancel, message }: { onConfirm: () => void,
 );
 
 const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
+  const navigate = useNavigate();
 
   const { uid } = useAuth();
   const { cards, banks, cardList, fetchCards, addCard, deleteCard } = useUserCards();
@@ -51,7 +53,16 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
       if (initialTab) {
         setActiveTab(initialTab);
       }
+      // Lock background scroll
+      document.body.style.overflow = "hidden";
+    } else {
+      // Restore background scroll
+      document.body.style.overflow = "unset";
     }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [isOpen, initialTab]);
 
   useEffect(() => {
@@ -168,6 +179,22 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
                   </div>
                 </div>
               )}
+
+              <div className="modal-home-bar left">
+                <button 
+                  className="mycards-home-btn-mention" 
+                  onClick={() => { onClose(); navigate("/"); window.scrollTo(0, 0); }}
+                  title="Return to Home"
+                >
+                  <FaHome /> <span>HOME</span>
+                </button>
+
+                {activeTab === "add" && (
+                  <div className="home-bar-info">
+                    <span className="home-bar-heading">Find great offers tailored to your payment options</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* TABS */}
@@ -217,7 +244,6 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
                           {/* DELETE BUTTON - Top Corner */}
                           <button
                             className="card-delete-anchor"
-                            title="Delete Card"
                             onClick={() => {
                               toast.dismiss(); // Clear any existing toasts before showing new confirm
                               const toastId = toast(
@@ -303,11 +329,6 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
 
               {activeTab === "add" && (
                 <div className="add-card-section">
-                  <div className="add-card-info-header">
-                    <h3>Find great offers tailored to your payment options</h3>
-                    <p>Add your bank or card name—even if it's not listed! 🏢 💳</p>
-                  </div>
-
                   <div className="add-card-form">
                     <div className="form-group">
                       <label>Card Type</label>
@@ -340,7 +361,10 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
                     </div>
 
                     <div className="form-group">
-                      <label>Bank Name</label>
+                      <div className="label-row">
+                        <label>Bank Name</label>
+                        <span className="label-tip">Add your bank even if it's not listed 🏦</span>
+                      </div>
                       <div className="card-search-container has-input-icon">
                         <span className="search-input-icon">🏦</span>
                         <input
@@ -391,7 +415,10 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
                     </div>
 
                     <div className="form-group">
-                      <label>Card Name</label>
+                      <div className="label-row">
+                        <label>Card Name</label>
+                        <span className="label-tip">Add your bank even if it's not listed 💳</span>
+                      </div>
                       <div className="card-search-container has-input-icon">
                         <span className="search-input-icon">💳</span>
                         <input

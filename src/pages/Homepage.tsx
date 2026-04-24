@@ -212,14 +212,14 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
             <motion.div
               className="stack-card card-blue"
               initial={{ y: 0, x: 0, rotate: 0 }}
-              animate={{ y: -60, x: -40, rotate: -2 }}
+              animate={{ y: -80, x: -70, rotate: -5 }}
               transition={{ duration: 1, delay: 0.8, type: 'spring' }}
             >
               <div className="card-network-name">Your bank</div>
               <div className="card-chip"></div>
               <div className="card-bottom-row">
                 <div className="card-type-tag">CREDIT</div>
-                <div className="card-bottom-network">MASTERCARD</div>
+                <img src="https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/mastercard.jpg" className="stack-network-logo" alt="Mastercard" />
               </div>
             </motion.div>
 
@@ -227,14 +227,14 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
             <motion.div
               className="stack-card card-orange"
               initial={{ y: 0, x: 0, rotate: 0 }}
-              animate={{ y: 20, x: 0, rotate: 2 }}
+              animate={{ y: 0, x: 0, rotate: 2 }}
               transition={{ duration: 1, delay: 1, type: 'spring' }}
             >
               <div className="card-network-name">HDFC BANK</div>
               <div className="card-chip"></div>
               <div className="card-bottom-row">
                 <div className="card-type-tag">DEBIT</div>
-                <div className="card-bottom-network">RUPAY</div>
+                <img src="https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/rupay.jpg" className="stack-network-logo" alt="RuPay" />
               </div>
             </motion.div>
 
@@ -242,14 +242,14 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
             <motion.div
               className="stack-card card-green"
               initial={{ y: 0, x: 0, rotate: 0 }}
-              animate={{ y: 100, x: -20, rotate: -1 }}
+              animate={{ y: 80, x: 70, rotate: 5 }}
               transition={{ duration: 1, delay: 1.2, type: 'spring' }}
             >
               <div className="card-network-name">YES BANK</div>
               <div className="card-chip"></div>
               <div className="card-bottom-row">
                 <div className="card-type-tag">CREDIT</div>
-                <div className="card-bottom-network">VISA</div>
+                <img src="https://hisaveb2cimages.s3.ap-south-1.amazonaws.com/ref/visa.jpg" className="stack-network-logo" alt="Visa" />
               </div>
             </motion.div>
           </div>

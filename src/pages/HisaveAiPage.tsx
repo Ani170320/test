@@ -91,8 +91,14 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
     } else if (messages.length > prevMessagesLengthRef.current) {
       setShowChat(true);
     }
+    
+    // AUTO-RESET: If chat is open but all messages are cleared, go back to AI landing
+    if (showChat && messages.length === 0 && !loading) {
+      setShowChat(false);
+    }
+
     prevMessagesLengthRef.current = messages.length;
-  }, [messages.length, location.state]);
+  }, [messages.length, location.state, showChat, loading]);
 
 
 
@@ -236,13 +242,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
         <div className="ai-mobile-header">
           <div className="ai-header-left-group">
             <div className="ai-nav-back-logo">
-              <button className="ai-back-button" onClick={() => {
-                if (showChat) {
-                  setShowChat(false);
-                } else {
-                  navigate(-1);
-                }
-              }}>
+              <button className="ai-back-button" onClick={() => navigate("/")}>
                 <FaArrowLeft />
               </button>
 
@@ -256,6 +256,12 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                   <span className="brand-ai">AI</span>
                 </span>
               </div>
+
+              {showChat && (
+                <button className="ai-chat-home-nav-btn" onClick={() => setShowChat(false)}>
+                  HOME
+                </button>
+              )}
             </div>
           </div>
 
