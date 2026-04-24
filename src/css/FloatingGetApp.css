@@ -12,27 +12,27 @@
     align-items: center;
     gap: 8px; /* Tighter gap */
     background: #ffffff;
-    border: 1.5px solid #1D87C9;
+    border: 1.5px solid #f97316;
     padding: 6px 14px; /* Smaller padding */
     border-radius: 50px;
-    color: #1D87C9;
+    color: #f97316;
     font-weight: 700;
     font-size: 12px; /* Smaller font */
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(29, 135, 201, 0.1);
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.1);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
 .floating-get-app-btn:hover {
-    background: #1D87C9;
+    background: #f97316;
     color: #ffffff;
     transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 15px 40px rgba(29, 135, 201, 0.25);
+    box-shadow: 0 15px 40px rgba(249, 115, 22, 0.25);
 }
 
 .floating-get-app-btn.active {
-    background: #1D87C9;
+    background: #f97316;
     color: #ffffff;
     transform: scale(0.95);
 }
@@ -117,3 +117,6 @@
         left: 0;
     }
 }
+
+
+

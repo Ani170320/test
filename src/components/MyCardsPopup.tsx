@@ -11,6 +11,7 @@ import { toast } from 'react-toastify';
 
 interface Props {
   isOpen: boolean;
+  initialTab?: "cards" | "add";
   onClose: () => void;
 }
 
@@ -24,7 +25,7 @@ const ConfirmToast = ({ onConfirm, onCancel, message }: { onConfirm: () => void,
   </div>
 );
 
-const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
+const MyCardsPopup: React.FC<Props> = ({ isOpen, initialTab, onClose }) => {
 
   const { uid } = useAuth();
   const { cards, banks, cardList, fetchCards, addCard, deleteCard } = useUserCards();
@@ -47,8 +48,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (isOpen) {
       fetchCards();
+      if (initialTab) {
+        setActiveTab(initialTab);
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, initialTab]);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -152,11 +156,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           .map(c => c.bankImage)
                           .filter(img => img && img.trim() !== "" && !img.includes('default'))
                       )).slice(0, 10);
-                      
+
                       if (uniqueLogos.length === 0) return null;
 
                       const displayLogos = [...uniqueLogos, ...uniqueLogos, ...uniqueLogos];
-                      
+
                       return displayLogos.map((img, i) => (
                         <img key={i} src={img} alt="Bank" className="bank-belt-logo" />
                       ));
@@ -344,11 +348,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search bank (e.g., HDFC Bank)"
                           className="with-icon"
                           value={bankSearch}
-                          onChange={(e) => { 
-                            setBankSearch(e.target.value); 
+                          onChange={(e) => {
+                            setBankSearch(e.target.value);
                             setBankName(""); // Clear selected bank name when typing custom
-                            setShowBankDropdown(true); 
-                            setShowCardDropdown(false); 
+                            setShowBankDropdown(true);
+                            setShowCardDropdown(false);
                           }}
                           onClick={() => { setShowBankDropdown(!showBankDropdown); setShowCardDropdown(false); }}
                         />
@@ -395,11 +399,11 @@ const MyCardsPopup: React.FC<Props> = ({ isOpen, onClose }) => {
                           placeholder="Search card (e.g., Regalia Credit Card)"
                           className="with-icon"
                           value={cardSearch}
-                          onChange={(e) => { 
-                            setCardSearch(e.target.value); 
+                          onChange={(e) => {
+                            setCardSearch(e.target.value);
                             setCardName(""); // Clear selected card name when typing custom
-                            setShowCardDropdown(true); 
-                            setShowBankDropdown(false); 
+                            setShowCardDropdown(true);
+                            setShowBankDropdown(false);
                           }}
                           onClick={() => { setShowCardDropdown(!showCardDropdown); setShowBankDropdown(false); }}
                         />

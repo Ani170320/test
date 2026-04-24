@@ -148,7 +148,7 @@ const CartPage = () => {
               <p>HiSAVE Wallet Balance</p>
               <h4>₹1,240.00</h4>
             </div>
-            <FaCreditCard color="#1D87C9" size={24} />
+            <FaCreditCard color="#f97316" size={24} />
           </div>
 
           <div className="promo-vessel">
@@ -170,3 +170,5 @@ const CartPage = () => {
 };
 
 export default CartPage;
+
+

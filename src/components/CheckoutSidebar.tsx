@@ -120,3 +120,5 @@ const CheckoutSidebar: React.FC<CheckoutSidebarProps> = ({ isOpen, onClose, vouc
 };
 
 export default CheckoutSidebar;
+
+

@@ -16,7 +16,7 @@
 }
 
 .card-details-container {
-    width: 95%;
+    width: 95%; 
     max-width: 680px;
     background: #ffffff;
     border-radius: 16px;
@@ -90,9 +90,9 @@
 }
 
 .back-header-sticky:hover .back-button-circle {
-    background: #1D87C9;
+    background: #f97316;
     color: #ffffff;
-    border-color: #1D87C9;
+    border-color: #f97316;
 }
 
 .image-container {
@@ -216,7 +216,7 @@
 }
 
 .voucher-item-card:hover {
-    border-color: #1D87C9;
+    border-color: #f97316;
     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
@@ -258,23 +258,23 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: #1D87C9;
+    background: #f97316;
     color: #ffffff;
     height: 52px;
     border-radius: 12px;
     font-weight: 600;
     font-size: 16px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 12px rgba(0, 74, 127, 0.2);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
     cursor: pointer;
     text-decoration: none;
     margin-top: 8px;
 }
 
 .redeem-offer-btn:hover {
-    background: #003a66;
+    background: #f97316;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 74, 127, 0.3);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3);
 }
 
 .redeem-offer-btn:active {
@@ -348,7 +348,7 @@
 .step-number {
     width: 26px;
     height: 26px;
-    background: #e0f2fe;
+    background: #ffedd5;
     color: #0369a1;
     border-radius: 50%;
     display: flex;
@@ -366,7 +366,7 @@
 }
 
 .step-link {
-    color: #1D87C9;
+    color: #f97316;
     text-decoration: underline;
 }
 
@@ -482,3 +482,6 @@
 
 
   
+
+
+

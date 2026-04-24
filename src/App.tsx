@@ -49,7 +49,7 @@ const RouteLoader = () => (
       width: '40px', 
       height: '40px', 
       border: '4px solid #f3f3f3', 
-      borderTop: '4px solid #1D87C9', 
+      borderTop: '4px solid #f97316', 
       borderRadius: '50%',
       animation: 'spin 1s linear infinite'
     }} />
@@ -62,6 +62,7 @@ const Layout = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showMyCardsPopup, setShowMyCardsPopup] = useState(false);
+  const [myCardsInitialTab, setMyCardsInitialTab] = useState<"cards" | "add">("cards");
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const { uid } = useAuth();
   const location = useLocation();
@@ -95,7 +96,10 @@ const Layout = () => {
         <Header
           onLoginClick={() => setShowLogin(true)}
           onProfileClick={() => setShowProfile(true)}
-          onMyCardsClick={() => protectedAction(() => setShowMyCardsPopup(true))}
+          onMyCardsClick={() => protectedAction(() => {
+            setMyCardsInitialTab("cards");
+            setShowMyCardsPopup(true);
+          })}
           onAiClick={() => protectedAction(() => navigate("/hisave-ai"))}
           onCartClick={() => protectedAction(() => navigate("/cart"))}
         />
@@ -121,7 +125,10 @@ const Layout = () => {
               path="/hisave-ai/*"
               element={
                 <HisaveAiPage
-                  onShowMyCards={() => protectedAction(() => setShowMyCardsPopup(true))}
+                  onShowMyCards={(tab?: "cards" | "add") => protectedAction(() => {
+                    setMyCardsInitialTab(tab || "cards");
+                    setShowMyCardsPopup(true);
+                  })}
                   onPromptAuth={() => setShowLoginPrompt(true)}
                 />
               }
@@ -144,6 +151,7 @@ const Layout = () => {
       {!hideLayout && <Footer />}
         <MyCardsPopup
         isOpen={showMyCardsPopup}
+        initialTab={myCardsInitialTab}
         onClose={() => setShowMyCardsPopup(false)}
       />
 
@@ -187,3 +195,5 @@ const App = () => {
 };
 
 export default App;
+
+

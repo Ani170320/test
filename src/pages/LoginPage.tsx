@@ -209,7 +209,7 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
             )}
             {isLoading && (
                 <div className="loading-overlay">
-                    <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
+                    <Oval visible={true} height="80" width="80" color="#f97316" ariaLabel="oval-loading" wrapperStyle={{}} wrapperClass="" />
                 </div>
             )}
         </div>
@@ -217,3 +217,5 @@ const LoginPopup: React.FC<LoginPopupProps> = ({ onClose }) => {
 };
 
 export default LoginPopup;
+
+

@@ -1,6 +1,6 @@
 /* VoucherPage Modern Dashboard Styles */
 :root {
-  --v-primary: #1D87C9;
+  --v-primary: #f97316;
   --v-bg: #f8fafc;
   --v-sidebar: #ffffff;
   --v-text-main: #0f172a;
@@ -95,14 +95,14 @@
 
 /* Wallet Card */
 .v-wallet-card {
-  background: linear-gradient(135deg, #1D87C9 0%, #1e40af 100%);
+  background: linear-gradient(135deg, #f97316 0%, #f97316 100%);
   border-radius: 24px;
   padding: 32px;
   color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 20px 40px rgba(29, 135, 201, 0.15);
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
   margin-bottom: 20px; /* Reduced from 24px */
 }
 
@@ -266,7 +266,7 @@
 
 .v-badge.top {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #f97316;
 }
 
 .v-badge.new {
@@ -318,7 +318,7 @@
 }
 
 .btn-deal:hover {
-  background: #156da3;
+  background: #f97316;
 }
 
 .btn-add-cart {
@@ -423,3 +423,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+

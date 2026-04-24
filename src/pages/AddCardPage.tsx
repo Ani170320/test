@@ -116,7 +116,7 @@ const AddCardPage: React.FC = () => {
             ) : (
               <div className="ac-card-grid">
                 {cards.map((card: any, index: number) => (
-                  <div key={index} className="ac-card-item" style={{ background: index % 2 === 0 ? 'linear-gradient(135deg, #1e3a8a, #1D87C9)' : 'linear-gradient(135deg, #0f172a, #334155)' }}>
+                  <div key={index} className="ac-card-item" style={{ background: index % 2 === 0 ? 'linear-gradient(135deg, #1e3a8a, #f97316)' : 'linear-gradient(135deg, #0f172a, #334155)' }}>
                     <div className="ac-card-content">
                       <div className="ac-card-top">
                         <span className="ac-card-bank">{card.bankName}</span>
@@ -265,3 +265,5 @@ const AddCardPage: React.FC = () => {
 };
 
 export default AddCardPage;
+
+

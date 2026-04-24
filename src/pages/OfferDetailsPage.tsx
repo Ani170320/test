@@ -288,3 +288,5 @@ const OfferDetails: React.FC<OfferDetailsProps> = ({ onLoginClick }) => {
 };
 
 export default OfferDetails;
+
+

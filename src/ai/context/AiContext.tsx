@@ -53,7 +53,11 @@ export const AiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       withCredentials: false
     });
 
-    socketRef.current.on("chat response new line", (msg: string) => {
+    socketRef.current.on("chat response new line", (msg: any) => {
+      if (typeof msg !== 'string') {
+        console.warn("[AI SOCKET] Received non-string message:", msg);
+        return;
+      }
       if (responseStartTimeRef.current) {
         const duration = Date.now() - responseStartTimeRef.current;
         console.log(`[AI SOCKET] Time to first token: ${duration}ms`);
@@ -137,3 +141,5 @@ export const useAi = () => {
   if (!context) throw new Error("useAi must be used inside AiProvider");
   return context;
 };
+
+

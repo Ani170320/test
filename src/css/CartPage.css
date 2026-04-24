@@ -1,7 +1,7 @@
 /* CartPage Styles */
 :root {
   --cart-bg: #f5f8fa;
-  --cart-primary: #1D87C9;
+  --cart-primary: #f97316;
   --cart-text-dark: #0f172a;
   --cart-text-dim: #64748b;
   --cart-success: #16a34a;
@@ -145,7 +145,7 @@
 
 .badge-top {
   background: #eff6ff;
-  color: #3b82f6;
+  color: #f97316;
 }
 
 .badge-new {
@@ -262,7 +262,7 @@
 .total-vessel span {
   font-weight: 800;
   font-size: 16px;
-  color: #1e40af;
+  color: #f97316;
 }
 
 .total-vessel h3 {
@@ -378,3 +378,6 @@
     padding: 30px;
   }
 }
+
+
+

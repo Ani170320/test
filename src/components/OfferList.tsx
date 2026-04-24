@@ -97,3 +97,5 @@ const OfferList: React.FC<OfferListProps> = ({
 };
 
 export default OfferList;
+
+

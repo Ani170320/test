@@ -1,11 +1,11 @@
 :root {
-  --theme-chat-primary-color: #1D87C9;
-  --theme-chat-screen-bgcolor: #f8fafc;
-  --theme-chat-bgcolor: #ffffff;
-  --theme-chat-user-message-bgcolor: #1D87C9;
-  --theme-chat-system-message-bgcolor: #f8fafc;
+  --theme-chat-primary-color: #f97316;
+  --theme-chat-screen-bgcolor: #1a1a1a;
+  --theme-chat-bgcolor: #0f172a;
+  --theme-chat-user-message-bgcolor: #f97316;
+  --theme-chat-system-message-bgcolor: #1e293b;
   --theme-chat-user-message-color: #ffffff;
-  --theme-chat-system-message-color: #334155;
+  --theme-chat-system-message-color: #f1f5f9;
 }
 
 * {
@@ -16,3 +16,5 @@ body {
   margin: 0;
   padding: 0;
 }
+
+

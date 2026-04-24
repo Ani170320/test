@@ -168,7 +168,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                                 height="50"
                                 width="50"
                                 ariaLabel="color-ring-loading"
-                                colors={['#1D87C9', '#1D87C9', '#60a5fa', '#93c5fd', '#bfdbfe']}
+                                colors={['#f97316', '#f97316', '#60a5fa', '#93c5fd', '#bfdbfe']}
                             />
                         </div>
                     ) : filteredHistory.length === 0 ? (
@@ -198,3 +198,5 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
 };
 
 export default React.memo(PaymentHistoryModal);
+
+

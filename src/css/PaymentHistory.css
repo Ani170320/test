@@ -99,7 +99,7 @@
 
 .history-tab.active {
   background: #eff6ff;
-  color: #1D87C9;
+  color: #f97316;
 }
 
 .history-tab.active.tab-success {
@@ -146,7 +146,7 @@
 }
 
 .history-card.usage {
-  border-left: 4px solid #1D87C9;
+  border-left: 4px solid #f97316;
 }
 
 .history-row {
@@ -267,3 +267,6 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #cbd5e1;
 }
+
+
+

@@ -117,7 +117,7 @@ const VoucherPage = () => {
           <main className="v-main-content">
             {isLoading ? (
               <div className="loading-container" style={{ display: 'flex', justifyContent: 'center', padding: '100px' }}>
-                <Oval visible={true} height="60" width="60" color="#1D87C9" />
+                <Oval visible={true} height="60" width="60" color="#f97316" />
               </div>
             ) : (
               <>
@@ -314,3 +314,5 @@ const SavingsItem = ({ brand, code, date, amount }: any) => (
 );
 
 export default VoucherPage;
+
+

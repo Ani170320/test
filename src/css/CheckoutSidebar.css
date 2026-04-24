@@ -101,7 +101,7 @@
 
 /* Big Offer Card */
 .big-offer-card {
-  background: #f0f7ff;
+  background: #fff7ed;
   border: 1px solid #cbdffe;
   border-radius: 20px;
   padding: 32px 24px;
@@ -112,7 +112,7 @@
 .offer-val {
   font-size: 42px;
   font-weight: 900;
-  color: #1d4ed8;
+  color: #f97316;
   display: block;
   margin-bottom: 8px;
 }
@@ -148,7 +148,7 @@
   font-family: 'Courier New', Courier, monospace;
   font-size: 20px;
   font-weight: 900;
-  color: #1d4ed8;
+  color: #f97316;
   letter-spacing: 2px;
 }
 
@@ -272,7 +272,7 @@
   gap: 8px;
   cursor: pointer;
   z-index: 999;
-  box-shadow: -4px 4px 20px rgba(29, 135, 201, 0.1);
+  box-shadow: -4px 4px 20px rgba(249, 115, 22, 0.1);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -280,13 +280,13 @@
   right: 0;
   padding: 12px 20px;
   background: #eff6ff;
-  border-color: #1D87C9;
+  border-color: #f97316;
 }
 
 .cart-icon-wrapper {
   position: relative;
   font-size: 20px;
-  color: #1D87C9;
+  color: #f97316;
   display: flex;
   align-items: center;
 }
@@ -311,7 +311,7 @@
 .trigger-text {
   font-size: 14px;
   font-weight: 800;
-  color: #1D87C9;
+  color: #f97316;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(10px);
@@ -324,4 +324,7 @@
   transform: translateX(0);
   max-width: 100px;
 }
+
+
+
 

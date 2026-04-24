@@ -99,7 +99,7 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
       
       {isLoading ? (
         <div className="loading-overlay">
-            <Oval visible={true} height="80" width="80" color="#1D87C9" ariaLabel="oval-loading" />
+            <Oval visible={true} height="80" width="80" color="#f97316" ariaLabel="oval-loading" />
         </div> 
       ) : (    
         <div className="row g-4 mt-2">
@@ -142,3 +142,5 @@ const SearchList = ({ onBack }: { onBack: () => void }) => {
 };
 
 export default SearchList;
+
+

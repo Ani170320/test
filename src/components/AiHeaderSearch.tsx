@@ -4,7 +4,7 @@ import { useAi } from "../ai/context/AiContext";
 import { useAuth } from "../context/AuthContext";
 import { useSearch } from "../context/SearchContext";
 import HomeService from "../services/HomeService";
-import "../ai/css/AIChatStyle.css"; 
+import "../ai/css/AIChatStyle.css";
 import sendIcon from "../ai/assets/icons/send-icon.png";
 
 interface AiHeaderSearchProps {
@@ -13,55 +13,17 @@ interface AiHeaderSearchProps {
 
 const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
   const [aiInput, setAiInput] = useState("");
-  const [offerInput, setOfferInput] = useState("");
-  const [searchType, setSearchType] = useState<"ai" | "offer">("ai");
   const { sendMessage } = useAi();
   const { user, setUser, uid } = useAuth();
   const { searchTerm, setSearchTerm, setShowSearchResults } = useSearch();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const credits = user ? (user.ai_credits_remaining ?? 0) : null;
-
-  // Sync with global search for Offers mode
-  useEffect(() => {
-    // Small delay to ensure toggle animation finishes before triggering layout shifts
-    const timer = setTimeout(() => {
-      if (searchType === "offer") {
-        setSearchTerm(offerInput);
-        if (!offerInput.trim()) {
-          setShowSearchResults(false);
-        }
-      } else {
-        setSearchTerm("");
-        setShowSearchResults(false);
-      }
-    }, 100); 
-
-    return () => clearTimeout(timer);
-  }, [offerInput, searchType, setSearchTerm, setShowSearchResults]);
-
-  // Sync internal offer input from global search term (for 'Back' button sync)
-  useEffect(() => {
-    if (searchType === "offer" && searchTerm !== offerInput) {
-      setOfferInput(searchTerm);
-    }
-  }, [searchTerm, searchType]);
-
-  const currentInput = searchType === "ai" ? aiInput : offerInput;
-  const setInput = (val: string) => searchType === "ai" ? setAiInput(val) : setOfferInput(val);
+  const rawCredits = user ? (user.ai_credits_remaining ?? 0) : null;
+  const credits = typeof rawCredits === 'number' ? rawCredits : (rawCredits !== null ? Number(rawCredits) : null);
 
   const handleSend = async () => {
-    if (!currentInput.trim()) return;
-
-    if (searchType === "offer") {
-      setSearchTerm(offerInput);
-      setShowSearchResults(true);
-      if (location.pathname !== "/") {
-        navigate("/");
-      }
-      return;
-    }
+    if (!aiInput.trim()) return;
 
     // 1. Check if user is logged in
     if (!uid) {
@@ -80,7 +42,7 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
       // 3. Optional: Decrement credits (Logic duplicated from HisaveAiPage for consistency)
       const updatedRemaining = (credits ?? 0) - 1;
       const updatedUsed = (user?.ai_credits_used ?? 0) + 1;
-      
+
       const updatedUser = {
         ...user,
         ai_credits_remaining: updatedRemaining,
@@ -90,20 +52,27 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
         modified_date: new Date().toISOString(),
       };
 
-      await HomeService.updateUser(updatedUser);
-      setUser(updatedUser);
-
-      // 4. Send message and navigate
-      sendMessage(currentInput);
+      // 4. Send message and navigate IMMEDIATELY
+      sendMessage(aiInput);
       setAiInput("");
-      
+
       if (location.pathname !== "/hisave-ai") {
         navigate("/hisave-ai", { state: { autoOpenChat: true } });
       }
+
+      // Update backend in the background to avoid blocking navigation
+      HomeService.updateUser(updatedUser)
+        .then(res => {
+          setUser(updatedUser);
+        })
+        .catch(err => {
+          console.error("Error updating credits in background:", err);
+        });
+
     } catch (error) {
       console.error("Error starting AI chat from header:", error);
       // Fallback
-      sendMessage(currentInput);
+      sendMessage(aiInput);
       setAiInput("");
       if (location.pathname !== "/hisave-ai") {
         navigate("/hisave-ai", { state: { autoOpenChat: true } });
@@ -121,42 +90,24 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
   return (
     <div className="header-ai-search-container">
       <div className="header-ai-searchbar-wrapper">
-        <div className="header-search-mode-toggle-internal">
-          <div 
-            className={`mode-toggle-pill ${searchType === "offer" ? "active" : ""}`}
-            onClick={() => setSearchType("offer")}
-          >
-            Offers
-          </div>
-          <div 
-            className={`mode-toggle-pill ${searchType === "ai" ? "active" : ""}`}
-            onClick={() => setSearchType("ai")}
-          >
-            ✨ AI
-          </div>
+        <div className="header-search-label-standalone">
+          ✨ HiSAVE AI
         </div>
 
         <input
           type="text"
           className="header-ai-input"
-          placeholder={searchType === "ai" ? "Ask AI anything..." : "Search for offers, brands..."}
-          value={currentInput}
-          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask AI anything..."
+          value={aiInput}
+          onChange={(e) => setAiInput(e.target.value)}
           onKeyDown={handleKeyDown}
         />
         <button 
-          className={`header-ai-send-btn ${currentInput.trim() ? "glow-active" : ""} ${searchType === "ai" ? "ai-mode" : "offer-mode"}`} 
+          className={`header-ai-send-btn ${aiInput.trim() ? "glow-active" : ""} ai-mode`} 
           onClick={handleSend}
-          title={searchType === "ai" ? "Ask AI" : "Search Offers"}
+          title="Ask AI"
         >
-          {searchType === "ai" ? (
-            <span className="star-icon">✨</span>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="search-svg">
-              <circle cx="11" cy="11" r="7" stroke="white" strokeWidth="2.5"/>
-              <path d="M16 16L20 20" stroke="white" strokeWidth="2.5" strokeLinecap="round"/>
-            </svg>
-          )}
+          <span className="star-icon">✨</span>
         </button>
       </div>
     </div>
@@ -166,3 +117,5 @@ const AiHeaderSearch: React.FC<AiHeaderSearchProps> = ({ onPromptAuth }) => {
 
 
 export default AiHeaderSearch;
+
+

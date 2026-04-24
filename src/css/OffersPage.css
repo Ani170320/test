@@ -1,0 +1,164 @@
+.catalog-page {
+  padding-top: 100px;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.catalog-header {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.catalog-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.header-text-group h1 {
+  font-size: 56px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.header-text-group p {
+  font-size: 16px;
+  color: #64748b;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.catalog-search-wrapper {
+  position: relative;
+  width: 320px;
+}
+
+.catalog-search-wrapper input {
+  width: 100%;
+  padding: 16px 20px 16px 48px;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 14px;
+  font-size: 14px;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.catalog-search-wrapper input:focus {
+  outline: none;
+  border-color: #f97316;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+}
+
+.search-icon-catalog {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.catalog-filters {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-pill {
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1.5px solid #f1f5f9;
+  background: white;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.filter-pill.active {
+  background: #ff5f00;
+  color: white;
+  border-color: #ff5f00;
+  box-shadow: 0 4px 12px rgba(255, 95, 0, 0.2);
+}
+
+.category-row {
+  margin-top: 8px;
+}
+
+.filter-icon-box {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.catalog-grid-container {
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 40px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 100px 0;
+}
+
+.empty-catalog {
+  text-align: center;
+  padding: 100px 0;
+}
+
+.empty-catalog h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.empty-catalog p {
+  color: #64748b;
+}
+
+/* Reusing existing grid styles from HomePage.css */
+@media (max-width: 1024px) {
+  .catalog-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .catalog-search-wrapper {
+    width: 100%;
+  }
+}
+
+
+
