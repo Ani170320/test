@@ -370,7 +370,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       <img src={cardIcon} alt="Add Card" className="wallet-card-mini-icon" style={{ marginBottom: '4px' }} />
                       <div className="wallet-hover-text">
                         <span className="wallet-hover-main">ADD card</span>
-                        <span className="wallet-hover-sub">PERSONALIZED OFFERS</span>
+                        
                       </div>
                     </div>
                     <div className="wallet-pocket-front">
@@ -387,7 +387,7 @@ const HisaveAiPage: React.FC<HisaveAiPageProps> = ({ onShowMyCards, onPromptAuth
                       <img src={cardsIcon} alt="Saved Cards" className="wallet-card-mini-icon" style={{ marginBottom: '4px' }} />
                       <div className="wallet-hover-text">
                         <span className="wallet-hover-main">SAVED cards</span>
-                        <span className="wallet-hover-sub">REDEEM SAVINGS</span>
+                       
                       </div>
                     </div>
                     <div className="wallet-pocket-front saved-pocket">

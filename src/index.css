@@ -1,0 +1,48 @@
+/* --- 🌐 Global Responsiveness Utilities --- */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ensure all containers don't overflow */
+.container, [class*="wrapper"], [class*="grid"], [class*="content"] {
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Global font size reductions for mobile readability */
+  h1 { font-size: 1.8rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  h3 { font-size: 1.25rem !important; }
+  p { font-size: 0.95rem !important; }
+  
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem !important; }
+  .mobile-hide {
+    display: none !important;
+  }
+}

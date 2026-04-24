@@ -335,24 +335,39 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .fb-layout {
-    padding: 100px 20px 60px;
+    padding: 80px 16px 40px;
   }
-
+  
+  .back-header {
+    gap: 12px;
+  }
+  
   .fb-page-title {
-    font-size: 18px;
+    font-size: 16px;
   }
-
-  .fb-section {
-    padding: 20px;
+  
+  .fb-checkbox-group {
+    gap: 8px;
   }
-
-  .fb-intro-card {
-    padding: 20px;
+  
+  .fb-checkbox-label {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .fb-submit-btn {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 14px;
   }
 
   .fb-hero-question {
-    font-size: 18px;
+    font-size: 16px;
+  }
+
+  .fb-intro-text {
+    font-size: 13px;
   }
 }

@@ -4643,5 +4643,70 @@
   }
 }
 
+/* --- 📱 Homepage Responsiveness --- */
+@media (max-width: 1024px) {
+  .banner-content-grid {
+    gap: 40px;
+  }
+  .banner-hero-heading-new {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .new-voucher-banner-wrapper {
+    padding: 100px 20px 60px;
+  }
+  
+  .banner-content-grid {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 0;
+  }
+  
+  .banner-live-offers-tag {
+    margin: 0 auto 24px;
+  }
+  
+  .banner-hero-heading-new {
+    font-size: 38px !important;
+    margin-bottom: 20px;
+  }
+  
+  .banner-hero-subtext-new {
+    margin: 0 auto 32px;
+    font-size: 16px;
+  }
+  
+  .banner-cta-group-new {
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .free-offer-badge {
+    margin-left: 0 !important;
+  }
+  
+  .banner-features-strip {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .banner-visual-content-new {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transform: none !important;
+  }
+
+  .banner-card-stack-new {
+    transform: scale(0.85); /* Slightly smaller cards on mobile */
+  }
+}
+
 
 

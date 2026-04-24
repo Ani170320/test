@@ -1109,18 +1109,69 @@
 }
 
 /* 🚀 MOBILE FIXES 🚀 */
-@media (max-width: 600px) {
-  .add-card-info-header h3 {
-    font-size: 16px;
+@media (max-width: 768px) {
+  .mycards-modal,
+  .addcard-modal {
+    width: 95%;
+    padding: 24px 20px;
+    border-radius: 20px;
+    max-height: 92vh;
   }
-  .add-card-info-header p {
+  
+  .cards-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .saved-cards-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .mycards-header h2 {
+    font-size: 20px;
+  }
+  
+  .mycards-tabs .tab,
+  .addcard-tabs .tab {
+    padding: 8px 16px;
     font-size: 13px;
   }
+  
   .network-row {
-    gap: 8px;
+    gap: 10px;
   }
+  
   .network img {
-    max-width: 40px;
+    max-width: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .mycards-modal,
+  .addcard-modal {
+    padding: 20px 16px;
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .mycards-close-btn {
+    top: 16px;
+    right: 16px;
+  }
+  
+  .card-top span:first-child {
+    font-size: 14px;
+  }
+  
+  .show-offer {
+    font-size: 11px;
   }
 }
 

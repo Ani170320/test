@@ -301,44 +301,44 @@
 }
 
 
+@media (max-width: 1024px) {
+  .pricing-grid {
+    gap: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   .pricing-container {
+    height: auto;
+    overflow: visible;
     padding: 60px 16px 80px;
-  }
-
-  .pricing-title {
-    font-size: 32px;
-  }
-
-  .pricing-header h2 {
-    font-size: 22px;
-    padding: 0 10px;
-  }
-
-  .card-logos {
-    gap: 24px;
-    flex-wrap: wrap;
   }
 
   .pricing-grid {
     flex-direction: column;
     align-items: center;
-    gap: 40px;
+    gap: 32px;
   }
 
   .pricing-card {
     width: 100%;
-    min-height: auto;
-    padding: 32px 20px;
+    max-width: 400px;
   }
 
   .best-plan {
     transform: none;
-    box-shadow: 0 10px 30px rgba(37,99,235,0.15);
   }
+}
 
-  .best-plan:hover {
-    transform: translateY(-5px);
+@media (max-width: 480px) {
+  .pricing-title {
+    font-size: 24px;
+  }
+  .pricing-header h2 {
+    font-size: 16px;
+  }
+  .card-logos img {
+    height: 24px;
   }
 }
 
