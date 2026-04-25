@@ -15,7 +15,11 @@ const PricingPage: React.FC = () => {
   console.log("uid", uid);
 
   const startPayment = async (amount: number, planName: string, numMonthly: number, numYearly: number) => {
+
     try {
+      localStorage.removeItem("payment_reference");
+      localStorage.removeItem("last_plan_name");
+      localStorage.removeItem("last_plan_amount");
       if (!uid) {
         toast.error("❌ Please login to proceed.");
         return;
@@ -55,7 +59,7 @@ const PricingPage: React.FC = () => {
         customer_name: freshUser?.name || freshUser?.user_name || user?.name || "",
         reference_id: reference_id,
         uid: uid,
-        redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}`
+        redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}&t=${Date.now()}`
       };
 
       const data = await HomeService.createDecentroPaymentLink(body);

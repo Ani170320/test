@@ -72,6 +72,10 @@ const Footer = () => {
                 <div className="mt-4">
                     <h3 className="footer-headtext">Contact US</h3>
                     <p className="footer-text contact-number">+91-95999 99898 </p>
+                    <div className="trust-line mt-3">
+                        <p className="footer-text mb-1">Any distress? Any bad experience?</p>
+                        <p className="footer-text">Write to us here: <a href="mailto:sandeep@mo-save.com" className="trust-email">sandeep@mo-save.com</a></p>
+                    </div>
                 </div>
             </div>
 

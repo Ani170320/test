@@ -1,28 +1,29 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { 
-  FaCheckCircle, 
-  FaTimesCircle, 
-  FaExclamationCircle, 
-  FaSpinner, 
-  FaRegCalendarAlt, 
-  FaReceipt, 
-  FaArrowLeft 
+import {
+  FaCheckCircle,
+  FaTimesCircle,
+  FaExclamationCircle,
+  FaSpinner,
+  FaRegCalendarAlt,
+  FaReceipt,
+  FaArrowLeft
 } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import HomeService from "../services/HomeService";
 import "../css/PaymentStatus.css";
 
+
 const PaymentStatus: React.FC = () => {
   const navigate = useNavigate();
   const { uid, setUser } = useAuth();
-  
+
   const [planName] = useState(localStorage.getItem("last_plan_name") || "Premium Subscription");
   const [planAmount] = useState(localStorage.getItem("last_plan_amount") || "0");
   const query = new URLSearchParams(useLocation().search);
   const urlReferenceId = query.get("reference_id");
-  const [txnReference] = useState(urlReferenceId || localStorage.getItem("payment_reference") || "---");
-  
+  const [txnReference] = useState(urlReferenceId || "---");
+
   const [status, setStatus] = useState("Processing Payment...");
   const [statusType, setStatusType] = useState<"pending" | "success" | "error" | "warning">("pending");
 
@@ -31,7 +32,7 @@ const PaymentStatus: React.FC = () => {
 
     let isMounted = true;
     let count = 0;
-    const MAX_RETRIES = 20; 
+    const MAX_RETRIES = 20;
 
     const pollStatus = async () => {
       try {
@@ -43,7 +44,7 @@ const PaymentStatus: React.FC = () => {
           if (isMounted) {
             setStatus("Success! Welcome to HiSAVE Premium 🎉");
             setStatusType("success");
-            
+
             if (uid) {
               await HomeService.getUser({ uid })
                 .then(u => { if (u && isMounted) setUser(u); })
@@ -67,7 +68,7 @@ const PaymentStatus: React.FC = () => {
       } catch (error) {
         console.error("Polling error:", error);
       }
-      
+
       count++;
       if (count >= MAX_RETRIES) {
         if (isMounted) {
@@ -76,7 +77,7 @@ const PaymentStatus: React.FC = () => {
         }
         return true; // Stop
       }
-      
+
       return false; // Continue
     };
 
@@ -115,9 +116,9 @@ const PaymentStatus: React.FC = () => {
     return `status-card-container ${statusType}`;
   };
 
-  const today = new Date().toLocaleDateString("en-IN", { 
-    year: 'numeric', 
-    month: 'long', 
+  const today = new Date().toLocaleDateString("en-IN", {
+    year: 'numeric',
+    month: 'long',
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit'
@@ -126,13 +127,13 @@ const PaymentStatus: React.FC = () => {
   return (
     <div className={`status-page-wrapper ${statusType}`}>
       <div className="status-glass-background"></div>
-      
+
       <div className="status-content">
         <div className="status-brand">
-          <img 
-            src="/assets/hisave_logo.png" 
-            alt="HiSAVE" 
-            className="status-nav-logo" 
+          <img
+            src="/assets/hisave_logo.png"
+            alt="HiSAVE"
+            className="status-nav-logo"
             onClick={() => navigate("/")}
           />
         </div>
@@ -144,11 +145,11 @@ const PaymentStatus: React.FC = () => {
             </div>
             <h1 className="status-main-title">{status}</h1>
             <p className="status-sub-message">
-              {statusType === "pending" 
-                ? "We're verifying your transaction. Please do not refresh." 
-                : statusType === "success" 
-                ? "Your subscription is now active. You can start using premium features immediately."
-                : "Something went wrong. If amount was deducted, it will be refunded or please contact support."}
+              {statusType === "pending"
+                ? "We're verifying your transaction. Please do not refresh."
+                : statusType === "success"
+                  ? "Your subscription is now active. You can start using premium features immediately."
+                  : "Something went wrong. If amount was deducted, it will be refunded or please contact support."}
             </p>
           </div>
 
@@ -186,19 +187,19 @@ const PaymentStatus: React.FC = () => {
                 </div>
               </div>
             </div>
-                     </div>
+          </div>
 
           <div className="status-actions">
-            <button 
-              className="primary-action-btn" 
+            <button
+              className="primary-action-btn"
               onClick={() => navigate("/")}
             >
               Go to Dashboard
             </button>
-            
+
             {statusType !== "success" && (
-              <button 
-                className="secondary-action-btn" 
+              <button
+                className="secondary-action-btn"
                 onClick={() => navigate("/pricing")}
               >
                 <FaArrowLeft /> Try Again

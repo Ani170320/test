@@ -17,8 +17,6 @@ import PageTitleSetter from './components/PageTitle';
 import { UserCardProvider } from "./context/UserCardContext";
 import MyCardsPopup from "./components/MyCardsPopup";
 import LoginPromptModal from "./components/LoginPromptModal";
-import FloatingGetApp from './components/FloatingGetApp';
-
 
 // Lazy Loaded Pages
 const Home = lazy(() => import('./pages/Homepage'));
@@ -151,7 +149,7 @@ const Layout = () => {
 
 
       {!hideLayout && <Footer />}
-        <MyCardsPopup
+      <MyCardsPopup
         isOpen={showMyCardsPopup}
         initialTab={myCardsInitialTab}
         onClose={() => setShowMyCardsPopup(false)}
@@ -167,8 +165,6 @@ const Layout = () => {
         {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
         {showProfile && <EditProfileModal onClose={() => setShowProfile(false)} />}
       </Suspense>
-
-      {!hideLayout && <FloatingGetApp />}
     </>
 
   );

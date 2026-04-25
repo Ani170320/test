@@ -186,7 +186,7 @@ const VoucherHeroSection = ({ onClaim, onAiClick }: { onClaim: () => void, onAiC
               transition={{ delay: 1, duration: 0.6 }}
               style={{ marginLeft: '16px', marginTop: 0 }}
             >
-              <div className="badge-glow"></div>
+
               <span className="badge-icon">⚡</span>
               <span className="badge-text">Start free with 3 AI searches.</span>
             </motion.div>
@@ -1017,7 +1017,6 @@ const Home: React.FC<HomeProps> = ({ onShowMyCards, onAiClick, onPromptAuth }) =
                           <div className="plan-price-v2">
                             <span className="currency">₹</span>
                             <span className="amount">0</span>
-                            <span className="period">/ forever</span>
                           </div>
                           <ul className="plan-features-v2">
                             <li><span className="check">✔</span> Browse all live offers</li>
