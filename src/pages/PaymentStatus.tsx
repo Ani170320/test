@@ -21,7 +21,7 @@ const PaymentStatus: React.FC = () => {
   const [planName] = useState(localStorage.getItem("last_plan_name") || "Premium Subscription");
   const [planAmount] = useState(localStorage.getItem("last_plan_amount") || "0");
   const query = new URLSearchParams(useLocation().search);
-  const urlReferenceId = query.get("reference_id");
+  const urlReferenceId = query.get("reference_id") || localStorage.getItem("payment_reference");
   const [txnReference] = useState(urlReferenceId || "---");
 
   const [status, setStatus] = useState("Processing Payment...");
@@ -32,38 +32,51 @@ const PaymentStatus: React.FC = () => {
 
     let isMounted = true;
     let count = 0;
-    const MAX_RETRIES = 20;
+    const MAX_RETRIES = 60; // 60 × 3s = 3 minutes
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
+    const stopPolling = () => {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
 
     const pollStatus = async () => {
+      if (!isMounted) return;
+
       try {
-        console.log(`Polling check #${count + 1} for ID:`, txnReference);
         const response = await HomeService.getDecentroTxnStatus(txnReference);
         const currentStatus = (response.payment_status || "").toUpperCase();
 
         if (currentStatus === "SUCCESS") {
           if (isMounted) {
+            stopPolling();
             setStatus("Success! Welcome to HiSAVE Premium 🎉");
             setStatusType("success");
 
-            if (uid) {
-              await HomeService.getUser({ uid })
+            const storedUid = localStorage.getItem("uid");
+            if (storedUid) {
+              await HomeService.getUser({ uid: storedUid })
                 .then(u => { if (u && isMounted) setUser(u); })
                 .catch(e => console.error("User refresh failed", e));
             }
-            return true; // Stop
           }
+          return;
         } else if (currentStatus === "FAILED" || currentStatus === "FAILURE") {
           if (isMounted) {
+            stopPolling();
             setStatus("Payment Unsuccessful ❌");
             setStatusType("error");
           }
-          return true; // Stop
+          return;
         } else if (currentStatus === "EXPIRED") {
           if (isMounted) {
+            stopPolling();
             setStatus("Payment Session Expired");
             setStatusType("warning");
           }
-          return true; // Stop
+          return;
         }
       } catch (error) {
         console.error("Polling error:", error);
@@ -72,31 +85,42 @@ const PaymentStatus: React.FC = () => {
       count++;
       if (count >= MAX_RETRIES) {
         if (isMounted) {
+          stopPolling();
           setStatus("Still processing. Please check your bank app.");
           setStatusType("warning");
         }
-        return true; // Stop
       }
-
-      return false; // Continue
     };
+
+    // When the user returns to this tab from a UPI app, mobile browsers throttle
+    // background timers (setInterval may fire as rarely as once/min). Triggering
+    // an immediate poll on visibility/focus restores real-time behaviour.
+    const handleVisibilityChange = () => {
+      if (!document.hidden && intervalId !== null) {
+        pollStatus();
+      }
+    };
+    const handleFocus = () => {
+      if (intervalId !== null) {
+        pollStatus();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
 
     // First check immediately
     pollStatus();
 
-    // Setup stable interval
-    const intervalId = setInterval(async () => {
-      const shouldStop = await pollStatus();
-      if (shouldStop) {
-        clearInterval(intervalId);
-      }
-    }, 3000);
+    intervalId = setInterval(pollStatus, 3000);
 
     return () => {
       isMounted = false;
-      clearInterval(intervalId);
+      stopPolling();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
     };
-  }, [txnReference, uid, setUser]);
+  }, [txnReference, setUser]);
 
   const renderStatusIcon = () => {
     switch (statusType) {
@@ -217,5 +241,3 @@ const PaymentStatus: React.FC = () => {
 };
 
 export default PaymentStatus;
-
-

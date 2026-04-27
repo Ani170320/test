@@ -49,6 +49,12 @@ const PricingPage: React.FC = () => {
       // Fetch fresh user data to ensure customer details are correct for Decentro
       const freshUser = await HomeService.getUser({ uid });
 
+      // Use the env-configured base URL so Decentro always redirects back to
+      // the correct registered domain — window.location.origin can differ across
+      // devices (IP access, HTTP vs HTTPS, dev tunnels) and may not match the
+      // domain whitelisted in the Decentro dashboard.
+      const appBaseUrl = import.meta.env.VITE_APP_URL || window.location.origin;
+
       const body = {
         expiry_time: 2,
         amount: amount,
@@ -59,16 +65,17 @@ const PricingPage: React.FC = () => {
         customer_name: freshUser?.name || freshUser?.user_name || user?.name || "",
         reference_id: reference_id,
         uid: uid,
-        redirect_url: `${window.location.origin}/payment-status?reference_id=${reference_id}&t=${Date.now()}`
+        redirect_url: `${appBaseUrl}/payment-status?reference_id=${reference_id}`
       };
 
       const data = await HomeService.createDecentroPaymentLink(body);
 
       console.log("Payment response:", data);
 
-      const redirectUrl =
-        data?.redirect_url ||
-        data?.decentro_response?.data?.upi_uris?.common_uri;
+      // Only use the Decentro-hosted payment page URL — never fall back to
+      // common_uri (a raw upi:// deep link) because that opens the UPI app
+      // with no web redirect back to our app after payment.
+      const redirectUrl = data?.redirect_url;
 
       if (redirectUrl) {
         localStorage.setItem("payment_reference", reference_id);
@@ -241,5 +248,3 @@ const PricingPage: React.FC = () => {
 };
 
 export default PricingPage;
-
-

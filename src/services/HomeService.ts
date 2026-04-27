@@ -325,8 +325,9 @@ deletePaymentMethod: async (params: Record<string, unknown> = {}) => {
 
   getDecentroTxnStatus: async (reference_id: string) => {
     try {
-      // The backend endpoint for checking transaction status
-      const response = await apiClient.get(`/getDecentroTxnStatus?reference_id=${reference_id}`);
+      const response = await apiClient.get(`/getDecentroTxnStatus?reference_id=${reference_id}&_t=${Date.now()}`, {
+        timeout: 10000,
+      });
       return response.data;
     } catch (error) {
       console.error('Error checking payment status:', error);

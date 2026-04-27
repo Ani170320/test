@@ -43,6 +43,9 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
     });
 
     React.useEffect(() => {
+        // Lock body scroll
+        document.body.style.overflow = 'hidden';
+        
         const prefetchHistory = async () => {
             if (!uid) return;
             setHistoryLoading(true);
@@ -74,6 +77,11 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({ onClose }) => {
             }
         };
         prefetchHistory();
+
+        return () => {
+            // Restore body scroll
+            document.body.style.overflow = 'unset';
+        };
     }, [uid, user?.phone_number, user?.phone]);
 
     const handleChange = (e: any) => {
