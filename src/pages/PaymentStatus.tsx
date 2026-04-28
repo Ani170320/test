@@ -136,8 +136,36 @@ const PaymentStatus: React.FC = () => {
     }
   };
 
-  const getStatusClass = () => {
-    return `status-card-container ${statusType}`;
+  const Confetti = () => {
+    if (statusType !== "success") return null;
+    return (
+      <div className="celebration-canvas">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="confetti-particle"
+            style={{
+              position: 'absolute',
+              top: '-10px',
+              left: `${Math.random() * 100}%`,
+              width: `${Math.random() * 8 + 4}px`,
+              height: `${Math.random() * 8 + 4}px`,
+              backgroundColor: ['#f97316', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444'][Math.floor(Math.random() * 5)],
+              borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+              animation: `confettiFall ${Math.random() * 3 + 2}s linear forwards`,
+              animationDelay: `${Math.random() * 2}s`,
+              transform: `rotate(${Math.random() * 360}deg)`
+            }}
+          />
+        ))}
+        <style>{`
+          @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+          }
+        `}</style>
+      </div>
+    );
   };
 
   const today = new Date().toLocaleDateString("en-IN", {
@@ -151,6 +179,7 @@ const PaymentStatus: React.FC = () => {
   return (
     <div className={`status-page-wrapper ${statusType}`}>
       <div className="status-glass-background"></div>
+      <Confetti />
 
       <div className="status-content">
         <div className="status-brand">
@@ -162,7 +191,7 @@ const PaymentStatus: React.FC = () => {
           />
         </div>
 
-        <div className={getStatusClass()}>
+        <div className={`status-card-container ${statusType}`}>
           <div className="status-header">
             <div className="status-icon-badge">
               {renderStatusIcon()}
@@ -172,7 +201,7 @@ const PaymentStatus: React.FC = () => {
               {statusType === "pending"
                 ? "We're verifying your transaction. Please do not refresh."
                 : statusType === "success"
-                  ? "Your subscription is now active. You can start using premium features immediately."
+                  ? "Congrats! Your subscription is now active. You can start using premium features immediately."
                   : "Something went wrong. If amount was deducted, it will be refunded or please contact support."}
             </p>
           </div>
